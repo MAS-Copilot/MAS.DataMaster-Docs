@@ -182,7 +182,7 @@ Interface IAttachmentService  <a class="header-action link-secondary" title="Vie
 
   <h3 id="MAS_PrismaAgent_Attachments_IAttachmentService_DeleteConversationFilesAsync_System_String_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.DeleteConversationFilesAsync(System.String)">
   DeleteConversationFilesAsync(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L197"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L187"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步删除指定会话的全部附件文件</p>
@@ -220,7 +220,7 @@ Interface IAttachmentService  <a class="header-action link-secondary" title="Vie
 
   <h3 id="MAS_PrismaAgent_Attachments_IAttachmentService_DiscardAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.DiscardAsync(System.String,System.String,System.Threading.CancellationToken)">
   DiscardAsync(string, string, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L175"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L165"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步丢弃尚未关联消息的附件</p>
@@ -493,7 +493,7 @@ Interface IAttachmentService  <a class="header-action link-secondary" title="Vie
 
   <h3 id="MAS_PrismaAgent_Attachments_IAttachmentService_PurgeUnsentAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.PurgeUnsentAsync(System.String,System.Threading.CancellationToken)">
   PurgeUnsentAsync(string?, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L189"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L179"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步清理尚未关联消息的附件</p>
@@ -627,54 +627,6 @@ Interface IAttachmentService  <a class="header-action link-secondary" title="Vie
 
 
 
-  <a id="MAS_PrismaAgent_Attachments_IAttachmentService_ReadTextAsync_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.ReadTextAsync*"></a>
-
-  <h3 id="MAS_PrismaAgent_Attachments_IAttachmentService_ReadTextAsync_MAS_PrismaAgent_Attachments_AttachmentReference_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.ReadTextAsync(MAS.PrismaAgent.Attachments.AttachmentReference,System.Int32,System.Threading.CancellationToken)">
-  ReadTextAsync(AttachmentReference, int, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L160"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>异步读取附件的文本内容</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;AttachmentText?&gt; ReadTextAsync(AttachmentReference reference, int maxChars, CancellationToken token = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>reference</code> <a class="xref" href="MAS.PrismaAgent.Attachments.AttachmentReference.html">AttachmentReference</a></dt>
-    <dd><p>附件引用</p>
-</dd>
-    <dt><code>maxChars</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>允许读取的最大字符数；超出部分将被截断</p>
-</dd>
-    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
-    <dd><p>取消令牌</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.PrismaAgent.Attachments.AttachmentText.html">AttachmentText</a>&gt;</dt>
-    <dd><p>附件文本读取结果；文件不存在、内容无法识别为文本或编码不受支持时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section" id="MAS_PrismaAgent_Attachments_IAttachmentService_ReadTextAsync_MAS_PrismaAgent_Attachments_AttachmentReference_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>本方法仅用于构造模型请求，读取结果不应写入会话历史或事件日志</p>
-</div>
-
-
-
-
   <a id="MAS_PrismaAgent_Attachments_IAttachmentService_ResolveAsync_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.ResolveAsync*"></a>
 
   <h3 id="MAS_PrismaAgent_Attachments_IAttachmentService_ResolveAsync_System_Collections_Generic_IReadOnlyList_System_String__System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.ResolveAsync(System.Collections.Generic.IReadOnlyList{System.String},System.Threading.CancellationToken)">
@@ -704,6 +656,45 @@ Interface IAttachmentService  <a class="header-action link-secondary" title="Vie
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.PrismaAgent.Attachments.AttachmentReference.html">AttachmentReference</a>&gt;&gt;</dt>
     <dd><p>已解析的附件引用</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Attachments_IAttachmentService_ResolveLocalPath_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.ResolveLocalPath*"></a>
+
+  <h3 id="MAS_PrismaAgent_Attachments_IAttachmentService_ResolveLocalPath_MAS_PrismaAgent_Attachments_AttachmentReference_" data-uid="MAS.PrismaAgent.Attachments.IAttachmentService.ResolveLocalPath(MAS.PrismaAgent.Attachments.AttachmentReference)">
+  ResolveLocalPath(AttachmentReference)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Attachments/Interfaces/IAttachmentService.cs/#L153"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取当前会话中已保存附件的绝对路径，供本地工具读取</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">string? ResolveLocalPath(AttachmentReference reference)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>reference</code> <a class="xref" href="MAS.PrismaAgent.Attachments.AttachmentReference.html">AttachmentReference</a></dt>
+    <dd><p>附件引用</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>文件不存在或超出会话附件目录时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
 </dd>
   </dl>
 
