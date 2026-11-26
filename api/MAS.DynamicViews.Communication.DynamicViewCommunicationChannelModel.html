@@ -162,10 +162,19 @@ Class DynamicViewCommunicationChannelModel  <a class="header-action link-seconda
       <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelExtensions.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelExtensions_GenerateName_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_">DynamicViewCommunicationChannelExtensions.GenerateName(DynamicViewCommunicationChannelModel)</a>
   </div>
   <div>
+      <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelExtensions.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelExtensions_GenerateName_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_Communication_DynamicViewCommunicationProtocolType_">DynamicViewCommunicationChannelExtensions.GenerateName(DynamicViewCommunicationChannelModel, DynamicViewCommunicationProtocolType)</a>
+  </div>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelExtensions.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelExtensions_SyncAddressDisplay_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_MAS_DynamicViews_Communication_DynamicViewCommunicationProtocolType_">DynamicViewCommunicationChannelExtensions.SyncAddressDisplay(DynamicViewCommunicationChannelModel, DynamicViewVariableModel?, DynamicViewCommunicationProtocolType)</a>
+  </div>
+  <div>
       <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelExtensions.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelExtensions_SyncAddressRange_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_">DynamicViewCommunicationChannelExtensions.SyncAddressRange(DynamicViewCommunicationChannelModel, DynamicViewVariableModel?)</a>
   </div>
   <div>
       <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelExtensions.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelExtensions_SyncName_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_">DynamicViewCommunicationChannelExtensions.SyncName(DynamicViewCommunicationChannelModel)</a>
+  </div>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelExtensions.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelExtensions_SyncName_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_Communication_DynamicViewCommunicationProtocolType_">DynamicViewCommunicationChannelExtensions.SyncName(DynamicViewCommunicationChannelModel, DynamicViewCommunicationProtocolType)</a>
   </div>
   <div>
       <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelExtensions.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelExtensions_UpdateTarget_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_">DynamicViewCommunicationChannelExtensions.UpdateTarget(DynamicViewCommunicationChannelModel, DynamicViewVariableModel)</a>
@@ -216,11 +225,7 @@ public string Address { get; set; }</code></pre>
 
 
   <h4 class="section" id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_Address_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>当前地址表示结构体读取/写入的起始地址。
-Modbus: 0 / 1 / 40001 等。
-MC: M100 / D200 可拆为 AddressArea=M, Address=100。
-S7: DB1.DBW0 可在后续扩展字段中表达。
-默认值：0</p>
+  <div class="markdown level1 remarks"><p>Modbus 使用起始地址；S7 使用 DB 号</p>
 </div>
 
 
@@ -256,11 +261,43 @@ public string AddressArea { get; set; }</code></pre>
 
 
   <h4 class="section" id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_AddressArea_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Modbus: Coils / DiscreteInputs / HoldingRegisters / InputRegisters。
-MC: M / X / Y / D 等。
-S7: DB / I / Q / M 等。
-默认值：Coils</p>
+  <div class="markdown level1 remarks"><p>Modbus: Coils / DiscreteInputs / HoldingRegisters / InputRegisters；
+S7 通道固定访问 DB 区域</p>
 </div>
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_AddressDisplayText_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.AddressDisplayText*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_AddressDisplayText" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.AddressDisplayText">
+  AddressDisplayText
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置设备中心的地址显示文本</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ExcludeFromCodeCoverage]
+[JsonIgnore]
+public string? AddressDisplayText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
 
 
 
@@ -298,6 +335,40 @@ public string? AddressRangeText { get; set; }</code></pre>
   <h4 class="section" id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_AddressRangeText_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>由绑定结构体的占用计算而来，仅用于界面展示，不参与持久化</p>
 </div>
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_BoundAccessMode_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.BoundAccessMode*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_BoundAccessMode" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.BoundAccessMode">
+  BoundAccessMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置设备中心显示的绑定结构体通讯访问模式</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ExcludeFromCodeCoverage]
+[JsonIgnore]
+public DynamicViewVariableAccessMode? BoundAccessMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.DynamicViewVariableAccessMode.html">DynamicViewVariableAccessMode</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
 
 
 
@@ -554,7 +625,7 @@ public string? StructureId { get; set; }</code></pre>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_ClearTarget" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.ClearTarget">
   ClearTarget()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L128"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>清除通道绑定目标</p>
@@ -581,7 +652,7 @@ public string? StructureId { get; set; }</code></pre>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_UpdateTarget_MAS_DynamicViews_DynamicViewVariableModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.UpdateTarget(MAS.DynamicViews.DynamicViewVariableModel)">
   UpdateTarget(DynamicViewVariableModel)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L120"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>更新通道绑定目标</p>

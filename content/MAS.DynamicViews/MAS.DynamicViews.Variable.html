@@ -181,12 +181,13 @@
 └── CurrentSpeed
 </code></pre>
 <h3 id="配方结构体">配方结构体</h3>
-<p>配方结构体用于通过 Modbus 保持寄存器与配方任务交互，它<strong>只承载信令，不包含数据区</strong>，固定占用 22 个保持寄存器</p>
-<p>配方结构体的信令字段由通讯协议固定，不允许新增、删除、编辑或调整顺序；配方数据通过引用普通结构体进行配置</p>
+<p>配方结构体承载 PLC 与上位机之间的操作信令。Modbus 通道使用 22 个保持寄存器。S7 通道填写配方信令 DB 的编号，从标准访问 DB 的第 0 字节开始使用 46 个字节。</p>
+<p>配方结构体使用固定的信令字段和顺序。S7 的 <code>RecipeId</code> 使用 ASCII 内容的 <code>STRING[20]</code>，其余字段在 TIA Portal 中逐项声明为 <code>INT</code>。配方参数通过引用普通结构体配置。</p>
 <table>
 <thead>
 <tr>
-<th>偏移</th>
+<th>Modbus 寄存器偏移</th>
+<th>S7 DB 字节偏移</th>
 <th>字段</th>
 <th>说明</th>
 </tr>
@@ -194,52 +195,61 @@
 <tbody>
 <tr>
 <td>0–9</td>
+<td>0</td>
 <td>RecipeId</td>
-<td>配方编号，定长 20 字节 ASCII 字符串</td>
+<td>配方编号，容量 20 字节</td>
 </tr>
 <tr>
 <td>10</td>
+<td>22</td>
 <td>Operation</td>
 <td>0 无操作，1 保存配方，2 装载配方，3 删除配方</td>
 </tr>
 <tr>
 <td>11</td>
+<td>24</td>
 <td>Result</td>
 <td>0 未执行，1 成功，2 失败</td>
 </tr>
 <tr>
 <td>12–13</td>
+<td>26、28</td>
 <td>ElapsedMsLow / ElapsedMsHigh</td>
-<td>操作耗时 INT32 的低位与高位</td>
+<td>操作耗时 INT32 的低 16 位与高 16 位</td>
 </tr>
 <tr>
 <td>14</td>
+<td>30</td>
 <td>ErrorCode</td>
 <td>错误码</td>
 </tr>
 <tr>
 <td>15</td>
+<td>32</td>
 <td>AppliedRefCount</td>
 <td>实际应用的引用结构体数量</td>
 </tr>
 <tr>
 <td>16</td>
+<td>34</td>
 <td>FailedRefIndex</td>
 <td>失败的引用序号，从 1 开始，0 表示无失败项</td>
 </tr>
 <tr>
 <td>17</td>
+<td>36</td>
 <td>MissingRefCount</td>
 <td>配方中不存在、未装载的引用结构体数量</td>
 </tr>
 <tr>
 <td>18–21</td>
+<td>38、40、42、44</td>
 <td>Reserved01–Reserved04</td>
 <td>预留字段</td>
 </tr>
 </tbody>
 </table>
-<p>操作执行完由上位机把 <code>Operation</code> 清零并回写结果。回写因通讯中断失败时，下一轮读到<strong>同一操作码加同一配方编号</strong>只补回写、不重复执行操作，避免删除这类非幂等操作重跑后把首次的成功报成「配方不存在」</p>
+<p>PLC 先写 <code>RecipeId</code>，再写 <code>Operation</code>，等上位机回写结果并将 <code>Operation</code> 清零后再提交下一条指令。回写因通讯中断失败时，同一通道下一轮读到<strong>同一操作码加同一配方编号</strong>会复用上次操作的结果并补回写，避免重复执行删除等操作。</p>
 <p>配方数据本体由配方结构体所<strong>引用的普通结构体</strong>承载：保存配方时采集这些结构体的当前值写入配方文件，装载配方时把文件里的快照写回这些结构体</p>
 <p>配方随工程走，不再进数据库，落在工程文件所在目录下：</p>
 <pre><code>工程目录/
