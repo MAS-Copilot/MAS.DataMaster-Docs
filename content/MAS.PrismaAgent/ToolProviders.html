@@ -309,12 +309,22 @@
 <p>计划工具用于一次性提交多个决策步骤，每个步骤包含一个问题和有限候选项。前端逐步收集用户选择，最终把结构化决策结果回填给模型。</p>
 <p>它适合在实施前澄清数据库、资产类型、覆盖策略等关键选项。它不创建子 Agent，也不改变单 Agent Runtime。</p>
 <h2 id="cli-与文件工具">CLI 与文件工具</h2>
-<p>CLI provider 包括通用非交互式 PowerShell 执行，以及读取、写入、复制、精确编辑、检索和比较文件的专用工具。</p>
+<p>CLI provider 包括通用非交互式 PowerShell 执行，以及列举目录、读取、写入、复制、精确编辑、检索和比较文件的专用工具。</p>
 <ul>
 <li><code>cli.run</code>、写入、复制和编辑属于高风险操作；</li>
-<li><code>cli.read_file</code>、<code>cli.grep</code> 和 <code>cli.diff</code> 为中风险，只负责读取；</li>
+<li><code>cli.list_files</code>、<code>cli.read_file</code>、<code>cli.read_image</code>、<code>cli.grep</code> 和 <code>cli.diff</code> 为中风险，只负责只读访问；</li>
+<li><code>cli.list_files</code> 以 typed 参数列举目录，包含系统条目，支持相对路径 glob、排除目录、按名称/修改时间/大小排序，显式标注 <code>isReparsePoint</code> 且递归模式不进入重解析点目录（经 <code>skippedReparseDirectories</code> 与 <code>scanIncomplete</code> 报告），并显式报告结果截断与不可读目录；</li>
+<li><code>cli.read_file</code> 支持流式字符切片、按 1-based 行区间读取（<code>startLine</code>/<code>endLine</code>/<code>maxLines</code>）、尾部读取（<code>tailLines</code>）与代理对码点边界对齐；默认 <code>includeSha256=true</code> 持有共享读锁并流式校验全文件以确保长度、内容与完整 SHA-256 属于同一版本，同时在宿主按会话签发不可变的短 <code>version</code> 引用（绑定 <code>SessionId</code>、已解析文件路径与完整 SHA-256，容量有界且清理/重启后不复用，模型回执只带短 <code>version</code> 与续读/编码/截断字段，不发送完整 64 位哈希与字节统计）；<code>includeSha256=false</code> 适配持续追加日志与快速片段/尾部读取且不签发 <code>version</code>（<code>auto</code> 无 BOM UTF-16LE 启发式校验覆盖 4 KiB 头部与实际读取窗口/尾部）；</li>
+<li><code>cli.edit_file</code> 支持精确文本替换与 1-based 闭区间按行编辑两种 <code>edits</code> 格式，同一请求必须统一使用一种定位方式，拒绝混用行区间与 <code>oldText</code>/<code>replaceAll</code>：
+<ul>
+<li>精确文本模式：使用 <code>oldText</code>/<code>newText</code>/<code>replaceAll</code>，<code>expectedVersion</code>（或兼容参数 <code>expectedSha256</code>）可选，显式传入时启用严格原子版本保护；</li>
+<li>按行区间模式：使用 <code>startLine</code>/<code>endLine</code>/<code>newText</code>，仅允许有效的现有行区间，行号定义与 <code>cli.read_file</code> 一致（末尾换行不产生额外逻辑行）；</li>
+<li>版本与原子保护：按行模式必须提供有效的短 <code>expectedVersion</code>（来自同会话、同文件的 <code>cli.read_file</code> 默认 <code>includeSha256=true</code> 或上一次 <code>cli.edit_file</code> 返回的新 <code>version</code>，禁止使用无哈希快速尾读结果，也不自动按路径补齐最近读取版本），同时向后兼容 64 位十六进制 <code>expectedSha256</code>；<strong><code>expectedVersion</code> 与 <code>expectedSha256</code> 互斥，同时传入时直接以参数错误拒绝</strong>；短引用在宿主先解析为完整 64 位 SHA-256，跨文件、跨会话、未知或失效引用均拒绝并提示重读，随后沿用原有读后冲突校验与 NTFS TxF 原子提交（目标卷不支持严格原子校验时不降级并拒绝提交）；编辑成功后签发新的 <code>version</code> 支持连续编辑，模型回执仅保留成功状态、路径、替换数、可用增删行数、新 <code>version</code> 与必要警告，失败时保留完整可操作诊断且不返回可用于重试旧行号的新引用，前端卡片与历史重放仍使用完整结构化结果；</li>
+<li>批量与行尾规则：批量区间均基于原始文件行号先校验完整批次，越界、逆序（<code>endLine &lt; startLine</code>）和重叠全部拒绝，应用时不会产生行号漂移；按行模式下 <code>newText</code> 必须为字符串（缺失或 <code>null</code> 报错），空字符串 <code>&quot;&quot;</code> 删除整段，非空替换按原样保留显式行尾，末尾无行尾且被替换最后一行原有行尾时自动补回该行原有行尾，区间外文本与混合行尾（<code>CRLF</code>/<code>LF</code>/<code>CR</code>）原样保留；</li>
+</ul>
+</li>
 <li><code>cli.grep</code> 以 typed 参数完成检索：<code>pattern</code>、<code>include</code> 不经过 shell，避免引号与正则转义；支持 <code>matches</code>/<code>count</code>/<code>context</code> 三种模式，命中为零属于成功而非错误；</li>
-<li><code>cli.diff</code> 输出 unified diff，用于评审整文件重写或自查编辑是否越界；两文件 SHA-256 相同时直接返回 <code>unchanged</code>；</li>
+<li><code>cli.diff</code> 输出 unified diff，用于评审整文件重写或自查编辑是否越界；两文件 SHA-256 相同时直接返回 <code>unchanged</code>，按逻辑行校验 20,000 行上限并显式报告文件末尾换行变化；</li>
 <li>命令具有超时限制；</li>
 <li>stdout 和 stderr 会截断，避免过长结果污染上下文；</li>
 <li>专用文件工具优先于把内容和路径拼接成 shell 命令；</li>
@@ -376,7 +386,7 @@
 <td>FileRead</td>
 <td>工程师</td>
 <td>操作员</td>
-<td><code>cli.read_file/grep/diff</code></td>
+<td><code>cli.list_files/read_file/read_image/grep/diff</code></td>
 </tr>
 <tr>
 <td>Privileged</td>

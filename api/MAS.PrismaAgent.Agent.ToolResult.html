@@ -89,7 +89,7 @@
 
 
   <h1 id="MAS_PrismaAgent_Agent_ToolResult" data-uid="MAS.PrismaAgent.Agent.ToolResult" class="text-break">
-Class ToolResult  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L15"><i class="bi bi-code-slash"></i></a>
+Class ToolResult  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -167,7 +167,7 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 
   <h3 id="MAS_PrismaAgent_Agent_ToolResult_Data" data-uid="MAS.PrismaAgent.Agent.ToolResult.Data">
   Data
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L31"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取返回数据。可以是 JSON 对象/数组文本或普通文本；Agent 协议会把结构化 JSON 作为节点回传，避免二次转义</p>
@@ -199,7 +199,7 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 
   <h3 id="MAS_PrismaAgent_Agent_ToolResult_Error" data-uid="MAS.PrismaAgent.Agent.ToolResult.Error">
   Error
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L43"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取错误信息，成功时为空</p>
@@ -231,7 +231,7 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 
   <h3 id="MAS_PrismaAgent_Agent_ToolResult_Images" data-uid="MAS.PrismaAgent.Agent.ToolResult.Images">
   Images
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L48"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取附带的图片（如页面截图），供具备视觉能力的模型直接查看；无图时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
@@ -263,7 +263,7 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 
   <h3 id="MAS_PrismaAgent_Agent_ToolResult_IsSuccess" data-uid="MAS.PrismaAgent.Agent.ToolResult.IsSuccess">
   IsSuccess
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L21"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取一个值，指示是否执行成功</p>
@@ -291,11 +291,45 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 
 
 
+  <a id="MAS_PrismaAgent_Agent_ToolResult_ModelContent_" data-uid="MAS.PrismaAgent.Agent.ToolResult.ModelContent*"></a>
+
+  <h3 id="MAS_PrismaAgent_Agent_ToolResult_ModelContent" data-uid="MAS.PrismaAgent.Agent.ToolResult.ModelContent">
+  ModelContent
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取回传给模型的精简结果投影；为空时协议层按默认规则序列化 <a class="xref" href="MAS.PrismaAgent.Agent.ToolResult.html#MAS_PrismaAgent_Agent_ToolResult_Summary">Summary</a>/<a class="xref" href="MAS.PrismaAgent.Agent.ToolResult.html#MAS_PrismaAgent_Agent_ToolResult_Data">Data</a>/<a class="xref" href="MAS.PrismaAgent.Agent.ToolResult.html#MAS_PrismaAgent_Agent_ToolResult_Error">Error</a>，
+前端事件与历史展示仍使用完整字段</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+public string? ModelContent { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Agent_ToolResult_Summary_" data-uid="MAS.PrismaAgent.Agent.ToolResult.Summary*"></a>
 
   <h3 id="MAS_PrismaAgent_Agent_ToolResult_Summary" data-uid="MAS.PrismaAgent.Agent.ToolResult.Summary">
   Summary
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L26"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取结果摘要信息</p>
@@ -331,7 +365,7 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 
   <h3 id="MAS_PrismaAgent_Agent_ToolResult_Fail_System_String_System_String_" data-uid="MAS.PrismaAgent.Agent.ToolResult.Fail(System.String,System.String)">
   Fail(string?, string?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L70"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>创建一个失败结果</p>
@@ -371,9 +405,9 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 
   <a id="MAS_PrismaAgent_Agent_ToolResult_Ok_" data-uid="MAS.PrismaAgent.Agent.ToolResult.Ok*"></a>
 
-  <h3 id="MAS_PrismaAgent_Agent_ToolResult_Ok_System_String_System_String_" data-uid="MAS.PrismaAgent.Agent.ToolResult.Ok(System.String,System.String)">
-  Ok(string?, string?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_Agent_ToolResult_Ok_System_String_System_String_System_String_" data-uid="MAS.PrismaAgent.Agent.ToolResult.Ok(System.String,System.String,System.String)">
+  Ok(string?, string?, string?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L57"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>创建一个成功结果</p>
@@ -381,7 +415,7 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ToolResult Ok(string? summary, string? data = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ToolResult Ok(string? summary, string? data = null, string? modelContent = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -391,6 +425,9 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 </dd>
     <dt><code>data</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>数据 JSON</p>
+</dd>
+    <dt><code>modelContent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>可选的模型侧精简回执；为空时沿用默认序列化</p>
 </dd>
   </dl>
 
@@ -415,7 +452,7 @@ Class ToolResult  <a class="header-action link-secondary" title="View source" hr
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L15" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ToolResult.cs/#L17" class="edit-link">Edit this page</a>
         </div>
 
 
