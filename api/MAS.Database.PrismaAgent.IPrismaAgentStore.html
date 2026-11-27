@@ -269,11 +269,56 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
 
 
 
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_CountAttachmentsAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.CountAttachmentsAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_CountAttachmentsAsync_MAS_Database_PrismaAgent_PrismaAttachmentQuery_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.CountAttachmentsAsync(MAS.Database.PrismaAgent.PrismaAttachmentQuery,System.Threading.CancellationToken)">
+  CountAttachmentsAsync(PrismaAttachmentQuery, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L224"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步统计满足条件的已发送附件总数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;int&gt; CountAttachmentsAsync(PrismaAttachmentQuery query, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaAttachmentQuery.html">PrismaAttachmentQuery</a></dt>
+    <dd><p>检索条件（忽略分页）</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd><p>满足条件的附件总数</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="MAS_Database_PrismaAgent_IPrismaAgentStore_CountAttachmentsAsync_MAS_Database_PrismaAgent_PrismaAttachmentQuery_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>数据库访问失败时传播异常</p>
+</div>
+
+
+
+
   <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_DeleteAttachmentAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.DeleteAttachmentAsync*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_DeleteAttachmentAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.DeleteAttachmentAsync(System.String,System.Threading.CancellationToken)">
   DeleteAttachmentAsync(string, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L212"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L242"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步删除单条附件引用</p>
@@ -394,11 +439,53 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
 
 
 
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetAttachmentStatsAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetAttachmentStatsAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetAttachmentStatsAsync_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetAttachmentStatsAsync(System.Threading.CancellationToken)">
+  GetAttachmentStatsAsync(CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L234"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步统计全部已发送会话附件的数量与累计体积</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;PrismaAttachmentStats&gt; GetAttachmentStatsAsync(CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaAttachmentStats.html">PrismaAttachmentStats</a>&gt;</dt>
+    <dd><p>附件汇总统计</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetAttachmentStatsAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>数据库访问失败时传播异常</p>
+</div>
+
+
+
+
   <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetCheckpointAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetCheckpointAsync*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetCheckpointAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetCheckpointAsync(System.String,System.Threading.CancellationToken)">
   GetCheckpointAsync(string, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L229"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L259"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步读取某会话的推理上下文检查点</p>
@@ -691,6 +778,51 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
 
 
 
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_QueryAttachmentsAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.QueryAttachmentsAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_QueryAttachmentsAsync_MAS_Database_PrismaAgent_PrismaAttachmentQuery_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.QueryAttachmentsAsync(MAS.Database.PrismaAgent.PrismaAttachmentQuery,System.Threading.CancellationToken)">
+  QueryAttachmentsAsync(PrismaAttachmentQuery, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L213"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步按条件分页读取全部会话中已随消息发出的附件引用（按导入时间倒序）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;PrismaAttachmentRecord&gt;&gt; QueryAttachmentsAsync(PrismaAttachmentQuery query, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaAttachmentQuery.html">PrismaAttachmentQuery</a></dt>
+    <dd><p>检索与分页条件</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaAttachmentRecord.html">PrismaAttachmentRecord</a>&gt;&gt;</dt>
+    <dd><p>附件引用列表</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="MAS_Database_PrismaAgent_IPrismaAgentStore_QueryAttachmentsAsync_MAS_Database_PrismaAgent_PrismaAttachmentQuery_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>数据库访问失败时传播异常</p>
+</div>
+
+
+
+
   <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_ReadEventsAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.ReadEventsAsync*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_ReadEventsAsync_System_String_System_Int64_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.ReadEventsAsync(System.String,System.Int64,System.Int32,System.Threading.CancellationToken)">
@@ -743,7 +875,7 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_SaveCheckpointAsync_MAS_Database_PrismaAgent_PrismaAgentCheckpointRecord_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.SaveCheckpointAsync(MAS.Database.PrismaAgent.PrismaAgentCheckpointRecord,System.Threading.CancellationToken)">
   SaveCheckpointAsync(PrismaAgentCheckpointRecord, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L221"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L251"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步写入或覆盖某会话的推理上下文检查点</p>
