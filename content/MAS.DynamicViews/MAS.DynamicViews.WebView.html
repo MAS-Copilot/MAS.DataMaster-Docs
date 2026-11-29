@@ -691,7 +691,7 @@ ORDER BY alarm_time DESC;
 <p>在面板“设置”里勾选“局域网 HTTPS 加密”（停止服务时修改，启动后生效；需要管理员）：</p>
 <ul>
 <li>局域网终端改用 <code>https://局域网地址:18443/</code> 访问，<strong>不再提供</strong>局域网明文 HTTP；面板里的局域网地址、二维码、复制链接为 https 地址</li>
-<li>本机（DataMaster 内的窗口、Agent 的 <code>verify</code> / <code>cover</code>）仍走 <code>http://127.0.0.1:18088/</code>，不受证书影响</li>
+<li>本机（DataMaster 内的窗口、Agent 的 <code>browser.verify</code>）仍走 <code>http://127.0.0.1:18088/</code>，不受证书影响</li>
 <li>证书是自签名的（RSA 2048，有效期约 2 年），保存在 DataMaster 数据目录的 <code>WebCertificates/web-lan.pfx</code>（本机文件，<strong>不随工程复制</strong>），包含本机当前所有局域网 IPv4 与机器名</li>
 <li>当证书里没有的局域网地址、证书临近过期或文件损坏时，下次启动服务会自动重新生成</li>
 <li>局域网 IP 无法申请公共证书，所以终端<strong>首次访问会出现浏览器安全警告</strong>：在浏览器里选择“高级 → 继续访问”即可，同一地址后续不再提示（每台终端、每个浏览器各一次）。证书重新生成后需要再确认一次</li>
@@ -1145,14 +1145,14 @@ writeResult（成功或稳定错误码）+ 记入操作日志
 <td>列出视觉「Web 发布」节点的通道：管道、发布字段、图像设置、是否已在清单声明、订阅数与最新一帧（值、缺失字段、图像地址）；并列出已声明但没有节点发布的通道</td>
 </tr>
 <tr>
-<td><code>dynamicViewWeb.verify</code></td>
-<td>Low</td>
-<td>在隐藏 WebView2 中加载页面，诊断脚本错误、请求失败及 SDK 问题；导航后等待 SDK 连接并收到首个快照，再留 1 秒渲染（受 <code>settleMilliseconds</code> 限制）后检查；支持 <code>actions</code> 真实输入（CDP 鼠标/键盘）、await/Promise、超时、探针后等待、视口与对话框处理；身份默认跟随宿主，也可匿名或使用不高于宿主权限的验证令牌（仅本机、5 分钟有效、不读写浏览器登录）</td>
+<td><code>dynamicViewWeb.pageUrl</code></td>
+<td>Medium</td>
+<td>返回本机页面地址与封面路径，支持宿主、匿名或不高于当前宿主用户权限的测试身份</td>
 </tr>
 <tr>
-<td><code>dynamicViewWeb.cover</code></td>
-<td>Low</td>
-<td>为登记页面截取封面，支持批量（<code>pages: [&quot;*&quot;]</code>）与视口尺寸</td>
+<td><code>browser.verify</code></td>
+<td>High</td>
+<td>使用 <code>dynamicViewWeb.pageUrl</code> 返回的地址和验证选项进行离屏验证。可指定视口、整页与元素截图。用 <code>saveViewport: true</code> 生成 PNG，再复制到工程封面路径。变量前后值通过 <code>dynamicViewWeb.snapshot</code> 比较</td>
 </tr>
 <tr>
 <td><code>dynamicViewWeb.host.start</code></td>

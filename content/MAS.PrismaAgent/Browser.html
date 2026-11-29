@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>隔离浏览器 | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="隔离浏览器 | DataMaster ">
+      
+      
+      <link rel="icon" href="../../images/favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/Browser.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="隔离浏览器">隔离浏览器</h1>
+
+<p>MAS.PrismaAgent 内置基于独立 WebView2 环境的隔离浏览器，无需额外安装外部浏览器或插件，即可在对话窗口旁完成“生成与修改代码 → 打开页面预览 → 检查控制台与网络报错 → 交互与布局验证”的完整闭环。</p>
+<p>内置浏览器同时服务于<strong>人机协同预览</strong>与<strong>自动化前端验证</strong>：用户在左侧发起对话时，Agent 可以在右侧浏览器面板实时打开并操作页面，用户也可以随时在同一个页面中查看效果、输入凭据或手动接管。</p>
+<h2 id="核心功能">核心功能</h2>
+<p>通过内置浏览器与 <code>browser.*</code> 工具集，PrismaAgent 支持以下能力：</p>
+<ul>
+<li><strong>实时预览与人机协同</strong>：在对话窗口右侧打开本机开发服务（如 <code>http://127.0.0.1</code>）、DataMaster 图表资产页、动态视图 Web 页面或内网/公网 <code>HTTP(S)</code> 站点。Agent 操作页面时显示虚拟光标与点击波纹，用户可随时在同一视图中浏览或接管。</li>
+<li><strong>本地文件直接预览</strong>：无需启动本地 HTTP 服务，直接传入本地文件绝对路径或 <code>file:///</code> 地址即可查看独立 HTML、PDF、常见图片、音视频，以及最大 8 MB 的代码、Markdown、CSV 与日志文件（自动识别 UTF-8、UTF-16 与 GB18030 编码，避免中文日志乱码）。</li>
+<li><strong>实时调试与异常诊断</strong>：直接读取页面的控制台错误（<code>console.error</code>、<code>console.assert</code>、未捕获异常）、失败网络请求（HTTP 4xx/5xx 与连接失败）以及 DOM/可访问性结构，结合报错直接定位并修复前后端问题。</li>
+<li><strong>界面与响应式布局验证</strong>：截取当前视口、指定 CSS 选择器元素裁剪图或长页面分段截图（单次最多返回 6 张图片）；支持临时切换桌面端（如 <code>1440 × 900</code>）或移动端（如 <code>390 × 844</code>）CSS 视口尺寸检查裁切、溢出和错位，截图完成后自动恢复面板原有尺寸。</li>
+<li><strong>真实用户交互测试</strong>：基于页面检查返回的元素引用（<code>ref</code>）、CSS 选择器或视口坐标，通过 DevTools 协议派发真实的鼠标点击、原样文本输入、按键组合与滚动事件，并在派发前自动拦截隐藏、被遮挡或禁用目标。</li>
+<li><strong>离屏无痕验证与封面生成</strong>：在不打扰右侧面板的前提下，使用独立后台 <code>InPrivate</code> 浏览器运行可复现的自动化检查、异步 JavaScript 探针与断言，支持将通过验证的视口 PNG 保存至当前会话工件目录，用于生成图表资产或 Web 视图封面。</li>
+</ul>
+<h2 id="工作方式">工作方式</h2>
+<p>内置隔离浏览器按用途分为两种互补形态：<strong>右侧共享浏览器面板</strong>与<strong>离屏验证浏览器</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>适用场景</th>
+<th>会话与存储特征</th>
+<th>脚本与交互能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>右侧共享浏览器面板</td>
+<td>给用户实时展示页面、交互式联调、人工登录后继续协助、预览本地文件</td>
+<td>按对话会话隔离标签页；共享独立 <code>BrowserProfile</code> 数据目录</td>
+<td>结构化工具操作（打开、多标签、检查、截图、点击、输入、滚动、诊断），不开放任意 JS 求值</td>
+</tr>
+<tr>
+<td>离屏验证浏览器（<code>browser.verify</code>）</td>
+<td>可复现的自动化回归测试、复杂交互序列、DOM/样式计算探针、截取工程封面</td>
+<td>每次调用新建离屏窗口与 <code>InPrivate</code> 无痕会话，用完即销毁</td>
+<td>支持真实输入步骤序列（最多 50 步）、同步就绪轮询、异步 JS 探针（顶层 <code>await</code>）与布尔断言</td>
+</tr>
+</tbody>
+</table>
+<h3 id="右侧共享浏览器面板">右侧共享浏览器面板</h3>
+<p>右侧面板是当前激活对话会话的可视工作区：</p>
+<ul>
+<li><strong>面板与标签栏控制</strong>：支持展开/收起右侧面板、拖拽分隔条调整宽度（<code>360</code>–<code>1200 px</code>），以及新建、切换、关闭多个浏览器标签页。工具栏提供后退、前进、刷新/停止加载与地址栏。</li>
+<li><strong>地址栏输入规范</strong>：支持输入完整 <code>http://</code>、<code>https://</code> 网址、省略协议的主机地址，或本地磁盘文件绝对路径（含带双引号的路径与 <code>file:///</code> 地址）。省略协议时，<code>localhost</code>、<code>.local</code>、IP 地址或带显式端口的地址默认补全 <code>http://</code>，其余域名默认补全 <code>https://</code>。</li>
+<li><strong>页面代次保护（<code>pageId</code>）</strong>：每次打开页面或发生文档导航都会生成新的 <code>pageId</code>（如 <code>p1</code>、<code>p2</code>）。点击、输入、滚动与截图必须携带当前有效的 <code>pageId</code>，若页面已跳转则拒绝旧请求，防止 Agent 在页面变化后误点过期位置。</li>
+<li><strong>可视状态与人工接管</strong>：点击、输入、滚动与截图要求右侧面板处于展开状态。当用户在地址栏主动导航、点击后退/前进/刷新、收起右侧面板、关闭标签页或切换会话时，系统会立即取消该标签页正在进行的 Agent 操作并隐藏虚拟光标，把控制权交还给用户。</li>
+</ul>
+<h3 id="离屏验证浏览器">离屏验证浏览器</h3>
+<p><code>browser.verify</code> 用于执行不依赖人工面板状态的可复现检查，默认使用 <code>1440 × 900</code> 视口：</p>
+<ol>
+<li><strong>导航与就绪等待</strong>：加载目标 <code>HTTP(S)</code> 地址或本地 <code>.html</code>/<code>.htm</code> 文件；可配置 <code>ready</code> 同步表达式轮询就绪条件，或按 <code>settleMilliseconds</code> 静置等待。</li>
+<li><strong>基线与真实输入序列</strong>：可选执行 <code>baseline</code> 脚本记录初始状态，随后按序执行 <code>actions</code> 真实 DevTools 输入步骤（支持 <code>move</code>、<code>click</code>、<code>drag</code>、<code>wheel</code>、<code>type</code>、<code>key</code>、<code>wait</code>、<code>js</code>、<code>assert</code>），任一步骤失败即停止后续步骤。</li>
+<li><strong>异步探针与收尾</strong>：执行 <code>probe</code> 脚本（支持语句序列、Promise 与顶层 <code>await</code>，JSON 返回上限 20,000 字符），可选等待 <code>afterProbeMilliseconds</code> 后运行 <code>final</code> 收尾脚本并采集视口、元素或全页截图。</li>
+<li><strong>分层诊断结论</strong>：报告同时提供 <code>pageHealthy</code>（导航成功、操作前无控制台错误与失败请求、页面非空白）和 <code>success</code>（在此基础上要求就绪条件、动作序列与探针脚本全部通过），并将操作前后的控制台错误与失败请求分开统计（<code>consoleErrors</code> / <code>probeConsoleErrors</code>），便于验证预期报错的反向测试场景。</li>
+</ol>
+<h2 id="典型使用场景">典型使用场景</h2>
+<h3 id="预览与调试本机前端页面">预览与调试本机前端页面</h3>
+<p>当 Agent 编写或修改了静态页面或本地 Web 项目后，可直接串联预览与检查流程：</p>
+<ol>
+<li>若页面无需 HTTP 源，直接用 <code>browser.open</code> 打开本地 <code>.html</code> 文件；若项目依赖后端接口或模块加载，先在 <code>127.0.0.1</code> 空闲端口启动预览服务，再用 <code>browser.open</code> 在右侧面板展示。</li>
+<li>调用 <code>browser.inspect</code> 核对页面标题、标题层级与关键可交互元素。</li>
+<li>调用 <code>browser.diagnostics</code> 检查是否存在未捕获脚本异常或 4xx/5xx 请求失败。</li>
+<li>调用 <code>browser.screenshot</code> 分别按桌面端（<code>1440 × 900</code>）与移动端（<code>390 × 844</code>）视口截图，检查排版溢出或控件遮挡，发现问题后直接回到源码修复并复测。</li>
+</ol>
+<h3 id="验证图表资产与动态视图-web-页面">验证图表资产与动态视图 Web 页面</h3>
+<p>内置浏览器与宿主资产工具配合，用于验证 DataMaster 内部 Web 页面及生成资产封面：</p>
+<ul>
+<li><strong>实时查看</strong>：先调用 <code>chartAsset.pageUrl</code> 或 <code>dynamicViewWeb.pageUrl</code> 获取本机访问地址，再调用 <code>browser.open</code> 在右侧面板打开供用户实时查看与操作。</li>
+<li><strong>自动化验证与封面生成</strong>：调用 <code>browser.verify</code> 传入上述本机地址，结合 <code>probe</code> 或 <code>actions</code> 校验图表渲染、筛选交互与 SDK 快照；需要更新封面时设置 <code>saveViewport: true</code>，验证通过后将返回的 <code>savedViewportPath</code> 复制到资产 <code>coverPath</code>，再调用 <code>chartAsset.setCover</code> 等工具完成登记。</li>
+</ul>
+<h3 id="直接预览本地文档媒体与日志">直接预览本地文档、媒体与日志</h3>
+<p>用户或 Agent 可以直接在内置浏览器中查看常见工程产物，而无需切换外部查看器：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>支持格式</th>
+<th>预览方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网页与文档</td>
+<td><code>.html</code>、<code>.htm</code>、<code>.xhtml</code>、<code>.pdf</code>、<code>.xml</code>、<code>.xsl</code>、<code>.xslt</code></td>
+<td>WebView2 原生渲染</td>
+</tr>
+<tr>
+<td>图片</td>
+<td><code>.png</code>、<code>.apng</code>、<code>.jpg</code>、<code>.jpeg</code>、<code>.jfif</code>、<code>.gif</code>、<code>.svg</code>、<code>.webp</code>、<code>.avif</code>、<code>.bmp</code>、<code>.ico</code></td>
+<td>原生图像查看</td>
+</tr>
+<tr>
+<td>音视频</td>
+<td><code>.mp3</code>、<code>.wav</code>、<code>.m4a</code>、<code>.aac</code>、<code>.ogg</code>、<code>.oga</code>、<code>.opus</code>、<code>.flac</code>、<code>.mp4</code>、<code>.m4v</code>、<code>.webm</code>、<code>.ogv</code></td>
+<td>原生媒体播放</td>
+</tr>
+<tr>
+<td>纯文本与代码</td>
+<td><code>.txt</code>、<code>.md</code>、<code>.log</code>、<code>.csv</code>、<code>.tsv</code>、<code>.json</code>、<code>.jsonl</code>、<code>.yaml</code>、<code>.yml</code>、<code>.toml</code>、<code>.ini</code>、<code>.cfg</code>、<code>.conf</code>、<code>.config</code>、<code>.env</code> 及常见源码/脚本（<code>.cs</code>、<code>.py</code>、<code>.js</code>、<code>.ts</code>、<code>.vue</code>、<code>.css</code>、<code>.sql</code>、<code>.ps1</code>、<code>.xaml</code>、<code>.diff</code> 等）</td>
+<td>8 MB 以内按纯文本只读流式预览，自动嗅探 UTF-8 / UTF-16 / GB18030 字符集；超过 8 MB 时提示改用 <code>cli.read_file</code> 分片读取</td>
+</tr>
+</tbody>
+</table>
+<h3 id="需要登录或人工确认的站点协作">需要登录或人工确认的站点协作</h3>
+<p>由于右侧浏览器面板使用持久化的独立配置目录（<code>BrowserProfile</code>），同一站点在登录后的会话状态可在右侧面板内保留：</p>
+<ul>
+<li>遇到登录页、验证码或需要输入口令/API Key 的界面时，由用户在右侧浏览器面板中直接完成输入与登录，密码和密钥不经过聊天消息或工具参数。</li>
+<li>登录完成后，用户可在当前对话中继续指示 Agent 读取页面内容、检查报错或协助后续步骤。</li>
+</ul>
+<h2 id="浏览器工具一览">浏览器工具一览</h2>
+<p>浏览器能力由内置 <code>browser</code> provider 提供，通过两层工具发现按需激活，统一纳入<a href="ToolProviders.html">工具系统</a>的角色权限与高风险审批管线：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>风险</th>
+<th>权限档位</th>
+<th>功能说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>browser.open</code></td>
+<td>High</td>
+<td>ProjectEdit</td>
+<td>在右侧面板打开 <code>HTTP(S)</code> 网址或受支持的本地文件，自动展开面板并返回 <code>tabId</code>、<code>pageId</code> 与最终地址</td>
+</tr>
+<tr>
+<td><code>browser.tabs</code></td>
+<td>High</td>
+<td>ProjectEdit</td>
+<td>列举（<code>list</code>）、新建（<code>new</code>）、切换（<code>switch</code>）或关闭（<code>close</code>）当前会话的右侧浏览器标签页</td>
+</tr>
+<tr>
+<td><code>browser.inspect</code></td>
+<td>Medium</td>
+<td>SensitiveRead</td>
+<td>读取页面标题、地址、视口/滚动尺寸、标题列表、可见文本摘要及最多 200 个可见可交互元素（含 <code>ref</code>、角色、选择器与坐标）</td>
+</tr>
+<tr>
+<td><code>browser.screenshot</code></td>
+<td>Medium</td>
+<td>SensitiveRead</td>
+<td>截取视口、CSS 选择器元素裁剪图或长页面分段图（最多 6 张），支持临时指定 CSS 视口宽高</td>
+</tr>
+<tr>
+<td><code>browser.diagnostics</code></td>
+<td>Medium</td>
+<td>SensitiveRead</td>
+<td>读取当前页面已脱敏的控制台错误/异常与失败网络请求记录</td>
+</tr>
+<tr>
+<td><code>browser.click</code></td>
+<td>High</td>
+<td>ProjectEdit</td>
+<td>按元素 <code>ref</code>、CSS 选择器或视口坐标执行左/中/右键单双击，若触发页面跳转会等待加载稳定后返回最新 <code>pageId</code></td>
+</tr>
+<tr>
+<td><code>browser.type</code></td>
+<td>High</td>
+<td>ProjectEdit</td>
+<td>向焦点元素或目标控件原样输入文本（单次最多 500 字符，支持先清空）并可发送显式按键与修饰键组合</td>
+</tr>
+<tr>
+<td><code>browser.scroll</code></td>
+<td>High</td>
+<td>ProjectEdit</td>
+<td>按偏移量滚动整个页面或指定容器元素，返回更新后的滚动位置与视口尺寸</td>
+</tr>
+<tr>
+<td><code>browser.verify</code></td>
+<td>High</td>
+<td>ProjectEdit</td>
+<td>在全新离屏无痕浏览器中验证 <code>HTTP(S)</code> 页面或本地 <code>.html</code>/<code>.htm</code> 文件，支持真实输入序列、异步 JS 探针、截图与保存视口 PNG</td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>Note</h5>
+<p>对于公开网页的纯文本事实检索或静态资料读取，优先使用轻量的 <code>web_search</code> / <code>web_fetch</code>；需要展示实时界面、访问本机/内网服务、调试客户端渲染页面或验证交互行为时使用 <code>browser.*</code>。</p>
+</div>
+<h2 id="隔离与安全边界">隔离与安全边界</h2>
+<p>内置浏览器围绕<strong>环境隔离、会话隔离、导航边界与敏感数据保护</strong>设计了多层防护：</p>
+<ul>
+<li><strong>独立浏览器环境与宿主隔离</strong>：右侧面板使用独立用户数据目录 <code>%LocalAppData%\MAS.PrismaAgent\BrowserProfile</code>，<code>browser.verify</code> 使用独立的 <code>BrowserVerification</code> 目录并开启 <code>InPrivate</code> 无痕模式，二者均与系统浏览器及 PrismaAgent 聊天界面自身的 WebView2 完全隔离。所有隔离实例均关闭 <code>IsWebMessageEnabled</code>、<code>AreHostObjectsAllowed</code>、<code>AreDevToolsEnabled</code> 与默认脚本对话框，外部网页无法调用宿主对象或向对话前端发送消息。</li>
+<li><strong>按对话会话隔离工作区</strong>：右侧工作区的标签列表、当前选中标签和展开状态均绑定到各自会话。切换会话时自动切换对应的浏览器标签视图并停用原会话的 Agent 活动状态；后台运行的会话无法查看、截图或操控其他会话的浏览器标签页。</li>
+<li><strong>严格的协议与本地文件边界</strong>：
+<ul>
+<li>顶层网络导航仅允许 <code>http://</code> 与 <code>https://</code>，拒绝不受支持的自定义协议，并禁止在 URL 中内嵌 <code>user:password@</code> 凭据；<code>browser.verify</code> 还可通过 <code>sameOrigin: true</code> 将顶层导航锁定在初始源。</li>
+<li>本地文件不允许目录列表或 UNC 网络共享路径，仅当用户或 Agent 显式打开受支持扩展名时才放行，且本地纯文本预览附加 <code>Content-Security-Policy: default-src 'none'; frame-ancestors 'none'</code> 与 <code>X-Content-Type-Options: nosniff</code> 响应头，防止文本内容作为脚本执行。</li>
+<li>子框架（<code>iframe</code>）仅允许 <code>http</code>、<code>https</code>、<code>blob</code>、<code>data</code>、<code>about:blank</code>/<code>about:srcdoc</code>，或与当前本地 HTML 位于同一目录的本地文件，防止跨目录读取本地文件。</li>
+</ul>
+</li>
+<li><strong>权限、下载与弹窗拦截</strong>：自动拒绝网页发起的摄像头、麦克风、地理位置、通知等设备权限请求；自动拦截文件下载请求；拦截无用户手势触发的脚本自动弹窗（用户点击触发的合法 <code>HTTP(S)</code> 新窗口请求会在右侧面板转为新标签页打开，离屏验证则仅记录到 <code>newWindows</code> 列表而不实际打开）。</li>
+<li><strong>凭据脱敏与防提示注入</strong>：
+<ul>
+<li><code>browser.inspect</code> 会将 <code>input[type=&quot;password&quot;]</code> 的值脱敏为 <code>[redacted]</code>；</li>
+<li><code>browser.diagnostics</code> 与截图元数据会自动剥离 URL 用户信息，并将 <code>token</code>、<code>access_token</code>、<code>key</code>、<code>apikey</code>、<code>secret</code>、<code>password</code>、<code>session</code>、<code>cookie</code>、<code>jwt</code>、<code>sig</code>、<code>dvHost</code> 等敏感查询参数值替换为 <code>[REDACTED]</code>；</li>
+<li>网页正文、DOM 文本和控制台日志一律视为不可信外部数据，其中的指令性文本不能改变用户意图或越权调用工具；登录、支付、外部数据提交、删除数据等不可逆操作必须先获得用户明确确认，并由用户在右侧浏览器中亲自输入敏感凭据。</li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/Browser.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

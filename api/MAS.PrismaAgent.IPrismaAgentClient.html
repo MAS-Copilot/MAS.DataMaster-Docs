@@ -158,7 +158,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
   <h3 id="MAS_PrismaAgent_IPrismaAgentClient_AddComposerAttachmentsAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Attachments_AttachmentReference__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.AddComposerAttachmentsAsync(System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Attachments.AttachmentReference})">
   AddComposerAttachmentsAsync(IReadOnlyList&lt;AttachmentReference&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L98"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L102"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>把新导入的附件加到输入框的待发送列表</p>
@@ -285,9 +285,9 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
   <a id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderConversationListAsync*"></a>
 
-  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String_" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderConversationListAsync(System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Conversations.ConversationSummary},System.String)">
-  RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt;, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String_System_String_System_Nullable_System_Int64__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderConversationListAsync(System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Conversations.ConversationSummary},System.String,System.String,System.Nullable{System.Int64})">
+  RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt;, string, string?, long?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L126"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>更新前端侧栏中的会话列表</p>
@@ -295,7 +295,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt; conversations, string activeConversationId)</code></pre>
+    <pre><code class="lang-csharp hljs">Task RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt; conversations, string activeConversationId, string? draftConversationId = null, long? activation = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -306,6 +306,12 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
     <dt><code>activeConversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>当前激活的会话标识</p>
 </dd>
+    <dt><code>draftConversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>当前尚未发送消息的空白新会话标识；没有时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+    <dt><code>activation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd><p>生成会话投影时的激活代次</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
@@ -321,7 +327,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
 
 
-  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String__remarks">Remarks</h4>
+  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String_System_String_System_Nullable_System_Int64___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>会话列表属于导航状态，不作为任何单个会话的历史事件持久化</p>
 </div>
 
@@ -330,9 +336,9 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
   <a id="MAS_PrismaAgent_IPrismaAgentClient_RenderPendingInputsAsync_" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderPendingInputsAsync*"></a>
 
-  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RenderPendingInputsAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Agent_PendingUserInput__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderPendingInputsAsync(System.String,System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Agent.PendingUserInput})">
-  RenderPendingInputsAsync(string, IReadOnlyList&lt;PendingUserInput&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RenderPendingInputsAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Agent_PendingUserInput__System_Nullable_System_Int64__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderPendingInputsAsync(System.String,System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Agent.PendingUserInput},System.Nullable{System.Int64})">
+  RenderPendingInputsAsync(string, IReadOnlyList&lt;PendingUserInput&gt;, long?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L140"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步刷新输入区上方的待发送插话列表</p>
@@ -340,7 +346,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task RenderPendingInputsAsync(string conversationId, IReadOnlyList&lt;PendingUserInput&gt; inputs)</code></pre>
+    <pre><code class="lang-csharp hljs">Task RenderPendingInputsAsync(string conversationId, IReadOnlyList&lt;PendingUserInput&gt; inputs, long? activation = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -351,6 +357,9 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
     <dt><code>inputs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.PrismaAgent.Agent.PendingUserInput.html">PendingUserInput</a>&gt;</dt>
     <dd><p>按入队顺序排列的待处理插话</p>
 </dd>
+    <dt><code>activation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd><p>生成队列投影时的激活代次</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
@@ -366,7 +375,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
 
 
-  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RenderPendingInputsAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Agent_PendingUserInput___remarks">Remarks</h4>
+  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RenderPendingInputsAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Agent_PendingUserInput__System_Nullable_System_Int64___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>插话队列只在内存中，不入会话日志；被注入后才以 <code>user.message</code> 事件进入时间线</p>
 </div>
 
@@ -375,9 +384,9 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
   <a id="MAS_PrismaAgent_IPrismaAgentClient_RestoreComposerDraftAsync_" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RestoreComposerDraftAsync*"></a>
 
-  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RestoreComposerDraftAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Attachments_AttachmentReference__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RestoreComposerDraftAsync(System.String,System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Attachments.AttachmentReference})">
-  RestoreComposerDraftAsync(string, IReadOnlyList&lt;AttachmentReference&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L91"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RestoreComposerDraftAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Attachments_AttachmentReference__System_String_" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RestoreComposerDraftAsync(System.String,System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Attachments.AttachmentReference},System.String)">
+  RestoreComposerDraftAsync(string, IReadOnlyList&lt;AttachmentReference&gt;, string?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L92"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>将未发送成功的内容恢复到输入框</p>
@@ -385,7 +394,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task RestoreComposerDraftAsync(string content, IReadOnlyList&lt;AttachmentReference&gt; attachments)</code></pre>
+    <pre><code class="lang-csharp hljs">Task RestoreComposerDraftAsync(string content, IReadOnlyList&lt;AttachmentReference&gt; attachments, string? conversationId = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -396,6 +405,9 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
     <dt><code>attachments</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.PrismaAgent.Attachments.AttachmentReference.html">AttachmentReference</a>&gt;</dt>
     <dd><p>要一并恢复的附件；没有时传空集合</p>
 </dd>
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>发起本次发送的会话标识；省略时回退到当前激活会话</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
@@ -411,7 +423,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
 
 
-  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RestoreComposerDraftAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Attachments_AttachmentReference___remarks">Remarks</h4>
+  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RestoreComposerDraftAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Attachments_AttachmentReference__System_String__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>附件必须跟着文字一起还原。只还原文字等于让用户重新选一遍文件，
 而那些文件其实已经导入完毕、就在会话目录里</p>
 </div>
@@ -423,7 +435,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
   <h3 id="MAS_PrismaAgent_IPrismaAgentClient_ShowToastMessageAsync_System_String_MAS_SharedLibrary_InstantMessage_InfoLevel_" data-uid="MAS.PrismaAgent.IPrismaAgentClient.ShowToastMessageAsync(System.String,MAS.SharedLibrary.InstantMessage.InfoLevel)">
   ShowToastMessageAsync(string, InfoLevel)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L113"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>在前端显示 Toast 消息</p>

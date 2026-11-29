@@ -128,13 +128,10 @@
 <h3 id="masdatamasterserviceschartasset">MAS.DataMaster/Services/ChartAsset</h3>
 <p><code>ChartAssetWebModule</code> 将 ChartAsset 接入本地 Web Host，处理静态文件请求与页面查询请求。</p>
 <h3 id="masdatamasternamedpipeipcchartasset">MAS.DataMaster/NamedPipeIpc/ChartAsset</h3>
-<p><code>ChartAssetToolProvider</code> 向 PrismaAgent/IPC 暴露 <code>chartAsset.*</code> 工具，包括资产查询、校验、注册、注销、恢复、预览、运行验证和封面生成。</p>
+<p><code>ChartAssetToolProvider</code> 向 PrismaAgent/IPC 暴露 <code>chartAsset.*</code> 工具，包括资产查询、校验、注册、注销、恢复、SQL 预览、本机页面地址和封面登记。</p>
 <p>其中 <code>chartAsset.preview</code> 调用的也是 <code>IChartAssetQueryService</code>，并且与页面 HTTP 查询共用同一个 <code>ChartAssetQueryRequestParser</code> 完成请求解析、参数类型转换与校验，两条入口的参数语义完全一致。</p>
-<p><code>chartAsset.verify</code> 除了收集 JS 错误、失败请求与页面统计，还提供两项面向 Agent 的能力：</p>
-<ul>
-<li><code>path</code>：传入本地 <code>.html</code>/<code>.htm</code> 绝对路径即可直接通过 <code>file://</code> 验证独立页面，不需要工程、不需要注册资产、不需要启动 Host；与 <code>assetIdOrName</code> 二选一。</li>
-<li><code>probe</code>：可选 JS 探针，在页面静置后于页面上下文求值，最后一个表达式的值以 JSON 原样回读到结果的 <code>probe</code> 字段。它让没有视觉输入的模型能以文本方式回读渲染结果（几何、计算样式、可见性、溢出、展开态）。探针以 <code>eval</code> 包在 try/catch 中执行，失败原因写入 <code>probeError</code>，不影响 <code>success</code> 判定；结果超过 20000 字符会被拒绝，要求在脚本内先裁剪。</li>
-</ul>
+<p>使用 <code>browser.verify</code> 验证页面。已登记的资产先通过 <code>chartAsset.pageUrl</code> 获取地址，再把该地址作为 <code>url</code>，独立 HTML 文件可用 <code>url</code> 传入绝对路径。验证报告包含导航、控制台和网络诊断，可通过 <code>probe</code> 和 <code>actions</code> 检查页面行为，或用 <code>width</code>、<code>height</code>、<code>viewport</code>、<code>fullPage</code> 和 <code>selectors</code> 获取截图。</p>
+<p>需要封面时，在 <code>browser.verify</code> 设置 <code>saveViewport: true</code>，将 <code>savedViewportPath</code> 处的 PNG 复制到 <code>chartAsset.pageUrl</code> 返回的 <code>coverPath</code>，然后用 <code>chartAsset.setCover</code> 登记截图。通过 <code>chartAsset.pageUrl</code> 获取本机地址，再用 <code>browser.open</code> 在 Agent 侧栏实时查看。</p>
 <h2 id="资产目录">资产目录</h2>
 <p>典型资产结构：</p>
 <pre><code class="lang-text">ChartAssets/
