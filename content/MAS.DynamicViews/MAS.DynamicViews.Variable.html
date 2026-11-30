@@ -181,7 +181,7 @@
 └── CurrentSpeed
 </code></pre>
 <h3 id="配方结构体">配方结构体</h3>
-<p>配方结构体承载 PLC 与上位机之间的操作信令。Modbus 通道使用 22 个保持寄存器。S7 通道填写配方信令 DB 的编号，从标准访问 DB 的第 0 字节开始使用 46 个字节。</p>
+<p>配方结构体承载 PLC 与上位机之间的操作信令。Modbus 通道使用 22 个保持寄存器。S7 通道填写配方信令 DB 的编号及起始字节地址（默认 <code>0</code>），从标准访问 DB 的该起始字节开始使用 46 个字节。</p>
 <p>配方结构体使用固定的信令字段和顺序。S7 的 <code>RecipeId</code> 使用 ASCII 内容的 <code>STRING[20]</code>，其余字段在 TIA Portal 中逐项声明为 <code>INT</code>。配方参数通过引用普通结构体配置。</p>
 <table>
 <thead>

@@ -420,11 +420,13 @@ DisplayName
 ├── IsEnabled
 ├── AddressArea
 ├── Address
+├── StartAddress
 ├── StructureId
 ├── PollingIntervalOverride
 ├── DisplayName
 └── Description
 </code></pre>
+<p><code>StartAddress</code> 仅 S7 协议使用，表示结构体在目标 DB 块中的起始字节地址（默认 <code>0</code>，范围 <code>0~65535</code>），支持将多个结构体映射到同一 DB 的不同字节区间；Modbus 协议的起始地址仍保存在 <code>Address</code> 中。</p>
 <p><code>PollingIntervalOverride</code> 为可空毫秒值：null 表示继承设备的 <code>PollingInterval</code>，有值时仅用于延长该通道的轮询周期。设备周期是最快周期，配置值短于设备周期时仍按设备周期执行</p>
 <p>通道绑定结构体变量时保存<code>StructureId</code>，而不是直接保存变量对象，这样可以：</p>
 <ul>

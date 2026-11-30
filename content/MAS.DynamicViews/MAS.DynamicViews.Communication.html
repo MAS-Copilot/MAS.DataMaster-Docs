@@ -556,6 +556,18 @@ VariableWriteService
 <li>配方结构体当前只支持 HoldingRegisters</li>
 <li>报警结构体字段必须为 Bool，因此应使用 Coils 或 DiscreteInputs</li>
 </ul>
+<h2 id="siemens-s7-通道规则">Siemens S7 通道规则</h2>
+<p>S7 通道固定访问 PLC 标准访问数据块（DB），每个通道配置两个地址参数：</p>
+<ul>
+<li><strong>DB 号 (<code>Address</code>)</strong>：<code>1 ~ 65535</code> 的数据块编号（可带 <code>DB</code> 前缀），<code>DB0</code> 为系统保留</li>
+<li><strong>起始地址 (<code>StartAddress</code>)</strong>：结构体在 DB 中的起始字节偏移，范围 <code>0 ~ 65535</code>，默认 <code>0</code></li>
+</ul>
+<p>支持同一 S7 设备下的多个通道绑定到同一个 DB 的不同字节区间：</p>
+<ul>
+<li>单个通道需满足 <code>起始地址 + 结构体字节长度 &lt;= 65536</code></li>
+<li>同一设备、同一 DB 下的通道字节区间不能重叠（例如 <code>0 ~ 15</code> 与 <code>16 ~ 19</code> 允许共存，<code>0 ~ 15</code> 与 <code>14 ~ 17</code> 会被校验拦截）</li>
+<li>通道列表的「地址」列显示 DB 号（如 <code>10008</code>），「通道名称」列显示 <code>-</code>，「地址范围」列显示该结构体实际占用的字节区间（如 <code>16 ~ 31</code>）</li>
+</ul>
 <h2 id="结构体通讯">结构体通讯</h2>
 <p>通讯系统采用<code>结构体变量</code>作为核心通讯模型</p>
 <p>例如：</p>
