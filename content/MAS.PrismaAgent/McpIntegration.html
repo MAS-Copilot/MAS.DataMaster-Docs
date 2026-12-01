@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>MCP 集成 | DataMaster </title>
+      <title>使用 MCP 服务器 | DataMaster </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="MCP 集成 | DataMaster ">
+      <meta name="title" content="使用 MCP 服务器 | DataMaster ">
       
       
       <link rel="icon" href="../../images/favicon.ico">
@@ -85,125 +85,87 @@
         </div>
 
         <article data-uid="">
-<h1 id="mcp-集成">MCP 集成</h1>
+<h1 id="使用-mcp-服务器">使用 MCP 服务器</h1>
 
-<p>MAS.PrismaAgent 已经支持 stdio MCP server</p>
-<h2 id="当前支持范围">当前支持范围</h2>
-<p>当前 MCP provider 支持：</p>
-<ul>
-<li>按 <code>PrismaAgentConfig.McpServers</code> 读取 server 列表</li>
-<li>启动本地 stdio 进程</li>
-<li>发送 <code>initialize</code></li>
-<li>发送 <code>notifications/initialized</code></li>
-<li>调用 <code>tools/list</code> 发现工具</li>
-<li>调用 <code>tools/call</code> 执行工具</li>
-<li>将 MCP 工具暴露为 PrismaAgent 统一工具目录</li>
-<li>使用统一 <code>ToolRisk</code> 和 WebView 审批门</li>
-</ul>
-<p>因此 MCP 目前适合作为高级配置能力，而不是普通用户默认功能</p>
-<h2 id="配置模型">配置模型</h2>
-<p><code>McpServerConfig</code> 字段如下：</p>
+<p>MCP 服务器可以给 Prisma Agent 增加工具，例如查询检测记录、读取设计文件或检索内部知识库。你可以连接现有的服务器，也可以在对话里让 Agent 帮你做一个。服务器需支持 MCP <code>2026-07-28</code>。</p>
+<h2 id="添加服务器">添加服务器</h2>
+<p>打开 <strong>设置 → MCP 服务器 → 添加服务器</strong>，填写显示名称、服务器 ID 和传输方式。服务器 ID 最长 32 个字符，以小写字母或数字开头，可以使用小写字母、数字、下划线和连字符。保存后，ID 会成为工具名前缀。例如 <code>quality</code> 的工具会显示为 <code>mcp.quality.&lt;工具名&gt;</code>。</p>
+<h3 id="stdio">stdio</h3>
+<p>适用于由 Prisma Agent 启动的本地程序。把服务器提供的启动说明按下表填入。比如程序要求执行 <code>QualityMcp.exe --format json</code> 时，命令和参数按行分别填写。</p>
 <table>
 <thead>
 <tr>
-<th>字段</th>
-<th>说明</th>
+<th>设置项</th>
+<th>填法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Enabled</code></td>
-<td>是否启用该 server</td>
+<td>可执行命令</td>
+<td>填程序名或完整路径，例如 <code>C:\Mcp\QualityMcp.exe</code>。路径有空格时也直接填写</td>
 </tr>
 <tr>
-<td><code>Name</code></td>
-<td>本地唯一名称，也会参与工具名前缀</td>
+<td>启动参数</td>
+<td>按执行顺序逐项添加。例如第一项是 <code>--format</code>，第二项是 <code>json</code></td>
 </tr>
 <tr>
-<td><code>Command</code></td>
-<td>可执行命令，例如 <code>node</code>、<code>npx</code>、<code>uvx</code> 或完整路径</td>
+<td>工作目录</td>
+<td>可选。程序需从指定目录读取文件时，填该目录的绝对路径</td>
 </tr>
 <tr>
-<td><code>Arguments</code></td>
-<td>命令行参数</td>
-</tr>
-<tr>
-<td><code>WorkingDirectory</code></td>
-<td>可选工作目录</td>
-</tr>
-<tr>
-<td><code>Environment</code></td>
-<td>传给 MCP server 进程的环境变量</td>
-</tr>
-<tr>
-<td><code>Risk</code></td>
-<td>该 server 工具默认风险，默认为 <code>high</code></td>
-</tr>
-<tr>
-<td><code>ToolRiskOverrides</code></td>
-<td>按原始工具名或暴露工具名覆盖风险</td>
-</tr>
-<tr>
-<td><code>ProtocolVersion</code></td>
-<td>初始化时发送的 MCP 协议版本</td>
-</tr>
-<tr>
-<td><code>TimeoutSeconds</code></td>
-<td>单次请求超时，最大 300 秒</td>
+<td>环境变量映射</td>
+<td>可选。若服务读取 <code>QUALITY_TOKEN</code>，而本机将值存为 <code>MAS_QUALITY_TOKEN</code>，分别把这两个名称填入子进程变量名和宿主环境变量名</td>
 </tr>
 </tbody>
 </table>
-<p>示例：</p>
-<pre><code class="lang-json">{
-  &quot;McpServers&quot;: [
-    {
-      &quot;Enabled&quot;: true,
-      &quot;Name&quot;: &quot;example&quot;,
-      &quot;Command&quot;: &quot;node&quot;,
-      &quot;Arguments&quot;: [&quot;path/to/server.js&quot;],
-      &quot;Risk&quot;: &quot;high&quot;,
-      &quot;ToolRiskOverrides&quot;: {
-        &quot;safeReadOnlyTool&quot;: &quot;low&quot;
-      },
-      &quot;TimeoutSeconds&quot;: 30
-    }
-  ]
-}
-</code></pre>
-<p>未配置 <code>McpServers</code> 或列表为空时，MCP provider 返回空目录，不影响普通对话、Skill、CLI 或宿主工具</p>
-<h2 id="工具命名">工具命名</h2>
-<p>MCP 原始工具会暴露为：</p>
-<pre><code class="lang-text">mcp.&lt;server&gt;.&lt;tool&gt;
-</code></pre>
-<p>例如 server 名为 <code>github</code>，原始工具名为 <code>search_repositories</code>，则 PrismaAgent 内部工具名为：</p>
-<pre><code class="lang-text">mcp.github.search_repositories
-</code></pre>
-<p>Native function-calling 发送给模型时会再做 wire name 映射，避免 OpenAI 兼容函数名不允许点号或超长名称的问题。执行时再映射回真实工具名</p>
-<h2 id="风险控制">风险控制</h2>
-<p>MCP 工具默认风险是 <code>high</code>，这意味着每次执行前都会触发 WebView 审批卡片。只有确认某个工具是只读且安全时，才建议通过 <code>ToolRiskOverrides</code> 下调为 <code>low</code></p>
-<p>推荐策略：</p>
-<ul>
-<li>第三方 MCP server 默认 <code>Risk = &quot;high&quot;</code></li>
-<li>只读查询类工具可以单独降为 <code>low</code></li>
-<li>写文件、执行命令、访问外部系统、修改数据的工具保持 <code>high</code></li>
-<li>现场自定义 server 应先在测试环境验证工具列表、参数 schema 和错误输出</li>
-</ul>
-<h2 id="与内部工具的边界">与内部工具的边界</h2>
-<p>内部 MAS 软件 Agent 不需要为了“统一协议”而把所有能力做成 MCP。对于 MAS.DataMaster 自身能力，NamedPipe IPC 更合适：</p>
-<ul>
-<li>可以直接复用宿主 DI 和业务服务</li>
-<li>工具定义、风险、日志和权限都在同一代码体系内</li>
-<li>不需要额外进程管理和协议版本兼容</li>
-<li>异常诊断更直接</li>
-</ul>
-<p>MCP 更适合作为外部扩展接口：</p>
-<ul>
-<li>接第三方系统</li>
-<li>接开源 MCP server</li>
-<li>接非 .NET 工具</li>
-<li>让同一工具被其他 Agent 客户端复用</li>
-<li>把高依赖或高风险工具隔离到独立进程</li>
-</ul>
+<p>测试或启用本地服务器时，按页面提示核对即将执行的命令、参数和工作目录。程序会以当前 Windows 用户的权限运行，请确认程序来源可信。</p>
+<h3 id="streamable-http">Streamable HTTP</h3>
+<p>适用于已经启动、可以通过 URL 访问的服务器。<strong>MCP 端点 URL</strong> 填服务提供的完整地址，例如 <code>https://example.com/mcp</code>。本机环回地址可用 HTTP，例如 <code>http://127.0.0.1:18765/mcp</code>。</p>
+<p>服务需要 Bearer 令牌时，在 <strong>Bearer 凭据环境变量名</strong> 填存放令牌的环境变量名称。服务允许匿名连接时留空。对两种传输都一样，凭据值放在系统环境变量里。若在 Prisma Agent 运行期间修改了环境变量，重启应用后再测试。</p>
+<h2 id="测试并使用工具">测试并使用工具</h2>
+<ol>
+<li>点 <strong>测试连接</strong>。测试结果会显示发现的工具数量和名称。</li>
+<li>点 <strong>保存</strong> 并打开启用开关，等服务器显示 <strong>已就绪</strong>。</li>
+<li>发一条新消息，请 Agent 调用列表里的某个工具。例如「用 <code>mcp.quality.search_history</code> 查样例编号 S001 的结果」。若出现审批卡，核对参数后确认。工具卡显示调用成功并返回预期数据，连接就验证完成。</li>
+</ol>
+<p>服务提供的工具有变化时，点 <strong>重连</strong>。等状态恢复到 <strong>已就绪</strong> 后，在下一条对话消息里使用新工具。暂时不用时关闭启用开关，之后可以重新启用。</p>
+<h2 id="让-agent-帮你创建-mcp">让 Agent 帮你创建 MCP</h2>
+<p>可以直接在对话里描述工具要做什么，以及希望它访问什么数据。例如：</p>
+<blockquote>
+<p>帮我在当前工作区创建一个本地 stdio MCP。提供一个只读工具，按序列号从样例文件查询检测记录。用样例数据自测，并给我 Prisma Agent 设置页需要填写的值。</p>
+</blockquote>
+<p>Agent 可以用现有 CLI 编写服务、运行自测并生成默认停用的配置草稿。拿到配置后，按本页步骤填入设置、测试并启用。如果已有服务，只要把启动说明或端点交给 Agent，就可以请它整理成设置页需要的字段。</p>
+<h2 id="常见问题">常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>怎么处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点击测试后连接失败</td>
+<td>stdio 检查程序路径、启动参数和工作目录。HTTP 检查服务是否已启动、端点是否填全。两种方式都需要服务支持 <code>2026-07-28</code></td>
+</tr>
+<tr>
+<td>提示缺少环境变量或拒绝访问</td>
+<td>检查变量名、令牌和服务访问权限。修改本机环境变量后重启 Prisma Agent，再试一次</td>
+</tr>
+<tr>
+<td>测试通过但工具数为零</td>
+<td>确认当前连接有权访问服务提供的工具，以及服务已注册工具</td>
+</tr>
+<tr>
+<td>工具看得到但调用失败</td>
+<td>确认服务器已启用，并在 DataMaster 中登录有相应权限的账号，检查工具审批结果。刚重连时，等就绪后再发一条消息</td>
+</tr>
+<tr>
+<td>工具调用超时</td>
+<td>先到服务端确认操作是否已经执行，再决定是否重试。耗时确实较长时，可在设置里调整超时</td>
+</tr>
+</tbody>
+</table>
 
 </article>
 

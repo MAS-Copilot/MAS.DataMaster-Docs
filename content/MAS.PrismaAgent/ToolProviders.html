@@ -217,7 +217,7 @@
 </tr>
 <tr>
 <td><code>mcp</code></td>
-<td>stdio MCP server 工具</td>
+<td>stdio 和 Streamable HTTP MCP 工具</td>
 <td>第三方和客户扩展入口</td>
 </tr>
 </tbody>
@@ -338,10 +338,10 @@
 <h2 id="脚本工具">脚本工具</h2>
 <p>脚本 provider 支持 C# 和 Python。脚本执行属于高风险能力，适合计算、数据分析或兼容现有自动化 Skill。能够通过宿主 typed tool 完成的业务操作，不应优先生成脚本。</p>
 <h2 id="mcp-工具">MCP 工具</h2>
-<p>MCP provider 启动配置的 stdio server，完成初始化和 <code>tools/list</code> 后，将工具暴露为：</p>
+<p>MCP provider 使用 <code>2026-07-28</code> 版本连接服务器，经 <code>server/discover</code> 和 <code>tools/list</code> 发现工具，命名格式如下：</p>
 <pre><code class="lang-text">mcp.&lt;server&gt;.&lt;tool&gt;
 </code></pre>
-<p>MCP 工具默认使用高风险等级。只有明确确认只读且安全的工具才适合按名称降级。MCP 的配置、协议和风险建议见 <a href="McpIntegration.html">MCP 集成</a>。</p>
+<p>MCP 工具统一使用高风险等级，调用仍需通过宿主角色校验和当前审批策略。<a href="McpIntegration.html">MCP 服务器</a></p>
 <h2 id="风险边界">风险边界</h2>
 <p>风险等级决定 Runtime 的统一执行政策，但 provider 仍必须执行参数和业务校验：</p>
 <ul>

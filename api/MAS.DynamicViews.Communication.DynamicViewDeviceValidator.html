@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class DynamicViewDeviceValidator | DataMaster ">
       
-      <meta name="description" content="动态视图通讯设备配置校验辅助类">
+      <meta name="description" content="动态视图通讯设备配置校验辅助类：批量扫描线校验与完整区间地址分配">
       <link rel="icon" href="../images/favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -97,7 +97,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
   <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>动态视图通讯设备配置校验辅助类</p>
+  <div class="markdown summary"><p>动态视图通讯设备配置校验辅助类：批量扫描线校验与完整区间地址分配</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -156,7 +156,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_MAX_DEVICE_RETRIES" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.MAX_DEVICE_RETRIES">
   MAX_DEVICE_RETRIES
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L37"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>设备通讯失败最大重试次数</p>
@@ -187,7 +187,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_MAX_POLLING_INTERVAL" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.MAX_POLLING_INTERVAL">
   MAX_POLLING_INTERVAL
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L32"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>设备轮询周期上限，单位：毫秒</p>
@@ -218,7 +218,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_MIN_POLLING_INTERVAL" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.MIN_POLLING_INTERVAL">
   MIN_POLLING_INTERVAL
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L27"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>设备轮询周期下限，单位：毫秒</p>
@@ -250,11 +250,101 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 </h2>
 
 
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_CreateAddressAllocator_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.CreateAddressAllocator*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_CreateAddressAllocator_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.CreateAddressAllocator(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel})">
+  CreateAddressAllocator(DynamicViewCommunicationDeviceModel, IEnumerable&lt;DynamicViewVariableModel&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>创建可复用的设备通道地址分配器（用于批量添加通道时按 O(1) 摊还开销顺序分配并实时跟踪占用区间）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DynamicViewDeviceValidator.ChannelAddressAllocator CreateAddressAllocator(DynamicViewCommunicationDeviceModel device, IEnumerable&lt;DynamicViewVariableModel&gt; structures)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd><p>目标设备</p>
+</dd>
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd><p>全工程结构体集合</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.html">DynamicViewDeviceValidator</a>.<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ChannelAddressAllocator.html">ChannelAddressAllocator</a></dt>
+    <dd><p>通道地址分配器实例</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_FindExistingStructureBinding_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.FindExistingStructureBinding*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_FindExistingStructureBinding_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.FindExistingStructureBinding(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,MAS.DynamicViews.DynamicViewVariableModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel})">
+  FindExistingStructureBinding(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel?, DynamicViewVariableModel, IEnumerable&lt;DynamicViewCommunicationDeviceModel&gt;?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>查找指定结构体在工程中已存在的其他绑定位置（用于界面展示“已绑定”提示，不作为禁止绑定的冲突条件）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DynamicViewDeviceValidator.StructureBindingLocation? FindExistingStructureBinding(DynamicViewCommunicationDeviceModel device, DynamicViewCommunicationChannelModel? channel, DynamicViewVariableModel structure, IEnumerable&lt;DynamicViewCommunicationDeviceModel&gt;? devices = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd><p>目标通道所属设备</p>
+</dd>
+    <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
+    <dd><p>目标通道；查找时自动排除该通道自身</p>
+</dd>
+    <dt><code>structure</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a></dt>
+    <dd><p>待查找结构体</p>
+</dd>
+    <dt><code>devices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a>&gt;</dt>
+    <dd><p>全工程设备集合；为空时仅检查 <code class="paramref">device</code> 内部</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.html">DynamicViewDeviceValidator</a>.<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.StructureBindingLocation.html">StructureBindingLocation</a></dt>
+    <dd><p>首个已绑定的设备与通道；未绑定到其他通道时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_GetAllowedAccessModes_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.GetAllowedAccessModes*"></a>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_GetAllowedAccessModes_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.GetAllowedAccessModes(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel)">
   GetAllowedAccessModes(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L188"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L262"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取指定通道允许绑定的结构体访问模式集合</p>
@@ -268,18 +358,15 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
-    <dd><p>通道所属设备</p>
-</dd>
+    <dd></dd>
     <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
-    <dd><p>通讯通道</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableAccessMode.html">DynamicViewVariableAccessMode</a>&gt;</dt>
-    <dd><p>允许的访问模式集合</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -296,7 +383,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_GetAllowedStructureUsages_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.GetAllowedStructureUsages(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel)">
   GetAllowedStructureUsages(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L212"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L283"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取指定通道允许绑定的结构体用途</p>
@@ -310,18 +397,15 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
-    <dd><p>通道所属设备</p>
-</dd>
+    <dd></dd>
     <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
-    <dd><p>通讯通道</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableUsage.html">DynamicViewVariableUsage</a>&gt;</dt>
-    <dd><p>允许绑定的结构体用途</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -338,7 +422,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_IsAccessModeCompatible_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.IsAccessModeCompatible(MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,MAS.DynamicViews.DynamicViewVariableModel)">
   IsAccessModeCompatible(DynamicViewCommunicationChannelModel, DynamicViewVariableModel)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L168"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L245"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>判断通道地址区域与结构体访问模式是否兼容</p>
@@ -352,17 +436,152 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
-    <dd><p>通讯通道</p>
-</dd>
+    <dd></dd>
     <dt><code>structure</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a></dt>
-    <dd><p>结构体</p>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_IsUsageCompatible_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.IsUsageCompatible*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_IsUsageCompatible_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableUsage_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.IsUsageCompatible(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,MAS.DynamicViews.DynamicViewVariableUsage)">
+  IsUsageCompatible(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel, DynamicViewVariableUsage)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L294"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断指定结构体用途是否与目标通道兼容</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsUsageCompatible(DynamicViewCommunicationDeviceModel device, DynamicViewCommunicationChannelModel channel, DynamicViewVariableUsage usage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd></dd>
+    <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
+    <dd></dd>
+    <dt><code>usage</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableUsage.html">DynamicViewVariableUsage</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_SuggestNextChannelAddress_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.SuggestNextChannelAddress*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_SuggestNextChannelAddress_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_String_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__MAS_DynamicViews_DynamicViewVariableModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.SuggestNextChannelAddress(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,System.String,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel},MAS.DynamicViews.DynamicViewVariableModel)">
+  SuggestNextChannelAddress(DynamicViewCommunicationDeviceModel, string, IEnumerable&lt;DynamicViewVariableModel&gt;, DynamicViewVariableModel?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L98"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>为指定设备推荐下一个不冲突的通道地址（兼容旧签名；若空间已满则回退为上限地址）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static (string Address, int StartAddress) SuggestNextChannelAddress(DynamicViewCommunicationDeviceModel device, string addressArea, IEnumerable&lt;DynamicViewVariableModel&gt; structures, DynamicViewVariableModel? targetStructure = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd></dd>
+    <dt><code>addressArea</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>targetStructure</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.int32-.address">Address</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.int32-.startaddress">StartAddress</a>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_TryAllocateNextChannelAddress_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.TryAllocateNextChannelAddress*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_TryAllocateNextChannelAddress_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_String_MAS_DynamicViews_DynamicViewVariableModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ChannelAddressAllocation__System_String__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.TryAllocateNextChannelAddress(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,System.String,MAS.DynamicViews.DynamicViewVariableModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel},MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ChannelAddressAllocation@,System.String@)">
+  TryAllocateNextChannelAddress(DynamicViewCommunicationDeviceModel, string, DynamicViewVariableModel?, IEnumerable&lt;DynamicViewVariableModel&gt;, out ChannelAddressAllocation, out string?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>按完整占用区间为指定设备尝试分配下一个不重叠且不越界的通道地址</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryAllocateNextChannelAddress(DynamicViewCommunicationDeviceModel device, string addressArea, DynamicViewVariableModel? targetStructure, IEnumerable&lt;DynamicViewVariableModel&gt; structures, out DynamicViewDeviceValidator.ChannelAddressAllocation allocation, out string? failureReason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd><p>目标设备</p>
+</dd>
+    <dt><code>addressArea</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Modbus 地址区域（S7 协议忽略）</p>
+</dd>
+    <dt><code>targetStructure</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a></dt>
+    <dd><p>待绑定结构体；为空表示按单地址占位（新建/复制空通道）</p>
+</dd>
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd><p>全工程结构体集合，用于计算已有通道占用的地址长度</p>
+</dd>
+    <dt><code>allocation</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.html">DynamicViewDeviceValidator</a>.<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ChannelAddressAllocation.html">ChannelAddressAllocation</a></dt>
+    <dd><p>分配成功时的地址与起始字节偏移</p>
+</dd>
+    <dt><code>failureReason</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>无法分配合法区间时的明确原因</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>兼容返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>；否则返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a></p>
+    <dd><p>找到合法区间返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>；否则返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a></p>
 </dd>
   </dl>
 
@@ -378,9 +597,9 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateChannel_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateChannel*"></a>
 
-  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateChannel_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateChannel(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel})">
-  ValidateChannel(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel, IEnumerable&lt;DynamicViewVariableModel&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateChannel_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__System_Collections_Generic_IEnumerable_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateChannel(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel},System.Collections.Generic.IEnumerable{MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel})">
+  ValidateChannel(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel, IEnumerable&lt;DynamicViewVariableModel&gt;, IEnumerable&lt;DynamicViewCommunicationDeviceModel&gt;?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L100"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>校验设备下的单个通道定义</p>
@@ -388,7 +607,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string? ValidateChannel(DynamicViewCommunicationDeviceModel device, DynamicViewCommunicationChannelModel channel, IEnumerable&lt;DynamicViewVariableModel&gt; structures)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ValidateChannel(DynamicViewCommunicationDeviceModel device, DynamicViewCommunicationChannelModel channel, IEnumerable&lt;DynamicViewVariableModel&gt; structures, IEnumerable&lt;DynamicViewCommunicationDeviceModel&gt;? devices = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -402,12 +621,67 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
     <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
     <dd><p>同一工程内的全部结构体集合，用于关联校验</p>
 </dd>
+    <dt><code>devices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a>&gt;</dt>
+    <dd><p>保留参数，与既有调用签名保持兼容</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>错误描述；校验通过返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateChannel_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__System_Collections_Generic_IEnumerable_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>允许同一结构体绑定到多个地址不重叠的通道或跨设备同步绑定，
+同时严格拦截同设备同地址区域（Modbus）或同 DB（S7）的地址区间重叠与越界</p>
+</div>
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateChannelAddressOverlap_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateChannelAddressOverlap*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateChannelAddressOverlap_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateChannelAddressOverlap(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,MAS.DynamicViews.DynamicViewVariableModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel})">
+  ValidateChannelAddressOverlap(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel, DynamicViewVariableModel?, IEnumerable&lt;DynamicViewVariableModel&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L226"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验将目标结构体绑定到指定通道时是否会与同设备其他通道产生地址区间重叠</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? ValidateChannelAddressOverlap(DynamicViewCommunicationDeviceModel device, DynamicViewCommunicationChannelModel channel, DynamicViewVariableModel? structure, IEnumerable&lt;DynamicViewVariableModel&gt; structures)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd><p>通道所属设备</p>
+</dd>
+    <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
+    <dd><p>目标通道</p>
+</dd>
+    <dt><code>structure</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a></dt>
+    <dd><p>候选结构体</p>
+</dd>
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd><p>全工程结构体集合</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>存在地址重叠时返回冲突描述；否则返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
 </dd>
   </dl>
 
@@ -425,7 +699,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateDevice_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateDevice(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel})">
   ValidateDevice(DynamicViewCommunicationDeviceModel, IEnumerable&lt;DynamicViewCommunicationDeviceModel&gt;?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L61"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>校验单个设备定义（不含通道）</p>
@@ -459,10 +733,96 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
 
 
-  <h4 class="section" id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateDevice_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel___remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>此方法集中定义设备配置的取值范围规则，所有写入入口均应调用此方法。
-该校验可在持久化前识别无效轮询周期、端口和 IP 地址，避免将配置错误延迟至运行时暴露</p>
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateDeviceChannels_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateDeviceChannels*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateDeviceChannels_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateDeviceChannels(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel})">
+  ValidateDeviceChannels(DynamicViewCommunicationDeviceModel, IEnumerable&lt;DynamicViewVariableModel&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>批量校验指定设备下的全部通道（O(N log N) 扫描线检测重叠，避免大通道集合下的 O(N²) 退化）</p>
 </div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IReadOnlyDictionary&lt;DynamicViewCommunicationChannelModel, string?&gt; ValidateDeviceChannels(DynamicViewCommunicationDeviceModel device, IEnumerable&lt;DynamicViewVariableModel&gt; structures)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd><p>待校验设备</p>
+</dd>
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd><p>工程内全部结构体集合</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>按通道实例映射的校验错误文本；校验通过时对应值为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateDeviceChannels_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>结果字典按通道对象引用索引，确保同设备内即便存在大小写冲突或重复的旧工程 <code>ChannelId</code>，每个通道的校验错误仍独立保留。</p>
+</div>
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateStructureCompatibility_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateStructureCompatibility*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ValidateStructureCompatibility_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ValidateStructureCompatibility(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,MAS.DynamicViews.DynamicViewVariableModel)">
+  ValidateStructureCompatibility(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel, DynamicViewVariableModel)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.cs/#L190"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验通道与目标结构体的基础兼容性（用途、访问模式与协议布局），不检查与其他通道的地址重叠</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? ValidateStructureCompatibility(DynamicViewCommunicationDeviceModel device, DynamicViewCommunicationChannelModel channel, DynamicViewVariableModel structure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd><p>通道所属设备</p>
+</dd>
+    <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
+    <dd><p>通讯通道</p>
+</dd>
+    <dt><code>structure</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a></dt>
+    <dd><p>待绑定结构体</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>不兼容原因；兼容返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
 
 
 

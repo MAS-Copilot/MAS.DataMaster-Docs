@@ -195,6 +195,219 @@
 <li>展开改动卡片取值、撤销与重做（<code>loadWorkspaceChanges</code>、<code>revertWorkspace</code>、<code>redoWorkspace</code>）</li>
 </ul>
 <p><code>MainViewModel</code> 统一接收并分发这些消息</p>
+<h2 id="mcp-设置消息">MCP 设置消息</h2>
+<p>用户配置步骤见 <a href="McpIntegration.html">MCP 服务器</a>。</p>
+<p>设置页用现有的 <code>window.chrome.webview.postMessage({...})</code> 发请求。后端统一回调 <code>window.applyMcpSettingsState(payload)</code>。前端在请求前先注册回调，为每次请求传字符串 <code>requestId</code>，用回包的相同 ID 匹配请求。并发请求可以乱序返回。编辑表单时可以独立维护草稿，避免状态轮询覆盖用户输入。</p>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>请求字段</th>
+<th>成功后的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getMcpSettings</code></td>
+<td><code>requestId</code></td>
+<td>返回保存的服务器及当前状态</td>
+</tr>
+<tr>
+<td><code>saveMcpServer</code></td>
+<td><code>requestId</code>、<code>server</code>、可选 <code>isLaunchConfirmed</code></td>
+<td>按 ID 新增或整条更新，先落盘，再应用启停。启用时后台连接</td>
+</tr>
+<tr>
+<td><code>deleteMcpServer</code></td>
+<td><code>requestId</code>、<code>id</code></td>
+<td>删除已保存配置并撤销其工具</td>
+</tr>
+<tr>
+<td><code>refreshMcpServer</code></td>
+<td><code>requestId</code>、<code>id</code></td>
+<td>对已保存且启用的服务器重新连接并列出工具。包括失败后的重试</td>
+</tr>
+<tr>
+<td><code>testMcpServer</code></td>
+<td><code>requestId</code>、<code>server</code>、可选 <code>isLaunchConfirmed</code></td>
+<td>用表单草稿单独连接并列出工具，随后关闭测试连接。回包的 <code>test</code> 是测试结果</td>
+</tr>
+</tbody>
+</table>
+<p>服务端尚未完成连接时保存或重试可以先成功返回。设置页打开期间可在有 <code>connecting</code> 项时，每 500–1000 ms 请求一次 <code>getMcpSettings</code>，离开页面时停止轮询。已保存并启用的服务器可用 <code>refreshMcpServer</code> 重试。测试已启用的同一 stdio 配置会另起一个进程，设置页上的重连按钮应发送 <code>refreshMcpServer</code>。</p>
+<h3 id="服务器配置">服务器配置</h3>
+<p>新建 stdio 示例。</p>
+<pre><code class="lang-json">{
+  &quot;type&quot;: &quot;saveMcpServer&quot;,
+  &quot;requestId&quot;: &quot;mcp-1&quot;,
+  &quot;isLaunchConfirmed&quot;: true,
+  &quot;server&quot;: {
+    &quot;id&quot;: &quot;quality&quot;,
+    &quot;name&quot;: &quot;质量追溯&quot;,
+    &quot;isEnabled&quot;: true,
+    &quot;transport&quot;: &quot;stdio&quot;,
+    &quot;command&quot;: &quot;C:\\Tools\\QualityMcp.exe&quot;,
+    &quot;arguments&quot;: [&quot;--format&quot;, &quot;json&quot;],
+    &quot;workingDirectory&quot;: &quot;C:\\Tools&quot;,
+    &quot;environmentVariables&quot;: {
+      &quot;QUALITY_API_TOKEN&quot;: &quot;MAS_QUALITY_TOKEN&quot;
+    },
+    &quot;timeoutSeconds&quot;: 30
+  }
+}
+</code></pre>
+<p>Streamable HTTP 的 <code>server</code> 示例。</p>
+<pre><code class="lang-json">{
+  &quot;id&quot;: &quot;quality-http&quot;,
+  &quot;name&quot;: &quot;质量追溯服务&quot;,
+  &quot;isEnabled&quot;: false,
+  &quot;transport&quot;: &quot;streamableHttp&quot;,
+  &quot;endpoint&quot;: &quot;https://quality.example.com/mcp&quot;,
+  &quot;bearerTokenVariable&quot;: &quot;MAS_QUALITY_TOKEN&quot;,
+  &quot;timeoutSeconds&quot;: 30
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>1–32 字符，首字符须为小写字母或数字，其余可含小写字母、数字、下划线和连字符。作为保存主键及工具命名空间，编辑时锁定</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>显示名，去除首尾空白后 1–80 字符</td>
+</tr>
+<tr>
+<td><code>isEnabled</code></td>
+<td>布尔值，默认 <code>false</code>。启停发送保存请求，携带完整 <code>server</code></td>
+</tr>
+<tr>
+<td><code>transport</code></td>
+<td><code>stdio</code> 或 <code>streamableHttp</code>，默认 <code>stdio</code></td>
+</tr>
+<tr>
+<td><code>command</code>、<code>arguments</code></td>
+<td>stdio 的可执行文件名或路径和独立的参数数组。命令输入框无需外层引号，参数数组保留每个参数的原义</td>
+</tr>
+<tr>
+<td><code>workingDirectory</code></td>
+<td>stdio 可选绝对路径</td>
+</tr>
+<tr>
+<td><code>environmentVariables</code></td>
+<td>stdio 可选映射，键是子进程变量名，值是 Prisma Agent 进程中的变量名。默认基础环境由 SDK 提供</td>
+</tr>
+<tr>
+<td><code>endpoint</code></td>
+<td>Streamable HTTP 的完整 MCP 端点。使用 HTTPS，环回地址可以用 HTTP。URL 禁止用户信息与片段</td>
+</tr>
+<tr>
+<td><code>bearerTokenVariable</code></td>
+<td>Streamable HTTP 的可选 Bearer 环境变量名。留空时发送无认证请求</td>
+</tr>
+<tr>
+<td><code>timeoutSeconds</code></td>
+<td>1–300 的整数，默认 30。覆盖连接与工具发现的总时间，以及每次工具调用的时间</td>
+</tr>
+</tbody>
+</table>
+<p>后端按传输类型清理另一种传输的字段。配置文件写入 <code>GlobalDefaultPath.DefaultDataPath/mcp-servers.json</code>，独立于模型和配置历史。环境变量映射只保存名称。连接时从 Prisma Agent 进程环境取值。若在应用外修改环境变量，需要重启应用使其获取新环境。请在前端引导用户把密钥放在环境变量中，避免填入命令参数或 URL。</p>
+<h3 id="启动确认">启动确认</h3>
+<p>stdio 测试、首次启用、重新启用及变更正在启用的启动配置时，前端展示完整命令、逐项参数及工作目录。用户主动确认后发送 <code>isLaunchConfirmed: true</code>。只保存为停用时无需确认，已启用且启动配置未变时可直接保存。后端在需要确认但未收到真值时返回 <code>launchConfirmationRequired</code>。本地子进程使用当前 Windows 用户的权限，工具审批在之后发生。<a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices#local-mcp-server-compromise">MCP 本地服务安全指南</a></p>
+<h3 id="回包和状态">回包和状态</h3>
+<pre><code class="lang-json">{
+  &quot;ok&quot;: true,
+  &quot;requestId&quot;: &quot;mcp-1&quot;,
+  &quot;code&quot;: null,
+  &quot;message&quot;: null,
+  &quot;protocolVersion&quot;: &quot;2026-07-28&quot;,
+  &quot;servers&quot;: [
+    {
+      &quot;server&quot;: {
+        &quot;id&quot;: &quot;quality&quot;,
+        &quot;name&quot;: &quot;质量追溯&quot;,
+        &quot;isEnabled&quot;: true,
+        &quot;transport&quot;: &quot;stdio&quot;,
+        &quot;command&quot;: &quot;C:\\Tools\\QualityMcp.exe&quot;,
+        &quot;arguments&quot;: [&quot;--format&quot;, &quot;json&quot;],
+        &quot;workingDirectory&quot;: &quot;C:\\Tools&quot;,
+        &quot;environmentVariables&quot;: {},
+        &quot;endpoint&quot;: null,
+        &quot;bearerTokenVariable&quot;: null,
+        &quot;timeoutSeconds&quot;: 30
+      },
+      &quot;status&quot;: {
+        &quot;state&quot;: &quot;ready&quot;,
+        &quot;tools&quot;: [&quot;mcp.quality.search_history&quot;],
+        &quot;code&quot;: null,
+        &quot;message&quot;: null
+      }
+    }
+  ],
+  &quot;test&quot;: null
+}
+</code></pre>
+<ul>
+<li><code>status.state</code> 为 <code>disabled</code>、<code>connecting</code>、<code>ready</code> 或 <code>error</code>。<code>ready</code> 表示已完成最近一次发现，工具清单也可能为空。stdio 退出后状态转为 <code>error</code>。HTTP 连接状态反映上一次发现结果，服务的可用性也会在实际调用时验证。</li>
+<li><code>status.tools</code> 是模型侧完整工具名列表。已启用服务器的工具清单在连接时获取，需要重新发现时用 <code>refreshMcpServer</code>。目录在下一轮对话刷新。</li>
+<li>测试返回的 <code>test</code> 与 <code>status</code> 结构相同。连接失败时 <code>ok: false</code> 且 <code>test.state: &quot;error&quot;</code>。表单校验或缺少启动确认时 <code>test</code> 为 <code>null</code>。</li>
+<li><code>servers: null</code> 时保留页面原列表，显示本次请求的错误。<code>servers: []</code> 表示配置列表为空。用 <code>code</code> 匹配 UI 文案，<code>message</code> 可作兜底。服务器名、工具名和错误内容均按纯文本渲染。</li>
+<li>停用、删除和重连立即撤销旧工具。已打开的旧审批卡不能执行到新连接，后端也会请求取消正在进行的旧调用。取消或超时后，服务端可能已经开始处理，需先确认业务结果。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>错误码</th>
+<th>对应情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invalidConfig</code></td>
+<td>请求字段、类型或值无效</td>
+</tr>
+<tr>
+<td><code>launchConfirmationRequired</code></td>
+<td>stdio 启动需要用户确认</td>
+</tr>
+<tr>
+<td><code>serverNotFound</code>、<code>serverDisabled</code></td>
+<td>服务器被删除，或重连前需要启用</td>
+</tr>
+<tr>
+<td><code>settingsLoadFailed</code>、<code>settingsSaveFailed</code>、<code>settingsFailed</code></td>
+<td>读取、保存或处理配置失败</td>
+</tr>
+<tr>
+<td><code>missingEnvironmentVariable</code>、<code>invalidCredential</code>、<code>authenticationFailed</code></td>
+<td>凭据或连接环境需要修正</td>
+</tr>
+<tr>
+<td><code>timeout</code>、<code>connectionFailed</code>、<code>connectionClosed</code>、<code>unsupportedProtocol</code></td>
+<td>连接、超时或协议版本问题。只支持旧协议的服务也可能表现为通用连接失败</td>
+</tr>
+<tr>
+<td><code>invalidToolName</code>、<code>duplicateToolName</code></td>
+<td>服务端返回格式无效或不区分大小写后重复的工具名</td>
+</tr>
+</tbody>
+</table>
+<h3 id="回归验证">回归验证</h3>
+<ol>
+<li>设置入口在 <code>HTML/js/settings.js</code>，面板与回调在 <code>HTML/js/mcp-settings.js</code>。后端消息处理在 <code>MainWindow.McpSettings.cs</code>，请求及回包仅通过已校验来源的主页面。</li>
+<li>用支持 <code>2026-07-28</code> 的服务器分别测试 stdio 和 Streamable HTTP。验证停用保存、启动确认、草稿测试、启用和重连。故意提供错误地址或缺失环境变量，检查错误态和提示。</li>
+<li>启用一个带工具的服务器。DataMaster 登录管理员后，在下一轮对话搜索 <code>mcp.&lt;id&gt;</code>，激活工具并验证高风险审批。工具调用沿用 DataMaster 的 <code>mcp.*</code> 角色档位及全局审批模式。</li>
+<li>保持审批卡打开，随后停用、删除或重连该服务器。尝试继续旧审批，确认旧调用无法执行。重启客户端验证启停状态仍在，并切换模型配置验证 MCP 配置独立。</li>
+</ol>
+<p>可执行后台回归测试如下：</p>
+<pre><code class="lang-powershell">dotnet test tests/MAS.PrismaAgent/MAS.PrismaAgentUnitTest.csproj --filter FullyQualifiedName~McpBackendTest
+</code></pre>
 <h2 id="agent-timeline">Agent Timeline</h2>
 <p>Agent timeline 用于展示实际发生的 Agent 行为，例如：</p>
 <ul>
