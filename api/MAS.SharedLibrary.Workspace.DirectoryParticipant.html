@@ -89,7 +89,7 @@
 
 
   <h1 id="MAS_SharedLibrary_Workspace_DirectoryParticipant" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant" class="text-break">
-Class DirectoryParticipant  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L27"><i class="bi bi-code-slash"></i></a>
+Class DirectoryParticipant  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L25"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -169,6 +169,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <h2 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>状态形如 <code>{ &quot;files&quot;: { &quot;pages/main.html&quot;: { &quot;hash&quot;: &quot;sha256:…&quot;, &quot;size&quot;: 8890 } }, &quot;skipped&quot;: [] }</code>。
+默认启用 <a class="xref" href="MAS.SharedLibrary.Workspace.WorkspaceIgnoreDefaults.html">WorkspaceIgnoreDefaults</a> 全局忽略基线并自动读取目录内的 <code>.gitignore</code>，支持目录级剪枝。
 恢复时把清单里的文件写回去，删除清单外的文件（被忽略和超过大小上限的文件除外）</p>
 </div>
 
@@ -179,26 +180,26 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant__ctor_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.#ctor*"></a>
 
-  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant__ctor_System_Func_System_String__System_Collections_Generic_IEnumerable_System_String__System_Int64_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.#ctor(System.Func{System.String},System.Collections.Generic.IEnumerable{System.String},System.Int64)">
-  DirectoryParticipant(Func&lt;string?&gt;, IEnumerable&lt;string&gt;, long)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant__ctor_System_Func_System_String__MAS_SharedLibrary_Workspace_WorkspaceIgnoreOptions_System_Int64_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.#ctor(System.Func{System.String},MAS.SharedLibrary.Workspace.WorkspaceIgnoreOptions,System.Int64)">
+  DirectoryParticipant(Func&lt;string?&gt;, WorkspaceIgnoreOptions, long)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L80"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>磁盘目录参与者基类：状态是一份目录清单，文件内容按内容寻址存成独立对象</p>
+  <div class="markdown level1 summary"><p>使用完整的忽略选项初始化目录参与者（便于自定义工作区按需开关默认基线或扩展忽略文件名）</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected DirectoryParticipant(Func&lt;string?&gt; rootProvider, IEnumerable&lt;string&gt; ignoredPatterns, long maxFileSize = 20971520)</code></pre>
+    <pre><code class="lang-csharp hljs">protected DirectoryParticipant(Func&lt;string?&gt; rootProvider, WorkspaceIgnoreOptions ignoreOptions, long maxFileSize = 20971520)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>rootProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
-    <dd><p>根目录获取委托；切换工程后根目录会变，所以每次使用时重新获取</p>
+    <dd><p>根目录获取委托</p>
 </dd>
-    <dt><code>ignoredPatterns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
-    <dd><p>忽略规则，相对根目录，如 <code>.covers/**</code></p>
+    <dt><code>ignoreOptions</code> <a class="xref" href="MAS.SharedLibrary.Workspace.WorkspaceIgnoreOptions.html">WorkspaceIgnoreOptions</a></dt>
+    <dd><p>忽略选项</p>
 </dd>
     <dt><code>maxFileSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
     <dd><p>单文件大小上限</p>
@@ -212,10 +213,45 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
 
 
-  <h4 class="section" id="MAS_SharedLibrary_Workspace_DirectoryParticipant__ctor_System_Func_System_String__System_Collections_Generic_IEnumerable_System_String__System_Int64__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>状态形如 <code>{ &quot;files&quot;: { &quot;pages/main.html&quot;: { &quot;hash&quot;: &quot;sha256:…&quot;, &quot;size&quot;: 8890 } }, &quot;skipped&quot;: [] }</code>。
-恢复时把清单里的文件写回去，删除清单外的文件（被忽略和超过大小上限的文件除外）</p>
+
+
+
+
+  <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant__ctor_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.#ctor*"></a>
+
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant__ctor_System_Func_System_String__System_Collections_Generic_IEnumerable_System_String__System_Int64_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.#ctor(System.Func{System.String},System.Collections.Generic.IEnumerable{System.String},System.Int64)">
+  DirectoryParticipant(Func&lt;string?&gt;, IEnumerable&lt;string&gt;?, long)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>初始化目录参与者（在全局默认基线与 <code>.gitignore</code> 之上叠加模块忽略规则）</p>
 </div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected DirectoryParticipant(Func&lt;string?&gt; rootProvider, IEnumerable&lt;string&gt;? ignoredPatterns = null, long maxFileSize = 20971520)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rootProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>根目录获取委托；切换工程或工作目录后根目录会变，所以每次使用时重新获取</p>
+</dd>
+    <dt><code>ignoredPatterns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>模块额外忽略规则，支持 <code>.gitignore</code> 语法与 <code>.covers/**</code> 写法</p>
+</dd>
+    <dt><code>maxFileSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>单文件大小上限</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
 
 
 
@@ -225,9 +261,40 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
 
 
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_CURRENT_IGNORE_VERSION" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.CURRENT_IGNORE_VERSION">
+  CURRENT_IGNORE_VERSION
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>统一忽略规则接入后的快照版本号（包含该版本的快照采集时已按 <code>.gitignore</code> 精确过滤，不再做静态二次剔除）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int CURRENT_IGNORE_VERSION = 2</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_DEFAULT_MAX_FILE_SIZE" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.DEFAULT_MAX_FILE_SIZE">
   DEFAULT_MAX_FILE_SIZE
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L29"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>默认的单文件大小上限，超过的文件不纳入快照</p>
@@ -255,6 +322,37 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
 
 
+
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_IGNORE_VERSION_PROPERTY" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.IGNORE_VERSION_PROPERTY">
+  IGNORE_VERSION_PROPERTY
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>快照 JSON 中的忽略规则版本字段名</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string IGNORE_VERSION_PROPERTY = &quot;ignoreVersion&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
 
@@ -263,7 +361,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_CurrentProjectId" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.CurrentProjectId">
   CurrentProjectId
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L98"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取当前打开的工程标识；未打开工程时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>，此时不拍快照</p>
@@ -295,7 +393,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_DiffOptions" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.DiffOptions">
   DiffOptions
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L105"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取结构比对选项：键字段、忽略路径、敏感路径与行比对阈值</p>
@@ -320,7 +418,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
 
   <h4 class="section" id="MAS_SharedLibrary_Workspace_DirectoryParticipant_DiffOptions_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>超过大小上限的文件清单不参与比对，由卡片单独提示</p>
+  <div class="markdown level1 remarks"><p>超过大小上限的文件清单与忽略规则元数据不参与比对</p>
 </div>
 
 
@@ -330,7 +428,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_DisplayName" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.DisplayName">
   DisplayName
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L95"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取改动卡片上显示的模块名称</p>
@@ -358,11 +456,43 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
 
 
+  <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant_IgnoreOptions_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.IgnoreOptions*"></a>
+
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_IgnoreOptions" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.IgnoreOptions">
+  IgnoreOptions
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取目录扫描与历史比对使用的忽略选项</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WorkspaceIgnoreOptions IgnoreOptions { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Workspace.WorkspaceIgnoreOptions.html">WorkspaceIgnoreOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant_Module_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.Module*"></a>
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_Module" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.Module">
   Module
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L92"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取稳定的模块标识，写进检查点清单，例如 <code>dynamicViews</code></p>
@@ -394,7 +524,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_RootDirectory" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.RootDirectory">
   RootDirectory
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L111"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取当前根目录的绝对路径；未打开工程或目录不可用时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
@@ -430,7 +560,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_CaptureAsync_MAS_SharedLibrary_Workspace_IWorkspaceObjectWriter_System_Threading_CancellationToken_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.CaptureAsync(MAS.SharedLibrary.Workspace.IWorkspaceObjectWriter,System.Threading.CancellationToken)">
   CaptureAsync(IWorkspaceObjectWriter, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L173"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步导出当前状态</p>
@@ -472,7 +602,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_CheckCanRestore" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.CheckCanRestore">
   CheckCanRestore()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L296"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>检查当前能否恢复，例如目录正被占用；返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> 表示可以恢复</p>
@@ -501,11 +631,140 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 
 
 
+  <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant_FilterIgnoredEntries_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.FilterIgnoredEntries*"></a>
+
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_FilterIgnoredEntries_System_String_MAS_SharedLibrary_Workspace_WorkspaceIgnoreOptions_System_Boolean_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.FilterIgnoredEntries(System.String,MAS.SharedLibrary.Workspace.WorkspaceIgnoreOptions,System.Boolean)">
+  FilterIgnoredEntries(string?, WorkspaceIgnoreOptions, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从历史目录快照 JSON 的 <code>files</code> 中剔除命中静态忽略规则的条目（让旧会话卡片在规则升级后也能过滤噪音）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? FilterIgnoredEntries(string? stateJson, WorkspaceIgnoreOptions options, bool isLegacyRestore = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stateJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>快照 JSON；为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> 或空时原样返回</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="MAS.SharedLibrary.Workspace.WorkspaceIgnoreOptions.html">WorkspaceIgnoreOptions</a></dt>
+    <dd><p>忽略选项</p>
+</dd>
+    <dt><code>isLegacyRestore</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>是否按旧版恢复范围过滤比对双方，包括新版快照</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>过滤后的快照 JSON</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant_FindHiddenWriteConflictsAsync_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.FindHiddenWriteConflictsAsync*"></a>
+
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_FindHiddenWriteConflictsAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.FindHiddenWriteConflictsAsync(System.String,System.String,System.Threading.CancellationToken)">
+  FindHiddenWriteConflictsAsync(string, string?, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L203"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>检查目标快照将要写回、但在当前快照中不可见（被忽略或超限）的磁盘文件是否已被手工修改</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IReadOnlyList&lt;string&gt;&gt; FindHiddenWriteConflictsAsync(string targetStateJson, string? currentStateJson, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetStateJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>待恢复的目标状态 JSON</p>
+</dd>
+    <dt><code>currentStateJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>当前状态 JSON</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</dt>
+    <dd><p>存在内容不一致的相对路径列表</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant_IsLegacySnapshot_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.IsLegacySnapshot*"></a>
+
+  <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_IsLegacySnapshot_System_String_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.IsLegacySnapshot(System.String)">
+  IsLegacySnapshot(string?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L169"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断目标快照是否按旧版范围恢复，静态忽略路径在该范围外</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsLegacySnapshot(string? stateJson)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stateJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>目标快照 JSON</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>目标使用旧版恢复范围时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_SharedLibrary_Workspace_DirectoryParticipant_RestoreAsync_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.RestoreAsync*"></a>
 
   <h3 id="MAS_SharedLibrary_Workspace_DirectoryParticipant_RestoreAsync_System_String_MAS_SharedLibrary_Workspace_IWorkspaceObjectReader_System_Threading_CancellationToken_" data-uid="MAS.SharedLibrary.Workspace.DirectoryParticipant.RestoreAsync(System.String,MAS.SharedLibrary.Workspace.IWorkspaceObjectReader,System.Threading.CancellationToken)">
   RestoreAsync(string, IWorkspaceObjectReader, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L231"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步从状态恢复</p>
@@ -550,7 +809,7 @@ Class DirectoryParticipant  <a class="header-action link-secondary" title="View 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L27" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/DirectoryParticipant.cs/#L25" class="edit-link">Edit this page</a>
         </div>
 
 

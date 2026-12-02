@@ -89,7 +89,7 @@
 
 
   <h1 id="MAS_Database_PrismaAgent_PrismaConversationRecord" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord" class="text-break">
-Class PrismaConversationRecord  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L27"><i class="bi bi-code-slash"></i></a>
+Class PrismaConversationRecord  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -169,9 +169,9 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
   <a id="MAS_Database_PrismaAgent_PrismaConversationRecord__ctor_" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.#ctor*"></a>
 
-  <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord__ctor_System_String_System_String_System_String_System_String_System_Int64_System_DateTime_System_DateTime_System_Boolean_" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.#ctor(System.String,System.String,System.String,System.String,System.Int64,System.DateTime,System.DateTime,System.Boolean)">
-  PrismaConversationRecord(string, string?, string, string, long, DateTime, DateTime, bool)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord__ctor_System_String_System_String_System_String_System_String_System_Int64_System_DateTime_System_DateTime_System_Boolean_System_Nullable_System_DateTime__" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.#ctor(System.String,System.String,System.String,System.String,System.Int64,System.DateTime,System.DateTime,System.Boolean,System.Nullable{System.DateTime})">
+  PrismaConversationRecord(string, string?, string, string, long, DateTime, DateTime, bool, DateTime?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话元数据的存储契约</p>
@@ -179,7 +179,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PrismaConversationRecord(string ConversationId, string? Title, string TitleStatus, string Status, long LastSequence, DateTime CreatedAtUtc, DateTime LastActiveAtUtc, bool HasUnread = false)</code></pre>
+    <pre><code class="lang-csharp hljs">public PrismaConversationRecord(string ConversationId, string? Title, string TitleStatus, string Status, long LastSequence, DateTime CreatedAtUtc, DateTime LastActiveAtUtc, bool HasUnread = false, DateTime? PinnedAtUtc = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -208,6 +208,9 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
     <dt><code>HasUnread</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd><p>是否有未读的完成通知</p>
 </dd>
+    <dt><code>PinnedAtUtc</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
+    <dd><p>会话置顶时间（UTC）；未置顶时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
   </dl>
 
 
@@ -217,7 +220,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
 
 
-  <h4 class="section" id="MAS_Database_PrismaAgent_PrismaConversationRecord__ctor_System_String_System_String_System_String_System_String_System_Int64_System_DateTime_System_DateTime_System_Boolean__remarks">Remarks</h4>
+  <h4 class="section" id="MAS_Database_PrismaAgent_PrismaConversationRecord__ctor_System_String_System_String_System_String_System_String_System_Int64_System_DateTime_System_DateTime_System_Boolean_System_Nullable_System_DateTime___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>跨越 MAS.Database 与调用方的边界类型：只承载可持久化的原始值，
 状态与标题状态的取值语义由调用方定义，存储层原样读写</p>
 </div>
@@ -233,7 +236,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_ConversationId" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.ConversationId">
   ConversationId
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L29"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话唯一标识</p>
@@ -265,7 +268,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_CreatedAtUtc" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.CreatedAtUtc">
   CreatedAtUtc
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L34"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话创建时间（UTC）</p>
@@ -297,7 +300,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_HasUnread" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.HasUnread">
   HasUnread
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>是否有未读的完成通知</p>
@@ -325,11 +328,43 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
 
 
+  <a id="MAS_Database_PrismaAgent_PrismaConversationRecord_IsPinned_" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.IsPinned*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_IsPinned" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.IsPinned">
+  IsPinned
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取一个值，指示该会话是否已置顶</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsPinned { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="MAS_Database_PrismaAgent_PrismaConversationRecord_LastActiveAtUtc_" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.LastActiveAtUtc*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_LastActiveAtUtc" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.LastActiveAtUtc">
   LastActiveAtUtc
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L35"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话最近一次对话活动时间（UTC）</p>
@@ -361,7 +396,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_LastSequence" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.LastSequence">
   LastSequence
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>该会话已写入的最大事件序号</p>
@@ -389,11 +424,43 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
 
 
+  <a id="MAS_Database_PrismaAgent_PrismaConversationRecord_PinnedAtUtc_" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.PinnedAtUtc*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_PinnedAtUtc" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.PinnedAtUtc">
+  PinnedAtUtc
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>会话置顶时间（UTC）；未置顶时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime? PinnedAtUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="MAS_Database_PrismaAgent_PrismaConversationRecord_Status_" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.Status*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_Status" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.Status">
   Status
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L32"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话运行状态</p>
@@ -425,7 +492,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_Title" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.Title">
   Title
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L30"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话标题；生成完成前为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
@@ -457,7 +524,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_Database_PrismaAgent_PrismaConversationRecord_TitleStatus" data-uid="MAS.Database.PrismaAgent.PrismaConversationRecord.TitleStatus">
   TitleStatus
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L31"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>标题生成状态</p>
@@ -489,7 +556,7 @@ Class PrismaConversationRecord  <a class="header-action link-secondary" title="V
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L27" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationRecord.cs/#L28" class="edit-link">Edit this page</a>
         </div>
 
 

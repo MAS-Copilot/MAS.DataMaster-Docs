@@ -451,7 +451,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_GetWorkspaceChangesAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.GetWorkspaceChangesAsync(System.String,System.String,System.Threading.CancellationToken)">
   GetWorkspaceChangesAsync(string, string, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L187"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L197"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步取某轮对工程改动的完整变更（含值，敏感值已打码）</p>
@@ -585,7 +585,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_RedoWorkspaceAsync_System_String_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RedoWorkspaceAsync(System.String,System.String,System.Boolean,System.Threading.CancellationToken)">
   RedoWorkspaceAsync(string, string, bool, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L208"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L218"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步重做一次撤销</p>
@@ -681,7 +681,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_RevertWorkspaceAsync_System_String_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RevertWorkspaceAsync(System.String,System.String,System.Boolean,System.Threading.CancellationToken)">
   RevertWorkspaceAsync(string, string, bool, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L198"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L208"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步撤销从指定轮开始的全部未撤销轮次对工程的改动</p>
@@ -723,6 +723,54 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h4 class="section" id="MAS_PrismaAgent_Conversations_IConversationManager_RevertWorkspaceAsync_System_String_System_String_System_Boolean_System_Threading_CancellationToken__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>成功后写入 <code>workspace.reverted</code> 事件，并往会话历史追加通知，下一轮模型可见</p>
+</div>
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_SetConversationPinnedAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.SetConversationPinnedAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_SetConversationPinnedAsync_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.SetConversationPinnedAsync(System.String,System.Boolean,System.Threading.CancellationToken)">
+  SetConversationPinnedAsync(string, bool, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L187"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步设置或取消一个会话的置顶状态</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; SetConversationPinnedAsync(string conversationId, bool isPinned, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>isPinned</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> 时置顶，为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> 时取消置顶</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>是否已更新；会话不在库里或仓储不可用时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="MAS_PrismaAgent_Conversations_IConversationManager_SetConversationPinnedAsync_System_String_System_Boolean_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>置顶不是一次对话活动，不推进 <code>LastActiveAt</code>，取消置顶后会回到原时间分组</p>
 </div>
 
 

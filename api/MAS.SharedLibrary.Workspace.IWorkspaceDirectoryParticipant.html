@@ -150,6 +150,38 @@ Interface IWorkspaceDirectoryParticipant  <a class="header-action link-secondary
 </h2>
 
 
+  <a id="MAS_SharedLibrary_Workspace_IWorkspaceDirectoryParticipant_IgnoreOptions_" data-uid="MAS.SharedLibrary.Workspace.IWorkspaceDirectoryParticipant.IgnoreOptions*"></a>
+
+  <h3 id="MAS_SharedLibrary_Workspace_IWorkspaceDirectoryParticipant_IgnoreOptions" data-uid="MAS.SharedLibrary.Workspace.IWorkspaceDirectoryParticipant.IgnoreOptions">
+  IgnoreOptions
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/IWorkspaceDirectoryParticipant.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取目录扫描与历史比对使用的忽略选项</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">WorkspaceIgnoreOptions IgnoreOptions { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Workspace.WorkspaceIgnoreOptions.html">WorkspaceIgnoreOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="MAS_SharedLibrary_Workspace_IWorkspaceDirectoryParticipant_RootDirectory_" data-uid="MAS.SharedLibrary.Workspace.IWorkspaceDirectoryParticipant.RootDirectory*"></a>
 
   <h3 id="MAS_SharedLibrary_Workspace_IWorkspaceDirectoryParticipant_RootDirectory" data-uid="MAS.SharedLibrary.Workspace.IWorkspaceDirectoryParticipant.RootDirectory">
@@ -174,6 +206,55 @@ Interface IWorkspaceDirectoryParticipant  <a class="header-action link-secondary
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_SharedLibrary_Workspace_IWorkspaceDirectoryParticipant_FindHiddenWriteConflictsAsync_" data-uid="MAS.SharedLibrary.Workspace.IWorkspaceDirectoryParticipant.FindHiddenWriteConflictsAsync*"></a>
+
+  <h3 id="MAS_SharedLibrary_Workspace_IWorkspaceDirectoryParticipant_FindHiddenWriteConflictsAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.SharedLibrary.Workspace.IWorkspaceDirectoryParticipant.FindHiddenWriteConflictsAsync(System.String,System.String,System.Threading.CancellationToken)">
+  FindHiddenWriteConflictsAsync(string, string?, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/IWorkspaceDirectoryParticipant.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>检查目标快照将要写回、但在当前快照中不可见（被忽略或超限）的磁盘文件是否已被手工修改</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;string&gt;&gt; FindHiddenWriteConflictsAsync(string targetStateJson, string? currentStateJson, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetStateJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>待恢复的目标状态 JSON</p>
+</dd>
+    <dt><code>currentStateJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>当前状态 JSON</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</dt>
+    <dd><p>存在内容不一致的相对路径列表</p>
+</dd>
+  </dl>
+
+
+
 
 
 

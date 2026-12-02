@@ -283,10 +283,17 @@
 <li>图表资产的条目和资产目录分成两个模块，删除与封面同时声明两者。</li>
 <li>数据采集工程不属于 DataMaster 工程文件，工程标识取工程目录路径的稳定哈希。</li>
 </ul>
+<h3 id="目录忽略规则">目录忽略规则</h3>
+<p>所有磁盘目录参与者（含未来扩展的自定义工作目录）与工程外文件扫描统一复用 <code>MAS.SharedLibrary/Workspace</code> 下的 <code>WorkspaceIgnoreMatcher</code>、<code>WorkspaceIgnoreDefaults</code> 与 <code>WorkspaceIgnoreOptions</code>：</p>
+<ul>
+<li><strong>三层叠加</strong>：全局默认基线（<code>.git/</code>、<code>.vs/</code>、<code>bin/</code>、<code>obj/</code>、<code>node_modules/</code>、<code>__pycache__/</code>、<code>.venv/</code>、<code>.mas/</code>、<code>*.tmp</code>、<code>*.pdb</code>、<code>*.user</code>、<code>Thumbs.db</code>、<code>*.db-wal</code> 等） → 模块/工作区额外规则（如 <code>dynamicViewWeb</code> 的 <code>/.covers/</code>、<code>/_sdk/</code>、<code>/_shared/</code>，<code>chartAssetFiles</code> 的 <code>/_shared/</code>） → 目录与子目录中的 <code>.gitignore</code>（支持 <code>#</code> 注释、<code>/</code> 目录限定与锚定、<code>**</code>、<code>*</code>/<code>?</code> 及 <code>!</code> 否定反选）。</li>
+<li><strong>目录级剪枝</strong>：扫描采用栈式遍历，父目录命中忽略规则后直接跳过整棵子树，不进入遍历。</li>
+<li><strong>撤销保护与历史兼容</strong>：撤销时同时尊重当前磁盘与目标快照中的忽略规则，避免修改/删除 <code>.gitignore</code> 后误删构建产物；读取历史快照重新比对时同步过滤静态忽略项。</li>
+</ul>
 <h2 id="扩展指南">扩展指南</h2>
-<p><strong>新增一个模块</strong></p>
+<p><strong>新增一个模块或自定义工作目录</strong></p>
 <ol>
-<li>继承 <code>JsonModelParticipant&lt;T&gt;</code>（内存模型）或 <code>DirectoryParticipant</code>（磁盘目录），实现取模型和提交模型（或提供根目录）；在 <code>CreateDiffOptions</code> 里配置键字段、显示字段和忽略路径。需要存二进制内容时直接实现 <code>IWorkspaceParticipant</code>。</li>
+<li>继承 <code>JsonModelParticipant&lt;T&gt;</code>（内存模型）或 <code>DirectoryParticipant</code>（磁盘目录），实现取模型和提交模型（或提供根目录）；目录参与者默认继承通用忽略基线与 <code>.gitignore</code> 解析，可通过 <code>WorkspaceIgnoreOptions</code> 追加自定义规则或扩展忽略文件名；在 <code>CreateDiffOptions</code> 里配置键字段、显示字段和忽略路径。需要存二进制内容时直接实现 <code>IWorkspaceParticipant</code>。</li>
 <li>恢复必须复用模块现有的写前守卫，守卫不通过时返回失败原因，不能部分恢复；恢复后让界面刷新并把工程标记为未保存。</li>
 <li>在 DI 中注册为 <code>IWorkspaceParticipant</code>。</li>
 <li>给这个模块的写入类工具声明 <code>MutatesModules</code>。</li>

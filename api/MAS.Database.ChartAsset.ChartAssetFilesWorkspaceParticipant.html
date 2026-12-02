@@ -89,7 +89,7 @@
 
 
   <h1 id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant" data-uid="MAS.Database.ChartAsset.ChartAssetFilesWorkspaceParticipant" class="text-break">
-Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L18"><i class="bi bi-code-slash"></i></a>
+Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L19"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -133,13 +133,31 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
       <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_DEFAULT_MAX_FILE_SIZE">DirectoryParticipant.DEFAULT_MAX_FILE_SIZE</a>
     </div>
     <div>
+      <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_CURRENT_IGNORE_VERSION">DirectoryParticipant.CURRENT_IGNORE_VERSION</a>
+    </div>
+    <div>
+      <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_IGNORE_VERSION_PROPERTY">DirectoryParticipant.IGNORE_VERSION_PROPERTY</a>
+    </div>
+    <div>
+      <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_IgnoreOptions">DirectoryParticipant.IgnoreOptions</a>
+    </div>
+    <div>
       <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_DiffOptions">DirectoryParticipant.DiffOptions</a>
     </div>
     <div>
       <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_RootDirectory">DirectoryParticipant.RootDirectory</a>
     </div>
     <div>
+      <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_FilterIgnoredEntries_System_String_MAS_SharedLibrary_Workspace_WorkspaceIgnoreOptions_System_Boolean_">DirectoryParticipant.FilterIgnoredEntries(string, WorkspaceIgnoreOptions, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_IsLegacySnapshot_System_String_">DirectoryParticipant.IsLegacySnapshot(string)</a>
+    </div>
+    <div>
       <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_CaptureAsync_MAS_SharedLibrary_Workspace_IWorkspaceObjectWriter_System_Threading_CancellationToken_">DirectoryParticipant.CaptureAsync(IWorkspaceObjectWriter, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_FindHiddenWriteConflictsAsync_System_String_System_String_System_Threading_CancellationToken_">DirectoryParticipant.FindHiddenWriteConflictsAsync(string, string, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="MAS.SharedLibrary.Workspace.DirectoryParticipant.html#MAS_SharedLibrary_Workspace_DirectoryParticipant_RestoreAsync_System_String_MAS_SharedLibrary_Workspace_IWorkspaceObjectReader_System_Threading_CancellationToken_">DirectoryParticipant.RestoreAsync(string, IWorkspaceObjectReader, CancellationToken)</a>
@@ -174,6 +192,9 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 
 
 
+  <h2 id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>平台自动铺设的 <code>_shared</code> 共享前端库与通用构建/临时噪音不纳入快照</p>
+</div>
 
 
   <h2 class="section" id="constructors">Constructors
@@ -184,7 +205,7 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 
   <h3 id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant__ctor_MAS_Database_ChartAsset_IChartAssetService_MAS_Database_ChartAsset_IChartAssetProjectPersistenceService_" data-uid="MAS.Database.ChartAsset.ChartAssetFilesWorkspaceParticipant.#ctor(MAS.Database.ChartAsset.IChartAssetService,MAS.Database.ChartAsset.IChartAssetProjectPersistenceService)">
   ChartAssetFilesWorkspaceParticipant(IChartAssetService, IChartAssetProjectPersistenceService)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L19"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>图表资产目录的工作区参与者：Agent 用 cli 文件工具写资产页面后，卡片显示 git 风格 diff，可撤销</p>
@@ -210,6 +231,9 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 
 
 
+  <h4 class="section" id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant__ctor_MAS_Database_ChartAsset_IChartAssetService_MAS_Database_ChartAsset_IChartAssetProjectPersistenceService__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>平台自动铺设的 <code>_shared</code> 共享前端库与通用构建/临时噪音不纳入快照</p>
+</div>
 
 
 
@@ -221,7 +245,7 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 
   <h3 id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant_MODULE" data-uid="MAS.Database.ChartAsset.ChartAssetFilesWorkspaceParticipant.MODULE">
   MODULE
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L27"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>模块标识</p>
@@ -257,7 +281,7 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 
   <h3 id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant_CurrentProjectId" data-uid="MAS.Database.ChartAsset.ChartAssetFilesWorkspaceParticipant.CurrentProjectId">
   CurrentProjectId
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L38"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取当前打开的工程标识；未打开工程时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>，此时不拍快照</p>
@@ -289,7 +313,7 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 
   <h3 id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant_DisplayName" data-uid="MAS.Database.ChartAsset.ChartAssetFilesWorkspaceParticipant.DisplayName">
   DisplayName
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L35"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取改动卡片上显示的模块名称</p>
@@ -321,7 +345,7 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 
   <h3 id="MAS_Database_ChartAsset_ChartAssetFilesWorkspaceParticipant_Module" data-uid="MAS.Database.ChartAsset.ChartAssetFilesWorkspaceParticipant.Module">
   Module
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L32"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取稳定的模块标识，写进检查点清单，例如 <code>dynamicViews</code></p>
@@ -353,7 +377,7 @@ Class ChartAssetFilesWorkspaceParticipant  <a class="header-action link-secondar
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L18" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/ChartAsset/Workspace/ChartAssetFilesWorkspaceParticipant.cs/#L19" class="edit-link">Edit this page</a>
         </div>
 
 
