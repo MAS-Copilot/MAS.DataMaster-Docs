@@ -203,7 +203,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_ActivateConversation_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ActivateConversation(System.String)">
   ActivateConversation(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L116"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>激活一个已有会话</p>
@@ -235,11 +235,87 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
 
 
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_ArchiveCliWorkspaceAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ArchiveCliWorkspaceAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_ArchiveCliWorkspaceAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ArchiveCliWorkspaceAsync(System.String,System.Threading.CancellationToken)">
+  ArchiveCliWorkspaceAsync(string, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步将历史工作区归档移出列表（不影响已绑定它的历史会话展示）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; ArchiveCliWorkspaceAsync(string workspaceId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>workspaceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_CanChangeCliWorkingDirectory_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.CanChangeCliWorkingDirectory*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_CanChangeCliWorkingDirectory_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.CanChangeCliWorkingDirectory(System.String)">
+  CanChangeCliWorkingDirectory(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断该会话当前是否仍允许修改 CLI 工作目录（仅尚未开始对话的新会话允许）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool CanChangeCliWorkingDirectory(string conversationId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Conversations_IConversationManager_CancelTurn_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.CancelTurn*"></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_CancelTurn_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.CancelTurn(System.String)">
   CancelTurn(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L146"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>取消指定会话的当前轮次</p>
@@ -282,7 +358,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_CreateConversationAsync_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.CreateConversationAsync(System.Threading.CancellationToken)">
   CreateConversationAsync(CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L94"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步新建一个会话并将其激活</p>
@@ -324,7 +400,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_DeleteConversationAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.DeleteConversationAsync(System.String,System.Threading.CancellationToken)">
   DeleteConversationAsync(string, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L207"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步删除一个会话及其全部历史</p>
@@ -370,7 +446,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_EditLastTurnAsync_System_String_MAS_PrismaAgent_Conversations_UserTurnInput_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.EditLastTurnAsync(System.String,MAS.PrismaAgent.Conversations.UserTurnInput)">
   EditLastTurnAsync(string, UserTurnInput)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L135"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步回退指定会话的最后一轮并以新内容重发</p>
@@ -408,11 +484,50 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
 
 
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_GetCliWorkspaceAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.GetCliWorkspaceAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_GetCliWorkspaceAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.GetCliWorkspaceAsync(System.String,System.Threading.CancellationToken)">
+  GetCliWorkspaceAsync(string, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步读取该会话绑定的 CLI 工作区；为空时使用进程默认目录</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;CliWorkspaceBinding?&gt; GetCliWorkspaceAsync(string conversationId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.CliWorkspaceBinding.html">CliWorkspaceBinding</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Conversations_IConversationManager_GetQueuedInputs_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.GetQueuedInputs*"></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_GetQueuedInputs_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.GetQueuedInputs(System.String)">
   GetQueuedInputs(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L188"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>读取会话当前的待处理插话</p>
@@ -451,7 +566,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_GetWorkspaceChangesAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.GetWorkspaceChangesAsync(System.String,System.String,System.Threading.CancellationToken)">
   GetWorkspaceChangesAsync(string, string, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L197"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L237"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步取某轮对工程改动的完整变更（含值，敏感值已打码）</p>
@@ -533,11 +648,48 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
 
 
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_ListCliWorkspacesAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ListCliWorkspacesAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_ListCliWorkspacesAsync_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ListCliWorkspacesAsync(System.Threading.CancellationToken)">
+  ListCliWorkspacesAsync(CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步读取本机历史工作区列表（置顶优先，其后按最近使用倒序）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;CliWorkspaceInfo&gt;&gt; ListCliWorkspacesAsync(CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.CliWorkspaceInfo.html">CliWorkspaceInfo</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Conversations_IConversationManager_ListConversationsAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ListConversationsAsync*"></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_ListConversationsAsync_System_Int32_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ListConversationsAsync(System.Int32,System.Int32,System.Threading.CancellationToken)">
   ListConversationsAsync(int, int, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L106"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步按最近活动时间倒序读取会话列表</p>
@@ -585,7 +737,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_RedoWorkspaceAsync_System_String_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RedoWorkspaceAsync(System.String,System.String,System.Boolean,System.Threading.CancellationToken)">
   RedoWorkspaceAsync(string, string, bool, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L218"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L258"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步重做一次撤销</p>
@@ -629,11 +781,50 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
 
 
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_RegisterCliWorkspaceAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RegisterCliWorkspaceAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_RegisterCliWorkspaceAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RegisterCliWorkspaceAsync(System.String,System.Threading.CancellationToken)">
+  RegisterCliWorkspaceAsync(string, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步将本地目录登记为已知工作区（不改变任何会话的当前绑定）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;CliWorkspaceInfo?&gt; RegisterCliWorkspaceAsync(string directory, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>directory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.CliWorkspaceInfo.html">CliWorkspaceInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Conversations_IConversationManager_RenameConversationAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RenameConversationAsync*"></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_RenameConversationAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RenameConversationAsync(System.String,System.String,System.Threading.CancellationToken)">
   RenameConversationAsync(string, string, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L177"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L217"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步把一个会话改名为用户指定的标题</p>
@@ -681,7 +872,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_RevertWorkspaceAsync_System_String_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.RevertWorkspaceAsync(System.String,System.String,System.Boolean,System.Threading.CancellationToken)">
   RevertWorkspaceAsync(string, string, bool, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L208"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L248"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步撤销从指定轮开始的全部未撤销轮次对工程的改动</p>
@@ -732,7 +923,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_SetConversationPinnedAsync_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.SetConversationPinnedAsync(System.String,System.Boolean,System.Threading.CancellationToken)">
   SetConversationPinnedAsync(string, bool, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L187"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L227"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步设置或取消一个会话的置顶状态</p>
@@ -780,7 +971,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_ShutdownAsync_System_TimeSpan_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.ShutdownAsync(System.TimeSpan)">
   ShutdownAsync(TimeSpan)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L195"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步取消全部正在执行的轮次并等待它们收尾</p>
@@ -819,7 +1010,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_StartTurnAsync_System_String_MAS_PrismaAgent_Conversations_UserTurnInput_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.StartTurnAsync(System.String,MAS.PrismaAgent.Conversations.UserTurnInput)">
   StartTurnAsync(string, UserTurnInput)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L127"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步在指定会话上启动一轮对话</p>
@@ -864,7 +1055,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_TryQueueInput_System_String_MAS_PrismaAgent_Conversations_UserTurnInput_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TryQueueInput(System.String,MAS.PrismaAgent.Conversations.UserTurnInput)">
   TryQueueInput(string, UserTurnInput)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L124"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L164"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>尝试把一条输入作为插话加入正在运行的轮次</p>
@@ -906,11 +1097,132 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
 
 
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_TryRestoreCliWorkspaceAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TryRestoreCliWorkspaceAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_TryRestoreCliWorkspaceAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TryRestoreCliWorkspaceAsync(System.String,System.Threading.CancellationToken)">
+  TryRestoreCliWorkspaceAsync(string, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步为尚未开始且尚未显式选择过目录的新会话恢复上次记住的 CLI 工作区；目录不可用、已归档或会话已锁定/已显式选择时静默返回 false</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; TryRestoreCliWorkspaceAsync(string conversationId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_TrySelectCliWorkspaceAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TrySelectCliWorkspaceAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_TrySelectCliWorkspaceAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TrySelectCliWorkspaceAsync(System.String,System.String,System.Threading.CancellationToken)">
+  TrySelectCliWorkspaceAsync(string, string, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步为尚未开始的新会话直接选择已有的历史工作区；已开始、已删除或正忙时返回 false</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; TrySelectCliWorkspaceAsync(string conversationId, string workspaceId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>workspaceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationManager_TrySetCliWorkingDirectoryAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TrySetCliWorkingDirectoryAsync*"></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_TrySetCliWorkingDirectoryAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TrySetCliWorkingDirectoryAsync(System.String,System.String,System.Threading.CancellationToken)">
+  TrySetCliWorkingDirectoryAsync(string, string?, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步为尚未开始的新会话设置 CLI 工作目录（自动记入工作区表），传空清除选择；已开始、已删除或正忙时返回 false</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; TrySetCliWorkingDirectoryAsync(string conversationId, string? directory, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>directory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Conversations_IConversationManager_TryUpdateQueuedInput_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TryUpdateQueuedInput*"></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_TryUpdateQueuedInput_System_String_System_String_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.TryUpdateQueuedInput(System.String,System.String,System.String)">
   TryUpdateQueuedInput(string, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L133"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L173"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>尝试修改一条尚未被注入的插话</p>
@@ -955,7 +1267,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_WithdrawQueuedInput_System_String_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.WithdrawQueuedInput(System.String,System.String)">
   WithdrawQueuedInput(string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L141"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L181"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>撤回一条尚未被注入的插话</p>
@@ -1031,7 +1343,7 @@ Interface IConversationManager  <a class="header-action link-secondary" title="V
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationManager_PendingInputsChanged" data-uid="MAS.PrismaAgent.Conversations.IConversationManager.PendingInputsChanged">
   PendingInputsChanged
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationManager.cs/#L152"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>当某个会话的待处理插话发生变化时触发</p>

@@ -217,6 +217,51 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
 
 
 
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_ArchiveWorkspaceAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.ArchiveWorkspaceAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_ArchiveWorkspaceAsync_System_String_System_Nullable_System_DateTime__System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.ArchiveWorkspaceAsync(System.String,System.Nullable{System.DateTime},System.Threading.CancellationToken)">
+  ArchiveWorkspaceAsync(string, DateTime?, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L325"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步归档或恢复工作区（归档后不再出现在可选历史列表，但不影响已关联的历史会话展示）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; ArchiveWorkspaceAsync(string workspaceId, DateTime? archivedAtUtc, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>workspaceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>工作区标识</p>
+</dd>
+    <dt><code>archivedAtUtc</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
+    <dd><p>归档时间（UTC）；传入 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> 表示恢复活跃</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>是否确实更新</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_AttachToMessageAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.AttachToMessageAsync*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_AttachToMessageAsync_System_String_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.AttachToMessageAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">
@@ -607,6 +652,90 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
 
 
 
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetWorkspaceAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetWorkspaceAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetWorkspaceAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetWorkspaceAsync(System.String,System.Threading.CancellationToken)">
+  GetWorkspaceAsync(string, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L287"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步读取单条工作区元数据</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;PrismaWorkspaceRecord?&gt; GetWorkspaceAsync(string workspaceId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>workspaceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>工作区标识</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaWorkspaceRecord.html">PrismaWorkspaceRecord</a>&gt;</dt>
+    <dd><p>工作区元数据；不存在或仓储不可用时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetWorkspaceByPathHashAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetWorkspaceByPathHashAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_GetWorkspaceByPathHashAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.GetWorkspaceByPathHashAsync(System.String,System.Threading.CancellationToken)">
+  GetWorkspaceByPathHashAsync(string, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L295"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步按规范化路径哈希读取单条工作区元数据</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;PrismaWorkspaceRecord?&gt; GetWorkspaceByPathHashAsync(string pathHash, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pathHash</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>规范化路径（不区分大小写）的 SHA-256 十六进制哈希</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaWorkspaceRecord.html">PrismaWorkspaceRecord</a>&gt;</dt>
+    <dd><p>工作区元数据；不存在或仓储不可用时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_InitializeAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.InitializeAsync*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_InitializeAsync_MAS_SharedLibrary_Database_IDbConfig_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.InitializeAsync(MAS.SharedLibrary.Database.IDbConfig,System.Threading.CancellationToken)">
@@ -778,6 +907,51 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
 
 
 
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_ListWorkspacesAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.ListWorkspacesAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_ListWorkspacesAsync_System_Boolean_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.ListWorkspacesAsync(System.Boolean,System.Int32,System.Threading.CancellationToken)">
+  ListWorkspacesAsync(bool, int, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L304"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步列出工作区（置顶优先，其后按最近使用时间倒序）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;PrismaWorkspaceRecord&gt;&gt; ListWorkspacesAsync(bool isArchivedIncluded = false, int limit = 200, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>isArchivedIncluded</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>是否包含已归档工作区</p>
+</dd>
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>最多返回的条数</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaWorkspaceRecord.html">PrismaWorkspaceRecord</a>&gt;&gt;</dt>
+    <dd><p>工作区列表；仓储不可用时为空列表</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_QueryAttachmentsAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.QueryAttachmentsAsync*"></a>
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_QueryAttachmentsAsync_MAS_Database_PrismaAgent_PrismaAttachmentQuery_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.QueryAttachmentsAsync(MAS.Database.PrismaAgent.PrismaAttachmentQuery,System.Threading.CancellationToken)">
@@ -912,6 +1086,96 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
   <h4 class="section" id="MAS_Database_PrismaAgent_IPrismaAgentStore_SaveCheckpointAsync_MAS_Database_PrismaAgent_PrismaAgentCheckpointRecord_System_Threading_CancellationToken__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>每个会话只保留最新一份，整体覆盖而不是追加版本</p>
 </div>
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_SetConversationWorkspaceAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.SetConversationWorkspaceAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_SetConversationWorkspaceAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.SetConversationWorkspaceAsync(System.String,System.String,System.Threading.CancellationToken)">
+  SetConversationWorkspaceAsync(string, string?, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L334"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步为尚未绑定工作区的会话写入所属工作区（不推进 <code>LastActiveAt</code>）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; SetConversationWorkspaceAsync(string conversationId, string? workspaceId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>workspaceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>工作区标识</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>是否确实更新</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_TouchWorkspaceAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.TouchWorkspaceAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_TouchWorkspaceAsync_System_String_System_DateTime_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.TouchWorkspaceAsync(System.String,System.DateTime,System.Threading.CancellationToken)">
+  TouchWorkspaceAsync(string, DateTime, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L316"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步刷新工作区的最近使用时间并取消归档</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; TouchWorkspaceAsync(string workspaceId, DateTime lastUsedAtUtc, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>workspaceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>工作区标识</p>
+</dd>
+    <dt><code>lastUsedAtUtc</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a></dt>
+    <dd><p>最近使用时间（UTC）</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>是否确实更新</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
 
 
 
@@ -1186,6 +1450,48 @@ Interface IPrismaAgentStore  <a class="header-action link-secondary" title="View
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
     <dd><p>是否确实写入；仓储不可用或写入失败时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaAgentStore_UpsertWorkspaceAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.UpsertWorkspaceAsync*"></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaAgentStore_UpsertWorkspaceAsync_MAS_Database_PrismaAgent_PrismaWorkspaceRecord_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaAgentStore.UpsertWorkspaceAsync(MAS.Database.PrismaAgent.PrismaWorkspaceRecord,System.Threading.CancellationToken)">
+  UpsertWorkspaceAsync(PrismaWorkspaceRecord, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaAgentStore.cs/#L279"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步新增或更新工作区记录（按路径哈希去重，命中已有记录时自动取消归档并刷新最近使用时间）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;PrismaWorkspaceRecord?&gt; UpsertWorkspaceAsync(PrismaWorkspaceRecord workspace, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>workspace</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaWorkspaceRecord.html">PrismaWorkspaceRecord</a></dt>
+    <dd><p>工作区记录</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaWorkspaceRecord.html">PrismaWorkspaceRecord</a>&gt;</dt>
+    <dd><p>持久化后的工作区记录；仓储不可用或写入失败时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
 </dd>
   </dl>
 

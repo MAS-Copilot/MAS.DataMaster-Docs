@@ -121,6 +121,91 @@
 <li>计划卡片</li>
 </ul>
 <p>这些状态不进入会话事件日志</p>
+<h3 id="会话-cli-工作目录">会话 CLI 工作目录</h3>
+<p>在输入框提供工作目录选择器。空白新会话也有 <code>conversationId</code>，发送第一条消息前可从历史工作区列表直接切换、浏览新文件夹或恢复默认工作目录；一旦会话开始，工作目录即随会话锁定（历史会话和已开始会话均为只读展示），如需更换需新建会话。首次取得当前会话 ID、切换会话或重载页面时，向 WPF 查询该会话的选择及本机历史工作区列表。后端将工作区持久化在数据库 <code>Prisma_Workspaces</code> 表中，并在会话首轮落库时将 <code>WorkspaceId</code> 写入 <code>Prisma_Conversations.WorkspaceId</code>（重启后直接联表还原，同时供侧栏工作区/会话区分组使用）。</p>
+<p>用 <code>window.chrome.webview.postMessage({ type, conversationId, requestId, ... })</code> 发对象。每次请求生成新的 <code>requestId</code>，所有操作共用同一种回包。</p>
+<table>
+<thead>
+<tr>
+<th>请求 <code>type</code></th>
+<th>交互</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getCliWorkspace</code></td>
+<td>读取当前会话的工作区绑定、锁定状态及历史工作区列表。</td>
+</tr>
+<tr>
+<td><code>selectCliWorkspace</code></td>
+<td>仅未开始的新会话可用；携带 <code>workspaceId</code>，直接切换到历史工作区而不弹文件夹对话框。</td>
+</tr>
+<tr>
+<td><code>pickCliWorkspace</code></td>
+<td>仅未开始的新会话可用；后端打开原生文件夹对话框，选择新目录后记入 <code>Prisma_Workspaces</code> 并绑定当前会话。</td>
+</tr>
+<tr>
+<td><code>clearCliWorkspace</code></td>
+<td>仅未开始的新会话可用；清除当前草稿的绑定，成功后 <code>path</code> 为 <code>null</code>。</td>
+</tr>
+<tr>
+<td><code>removeCliWorkspace</code></td>
+<td>携带 <code>workspaceId</code>，将历史工作区归档移出下拉列表（不影响已关联的历史会话展示）。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <code>window.chrome.webview.addEventListener('message', handler)</code> 中读取 <code>event.data</code>。成功回包示例：</p>
+<pre><code class="lang-json">{
+  &quot;type&quot;: &quot;cliWorkspaceState&quot;,
+  &quot;requestId&quot;: &quot;req-12&quot;,
+  &quot;conversationId&quot;: &quot;…&quot;,
+  &quot;ok&quot;: true,
+  &quot;workspaceId&quot;: &quot;ws-1&quot;,
+  &quot;path&quot;: &quot;D:\\Projects\\LineA&quot;,
+  &quot;locked&quot;: false,
+  &quot;workspaces&quot;: [
+    { &quot;workspaceId&quot;: &quot;ws-1&quot;, &quot;name&quot;: &quot;LineA&quot;, &quot;path&quot;: &quot;D:\\Projects\\LineA&quot;, &quot;exists&quot;: true }
+  ],
+  &quot;code&quot;: null
+}
+</code></pre>
+<p>只处理当前会话最新请求的回包。成功时显示 <code>path</code>，为空时显示「默认工作目录」；有历史工作区记录时点击按钮展开历史工作区菜单（含默认目录、历史工作区与「选择其他文件夹…」），无历史记录时直接打开文件夹对话框。<code>locked: true</code> 或会话已开始时禁用切换并隐藏清除按钮，仅只读展示当前目录。<code>ok: false</code> 时保留上次有效显示，按 <code>code</code> 处理。</p>
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>前端行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canceled</code></td>
+<td>用户取消选择，静默结束。</td>
+</tr>
+<tr>
+<td><code>staleConversation</code></td>
+<td>发起操作的会话已切走，丢弃回包。</td>
+</tr>
+<tr>
+<td><code>locked</code></td>
+<td>会话已开始，工作目录已锁定；提示如需更换请新建会话并保持只读禁用。</td>
+</tr>
+<tr>
+<td><code>busy</code></td>
+<td>目录操作正在进行中，提示稍候重试。</td>
+</tr>
+<tr>
+<td><code>invalidDirectory</code></td>
+<td>提示选择存在的普通文件夹，盘符根、共享根和系统目录不可选。</td>
+</tr>
+<tr>
+<td><code>workspaceFailed</code></td>
+<td>提示读取或保存失败，允许重试。</td>
+</tr>
+</tbody>
+</table>
+<p>仅写入选择器状态需要等待操作成功。在工作目录变更等待回包期间，暂缓发送该会话的新消息，确保首轮及后续轮次使用界面上确认的目录。全部 9 个 CLI 工具按本会话工作区根运行和解析相对路径（未选定工作区时默认按会话隔离落到应用数据目录下的 <code>Workspace/&lt;sessionId&gt;</code> 子目录而非程序安装目录，避免并行会话变更互串）：8 个文件工具对工作区内文件统一返回相对于工作区根的路径、工作区外返回绝对路径，工作区外写入强制走单次审批（审批弹窗展示实际目标路径，仅提供「允许本次」与「拒绝」）；<code>cli.run</code> 每次都在工作区根或当前会话默认输出目录启动 PowerShell（需进入子目录时在命令内 <code>cd</code> 即可），且两类目录都会纳入本轮 Checkpoint 追踪。所选文件夹后来被移除时，依赖它的 CLI 调用会报告目录不存在，需新建会话重新选择或恢复目录。</p>
+<p>会话历史、上传附件、工具图片和工件继续使用各自原有的存储。前端验收可先在空白新会话中测试选择、取消切换、清除再重选 A 后发送不带参数的 <code>cli.list_files</code>（首条消息发出后确认选择器立即锁定），再新建会话 B 选目录 B 执行 <code>cli.list_files</code>，最后在 A、B 间切换及重开核对只读显示和实际目录。</p>
 <h2 id="会话事件日志">会话事件日志</h2>
 <p><code>IAgentEventSink</code> 和 <code>IConversationStreamView</code> 不直接执行 JavaScript，而是将展示事件写入 <code>IConversationJournal</code>。</p>
 <p><code>IConversationJournal</code> 负责：</p>

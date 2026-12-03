@@ -285,9 +285,9 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
   <a id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderConversationListAsync*"></a>
 
-  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String_System_String_System_Nullable_System_Int64__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderConversationListAsync(System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Conversations.ConversationSummary},System.String,System.String,System.Nullable{System.Int64})">
-  RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt;, string, string?, long?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String_System_String_System_Nullable_System_Int64__System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_CliWorkspaceInfo__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderConversationListAsync(System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Conversations.ConversationSummary},System.String,System.String,System.Nullable{System.Int64},System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Conversations.CliWorkspaceInfo})">
+  RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt;, string, string?, long?, IReadOnlyList&lt;CliWorkspaceInfo&gt;?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L127"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>更新前端侧栏中的会话列表</p>
@@ -295,7 +295,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt; conversations, string activeConversationId, string? draftConversationId = null, long? activation = null)</code></pre>
+    <pre><code class="lang-csharp hljs">Task RenderConversationListAsync(IReadOnlyList&lt;ConversationSummary&gt; conversations, string activeConversationId, string? draftConversationId = null, long? activation = null, IReadOnlyList&lt;CliWorkspaceInfo&gt;? workspaces = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -312,6 +312,9 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
     <dt><code>activation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
     <dd><p>生成会话投影时的激活代次</p>
 </dd>
+    <dt><code>workspaces</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.CliWorkspaceInfo.html">CliWorkspaceInfo</a>&gt;</dt>
+    <dd><p>当前已保存的活跃工作区列表</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
@@ -327,7 +330,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
 
 
-  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String_System_String_System_Nullable_System_Int64___remarks">Remarks</h4>
+  <h4 class="section" id="MAS_PrismaAgent_IPrismaAgentClient_RenderConversationListAsync_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_ConversationSummary__System_String_System_String_System_Nullable_System_Int64__System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Conversations_CliWorkspaceInfo___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>会话列表属于导航状态，不作为任何单个会话的历史事件持久化</p>
 </div>
 
@@ -338,7 +341,7 @@ Claude Messages 协议由独立的 Anthropic 传输发送；<a class="xref" href
 
   <h3 id="MAS_PrismaAgent_IPrismaAgentClient_RenderPendingInputsAsync_System_String_System_Collections_Generic_IReadOnlyList_MAS_PrismaAgent_Agent_PendingUserInput__System_Nullable_System_Int64__" data-uid="MAS.PrismaAgent.IPrismaAgentClient.RenderPendingInputsAsync(System.String,System.Collections.Generic.IReadOnlyList{MAS.PrismaAgent.Agent.PendingUserInput},System.Nullable{System.Int64})">
   RenderPendingInputsAsync(string, IReadOnlyList&lt;PendingUserInput&gt;, long?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L140"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Interfaces/IPrismaAgentClient.cs/#L142"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步刷新输入区上方的待发送插话列表</p>
