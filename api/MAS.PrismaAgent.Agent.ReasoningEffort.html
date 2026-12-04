@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -90,7 +96,8 @@
 
 
   <h1 id="MAS_PrismaAgent_Agent_ReasoningEffort" data-uid="MAS.PrismaAgent.Agent.ReasoningEffort" class="text-break">
-Enum ReasoningEffort  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ReasoningEffort.cs/#L22"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Enum ReasoningEffort</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Models/ReasoningEffort.cs/#L22"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -129,29 +136,37 @@ Enum ReasoningEffort  <a class="header-action link-secondary" title="View source
   <dl class="parameters">
     <dt id="MAS_PrismaAgent_Agent_ReasoningEffort_High"><code>High = 2</code></dt>
   
-  <dd><p>深入推理，适合跨多个工具的复杂编排</p>
+  <dd><p>深入推理，适合复杂任务和多工具编排；主流厂商通用默认与回退档位</p>
 </dd>
     <dt id="MAS_PrismaAgent_Agent_ReasoningEffort_Low"><code>Low = 0</code></dt>
   
   <dd><p>尽量少推理，响应最快，适合改文案、调布局这类步骤明确的任务</p>
 </dd>
+    <dt id="MAS_PrismaAgent_Agent_ReasoningEffort_Max"><code>Max = 4</code></dt>
+  
+  <dd><p>最高推理预算，开放模型允许的最大思考深度（DeepSeek / Kimi / GLM / MiniMax / Claude / GPT-6 等支持）</p>
+</dd>
     <dt id="MAS_PrismaAgent_Agent_ReasoningEffort_Medium"><code>Medium = 1</code></dt>
   
-  <dd><p>默认等级，速度与推理深度平衡</p>
+  <dd><p>标准推理，速度与深度平衡（部分国产推理模型不支持该档位，将自动回退至 <a class="xref" href="MAS.PrismaAgent.Agent.ReasoningEffort.html#MAS_PrismaAgent_Agent_ReasoningEffort_High">High</a>）</p>
+</dd>
+    <dt id="MAS_PrismaAgent_Agent_ReasoningEffort_None"><code>None = 5</code></dt>
+  
+  <dd><p>关闭深度思考（仅 DeepSeek、部分 Grok 等支持关闭推理的模型可用）</p>
 </dd>
     <dt id="MAS_PrismaAgent_Agent_ReasoningEffort_XHigh"><code>XHigh = 3</code></dt>
   
-  <dd><p>最深推理，仅部分模型支持，耗时与费用显著上升</p>
+  <dd><p>极深推理，仅部分旗舰模型支持，耗时与费用显著上升</p>
 </dd>
   </dl>
 
 
   <h2 id="MAS_PrismaAgent_Agent_ReasoningEffort_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>对应 Responses 请求体的 <code>reasoning.effort</code>。
+  <div class="markdown level0 remarks"><p>对应 Responses 请求体的 <code>reasoning.effort</code> 与 Claude Messages 的 <code>output_config.effort</code>。
 推理等级越高，通常耗时和费用越高，也会占用更多输出预算。
-全局生效，所有会话继承。
-若端点不支持某个取值（如部分网关不支持 <a class="xref" href="MAS.PrismaAgent.Agent.ReasoningEffort.html#MAS_PrismaAgent_Agent_ReasoningEffort_XHigh">XHigh</a>），
-传输层会在收到 400 后于当前进程内停发该参数，并回退为模型默认行为。</p>
+不同厂商和模型支持的档位集合由 <a class="xref" href="MAS.PrismaAgent.Agent.ModelEffortCatalog.html">ModelEffortCatalog</a> 声明式描述；
+若目标模型不支持指定档位，会自动回退为 <a class="xref" href="MAS.PrismaAgent.Agent.ReasoningEffort.html#MAS_PrismaAgent_Agent_ReasoningEffort_High">High</a>（不支持关闭思考时回退为 <a class="xref" href="MAS.PrismaAgent.Agent.ReasoningEffort.html#MAS_PrismaAgent_Agent_ReasoningEffort_Low">Low</a>）。
+若端点在运行时仍以 400 拒绝某档位，传输层只对该「服务端点 + 模型」降级回退，不影响其他模型</p>
 </div>
 
 </article>

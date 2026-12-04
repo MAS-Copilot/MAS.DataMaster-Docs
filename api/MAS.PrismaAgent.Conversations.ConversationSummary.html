@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="MAS_PrismaAgent_Conversations_ConversationSummary" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary" class="text-break">
-Class ConversationSummary  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L33"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Class ConversationSummary</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -167,11 +174,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 </h2>
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary__ctor_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.#ctor*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary__ctor_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.#ctor*" data-overload></a>
 
-  <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary__ctor_System_String_System_String_System_String_System_String_System_DateTime_System_Boolean_System_Boolean_System_Boolean_System_Nullable_System_DateTime__System_String_System_String_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.#ctor(System.String,System.String,System.String,System.String,System.DateTime,System.Boolean,System.Boolean,System.Boolean,System.Nullable{System.DateTime},System.String,System.String)">
-  ConversationSummary(string, string?, string, string, DateTime, bool, bool, bool, DateTime?, string?, string?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary__ctor_System_String_System_String_System_String_System_String_System_DateTime_System_Boolean_System_Boolean_System_Boolean_System_Nullable_System_DateTime__System_String_System_String_System_String_System_String_System_String_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.#ctor(System.String,System.String,System.String,System.String,System.DateTime,System.Boolean,System.Boolean,System.Boolean,System.Nullable{System.DateTime},System.String,System.String,System.String,System.String,System.String)">
+    <span dir="auto">ConversationSummary(string, string?, string, string, DateTime, bool, bool, bool, DateTime?, string?, string?, string?, string?, string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示侧栏中的会话摘要</p>
@@ -179,7 +186,7 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ConversationSummary(string ConversationId, string? Title, string TitleStatus, string Status, DateTime LastActiveAtUtc, bool IsRunning, bool HasUnread, bool IsPinned = false, DateTime? PinnedAtUtc = null, string? WorkspaceId = null, string? WorkspacePath = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public ConversationSummary(string ConversationId, string? Title, string TitleStatus, string Status, DateTime LastActiveAtUtc, bool IsRunning, bool HasUnread, bool IsPinned = false, DateTime? PinnedAtUtc = null, string? WorkspaceId = null, string? WorkspacePath = null, string? ModelProfileId = null, string? ModelName = null, string? ReasoningEffort = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -218,6 +225,15 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
     <dt><code>WorkspacePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>会话绑定工作区的绝对路径；为空表示默认工作目录</p>
 </dd>
+    <dt><code>ModelProfileId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话最近使用的模型配置标识；为空表示尚未记录</p>
+</dd>
+    <dt><code>ModelName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话最近使用的模型名称快照；为空表示尚未记录</p>
+</dd>
+    <dt><code>ReasoningEffort</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话最近使用的推理等级；为空表示尚未记录</p>
+</dd>
   </dl>
 
 
@@ -227,7 +243,7 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationSummary__ctor_System_String_System_String_System_String_System_String_System_DateTime_System_Boolean_System_Boolean_System_Boolean_System_Nullable_System_DateTime__System_String_System_String__remarks">Remarks</h4>
+  <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationSummary__ctor_System_String_System_String_System_String_System_String_System_DateTime_System_Boolean_System_Boolean_System_Boolean_System_Nullable_System_DateTime__System_String_System_String_System_String_System_String_System_String__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>会话摘要由持久化元数据与当前运行时状态合成，
 用于确保侧栏展示的会话状态与当前执行情况保持一致</p>
 </div>
@@ -239,11 +255,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 </h2>
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_ConversationId_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ConversationId*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_ConversationId_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ConversationId*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_ConversationId" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ConversationId">
-  ConversationId
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L34"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ConversationId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L37"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话标识</p>
@@ -271,11 +287,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_HasUnread_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.HasUnread*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_HasUnread_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.HasUnread*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_HasUnread" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.HasUnread">
-  HasUnread
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L40"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">HasUnread</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L43"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>指示是否存在未读的完成通知</p>
@@ -303,11 +319,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_IsPinned_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.IsPinned*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_IsPinned_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.IsPinned*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_IsPinned" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.IsPinned">
-  IsPinned
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L41"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">IsPinned</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L44"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>指示该会话是否已置顶</p>
@@ -335,11 +351,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_IsRunning_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.IsRunning*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_IsRunning_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.IsRunning*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_IsRunning" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.IsRunning">
-  IsRunning
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L39"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">IsRunning</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L42"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>指示当前是否正在执行轮次</p>
@@ -367,11 +383,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_LastActiveAtUtc_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.LastActiveAtUtc*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_LastActiveAtUtc_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.LastActiveAtUtc*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_LastActiveAtUtc" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.LastActiveAtUtc">
-  LastActiveAtUtc
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L38"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">LastActiveAtUtc</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L41"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>最近一次对话活动的 UTC 时间。
@@ -400,11 +416,75 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_PinnedAtUtc_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.PinnedAtUtc*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_ModelName_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ModelName*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_ModelName" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ModelName">
+    <span dir="auto">ModelName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>会话最近使用的模型名称快照；为空表示尚未记录</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ModelName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_ModelProfileId_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ModelProfileId*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_ModelProfileId" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ModelProfileId">
+    <span dir="auto">ModelProfileId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>会话最近使用的模型配置标识；为空表示尚未记录</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ModelProfileId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_PinnedAtUtc_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.PinnedAtUtc*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_PinnedAtUtc" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.PinnedAtUtc">
-  PinnedAtUtc
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L42"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">PinnedAtUtc</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L45"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>置顶的 UTC 时间；未置顶时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
@@ -432,11 +512,43 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_Status_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.Status*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_ReasoningEffort_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ReasoningEffort*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_ReasoningEffort" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.ReasoningEffort">
+    <span dir="auto">ReasoningEffort</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>会话最近使用的推理等级；为空表示尚未记录</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ReasoningEffort { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_Status_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.Status*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_Status" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.Status">
-  Status
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L37"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Status</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L40"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话状态，取值见 <code>ConversationStatus</code></p>
@@ -464,11 +576,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_Title_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.Title*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_Title_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.Title*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_Title" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.Title">
-  Title
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L35"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Title</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L38"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话标题；尚未生成时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
@@ -496,11 +608,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_TitleStatus_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.TitleStatus*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_TitleStatus_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.TitleStatus*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_TitleStatus" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.TitleStatus">
-  TitleStatus
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L36"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">TitleStatus</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L39"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>标题生成状态，取值见 <code>ConversationTitleStatus</code></p>
@@ -528,11 +640,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_WorkspaceId_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.WorkspaceId*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_WorkspaceId_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.WorkspaceId*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_WorkspaceId" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.WorkspaceId">
-  WorkspaceId
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L43"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">WorkspaceId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L46"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话绑定的工作区标识；为空表示默认工作目录</p>
@@ -560,11 +672,11 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 
 
 
-  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_WorkspacePath_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.WorkspacePath*"></a>
+  <a id="MAS_PrismaAgent_Conversations_ConversationSummary_WorkspacePath_" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.WorkspacePath*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationSummary_WorkspacePath" data-uid="MAS.PrismaAgent.Conversations.ConversationSummary.WorkspacePath">
-  WorkspacePath
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L44"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">WorkspacePath</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L47"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话绑定工作区的绝对路径；为空表示默认工作目录</p>
@@ -596,7 +708,7 @@ Class ConversationSummary  <a class="header-action link-secondary" title="View s
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L33" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationSummary.cs/#L36" class="edit-link">Edit this page</a>
         </div>
 
 

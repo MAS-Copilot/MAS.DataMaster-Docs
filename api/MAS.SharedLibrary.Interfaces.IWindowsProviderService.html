@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService" class="text-break">
-Interface IWindowsProviderService  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L17"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Interface IWindowsProviderService</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -128,11 +135,56 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 </h2>
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_CreateScoped_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.CreateScoped*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Create_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Create*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Create__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Create``1">
+    <span dir="auto">Create&lt;T&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>创建并返回指定类型的窗口实例</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">T Create&lt;T&gt;() where T : class</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>窗口实例</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>要创建的窗口类型，必须是Window的派生类</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>如果T不是窗口的派生类，则抛出此异常</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_CreateScoped_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.CreateScoped*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_CreateScoped__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.CreateScoped``1">
-  CreateScoped&lt;T&gt;()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L130"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">CreateScoped&lt;T&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L130"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>在新建的依赖注入 Scope 中创建并返回指定类型的窗口实例；
@@ -177,56 +229,11 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Create_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Create*"></a>
-
-  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Create__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Create``1">
-  Create&lt;T&gt;()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L120"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>创建并返回指定类型的窗口实例</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">T Create&lt;T&gt;() where T : class</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">T</span></dt>
-    <dd><p>窗口实例</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>要创建的窗口类型，必须是Window的派生类</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>如果T不是窗口的派生类，则抛出此异常</p>
-</dd>
-  </dl>
-
-
-
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_IsWindowExists_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.IsWindowExists*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_IsWindowExists_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.IsWindowExists*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_IsWindowExists__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.IsWindowExists``1">
-  IsWindowExists&lt;T&gt;()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L140"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">IsWindowExists&lt;T&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L140"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>检查指定类型的单例窗口是否已存在且当前可见</p>
@@ -267,11 +274,11 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_System_Windows_Window_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show(System.Windows.Window)">
-  Show(Window)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L22"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Show(Window)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L22"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>显示已创建的窗口实例</p>
@@ -300,11 +307,236 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``1">
+    <span dir="auto">Show&lt;T&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>显示指定类型的窗口</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void Show&lt;T&gt;() where T : class</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>要显示的窗口类型，必须是Window的派生类</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>如果T不是窗口的派生类或服务未注册相应类型的窗口，则抛出此异常</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__1_System_Object_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``1(System.Object)">
+    <span dir="auto">Show&lt;T&gt;(object)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>显示指定类型的窗口，并向窗口构造传递一个参数实例</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void Show&lt;T&gt;(object parameter) where T : class</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parameter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>要传递给窗口的参数实例</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>如果 T 不是 Window 的派生类或服务未注册相应类型的窗口，则抛出此异常</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__1_System_Object___" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``1(System.Object[])">
+    <span dir="auto">Show&lt;T&gt;(params object[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>显示指定类型的窗口，支持传递多个参数以构造窗口实例</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void Show&lt;T&gt;(params object[] parameters) where T : class</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>[]</dt>
+    <dd><p>传递给窗口构造函数的参数</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>如果 T 不是 Window 的派生类或服务未注册相应类型的窗口，或参数不匹配，则抛出此异常</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__2_System_Object_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``2(System.Object)">
+    <span dir="auto">Show&lt;TWindow, TViewModel&gt;(object)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>显示指定类型的窗口，并向指定的视图模型传递一个参数实例</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void Show&lt;TWindow, TViewModel&gt;(object parameter) where TWindow : Window where TViewModel : class</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parameter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>要传递给视图模型构造函数的参数</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TWindow</code></dt>
+    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
+</dd>
+    <dt><code>TViewModel</code></dt>
+    <dd><p>视图模型类型</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>如果 TWindow 不是 Window 的派生类、窗口或视图模型未注册、或参数不匹配，则抛出此异常</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__2_System_Object___" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``2(System.Object[])">
+    <span dir="auto">Show&lt;TWindow, TViewModel&gt;(params object[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>显示指定类型的窗口，并向指定的视图模型传递多个参数实例</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void Show&lt;TWindow, TViewModel&gt;(params object[] parameters) where TWindow : Window where TViewModel : class</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>[]</dt>
+    <dd><p>要传递给视图模型构造函数的参数</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TWindow</code></dt>
+    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
+</dd>
+    <dt><code>TViewModel</code></dt>
+    <dd><p>视图模型类型</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>如果 TWindow 不是 Window 的派生类、窗口或视图模型未注册、或参数不匹配，则抛出此异常</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_System_Type_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog(System.Type)">
-  ShowDialog(Type)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L79"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ShowDialog(Type)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L79"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>显示指定类型的模态窗口</p>
@@ -345,11 +577,11 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_System_Windows_Window_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog(System.Windows.Window)">
-  ShowDialog(Window)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L95"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ShowDialog(Window)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L95"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>显示已创建的窗口实例</p>
@@ -384,11 +616,11 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog``1">
-  ShowDialog&lt;T&gt;()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L71"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ShowDialog&lt;T&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L71"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>显示指定类型的模态窗口</p>
@@ -429,11 +661,11 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowDialog__1_System_Object_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowDialog``1(System.Object)">
-  ShowDialog&lt;T&gt;(object)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L88"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ShowDialog&lt;T&gt;(object)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L88"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>显示指定类型的模态窗口，并传递一个参数实例</p>
@@ -480,11 +712,11 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowSingle_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowSingle*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowSingle_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowSingle*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowSingle_System_Windows_Window_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowSingle(System.Windows.Window)">
-  ShowSingle(Window)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L112"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ShowSingle(Window)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L112"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>显示已创建的窗口实例，并且该类型窗口只能存在一个</p>
@@ -516,11 +748,11 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
 
 
 
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowSingle_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowSingle*"></a>
+  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowSingle_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowSingle*" data-overload></a>
 
   <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_ShowSingle__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.ShowSingle``1">
-  ShowSingle&lt;T&gt;()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L103"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">ShowSingle&lt;T&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L103"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>显示指定类型的窗口，并且该类型窗口只能存在一个</p>
@@ -553,231 +785,6 @@ Interface IWindowsProviderService  <a class="header-action link-secondary" title
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
     <dd><p>如果T不是窗口的派生类或服务未注册相应类型的窗口，则抛出此异常</p>
-</dd>
-  </dl>
-
-
-
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*"></a>
-
-  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__1" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``1">
-  Show&lt;T&gt;()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L29"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>显示指定类型的窗口</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void Show&lt;T&gt;() where T : class</code></pre>
-  </div>
-
-
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>要显示的窗口类型，必须是Window的派生类</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>如果T不是窗口的派生类或服务未注册相应类型的窗口，则抛出此异常</p>
-</dd>
-  </dl>
-
-
-
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*"></a>
-
-  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__1_System_Object_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``1(System.Object)">
-  Show&lt;T&gt;(object)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L37"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>显示指定类型的窗口，并向窗口构造传递一个参数实例</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void Show&lt;T&gt;(object parameter) where T : class</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>parameter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
-    <dd><p>要传递给窗口的参数实例</p>
-</dd>
-  </dl>
-
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>如果 T 不是 Window 的派生类或服务未注册相应类型的窗口，则抛出此异常</p>
-</dd>
-  </dl>
-
-
-
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*"></a>
-
-  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__1_System_Object___" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``1(System.Object[])">
-  Show&lt;T&gt;(params object[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L45"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>显示指定类型的窗口，支持传递多个参数以构造窗口实例</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void Show&lt;T&gt;(params object[] parameters) where T : class</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>[]</dt>
-    <dd><p>传递给窗口构造函数的参数</p>
-</dd>
-  </dl>
-
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>如果 T 不是 Window 的派生类或服务未注册相应类型的窗口，或参数不匹配，则抛出此异常</p>
-</dd>
-  </dl>
-
-
-
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*"></a>
-
-  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__2_System_Object_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``2(System.Object)">
-  Show&lt;TWindow, TViewModel&gt;(object)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L54"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>显示指定类型的窗口，并向指定的视图模型传递一个参数实例</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void Show&lt;TWindow, TViewModel&gt;(object parameter) where TWindow : Window where TViewModel : class</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>parameter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
-    <dd><p>要传递给视图模型构造函数的参数</p>
-</dd>
-  </dl>
-
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TWindow</code></dt>
-    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
-</dd>
-    <dt><code>TViewModel</code></dt>
-    <dd><p>视图模型类型</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>如果 TWindow 不是 Window 的派生类、窗口或视图模型未注册、或参数不匹配，则抛出此异常</p>
-</dd>
-  </dl>
-
-
-
-  <a id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show_" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show*"></a>
-
-  <h3 id="MAS_SharedLibrary_Interfaces_IWindowsProviderService_Show__2_System_Object___" data-uid="MAS.SharedLibrary.Interfaces.IWindowsProviderService.Show``2(System.Object[])">
-  Show&lt;TWindow, TViewModel&gt;(params object[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Interfaces/IWindowsProviderService.cs/#L63"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>显示指定类型的窗口，并向指定的视图模型传递多个参数实例</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void Show&lt;TWindow, TViewModel&gt;(params object[] parameters) where TWindow : Window where TViewModel : class</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>[]</dt>
-    <dd><p>要传递给视图模型构造函数的参数</p>
-</dd>
-  </dl>
-
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TWindow</code></dt>
-    <dd><p>要显示的窗口类型，必须是 Window 的派生类</p>
-</dd>
-    <dt><code>TViewModel</code></dt>
-    <dd><p>视图模型类型</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>如果 TWindow 不是 Window 的派生类、窗口或视图模型未注册、或参数不匹配，则抛出此异常</p>
 </dd>
   </dl>
 
