@@ -160,6 +160,7 @@ MAS.DataMaster/NamedPipeIpc/DynamicViews    宿主层，接 IPC 与持久化
 ├── ...ModelApply                           批量事务：克隆、执行、按区域提交
 ├── ...ModelOps                             单条操作：定位、写值、绑定、校验
 ├── ...ModelCreate                          新建实例构造注册表
+├── ...ModelFolders                         结构体与设备通道的多级目录组织与归类
 ├── ...ModelDelete                          删除与引用守卫
 ├── ...ModelBindings                        控件绑定通道的写入与校验
 ├── ...ModelEvents                          控件事件的变量操作维护
@@ -351,7 +352,7 @@ MAS.DataMaster/NamedPipeIpc/DynamicViews    宿主层，接 IPC 与持久化
 <p>写入被拒绝时，依次检查：</p>
 <ul>
 <li>通讯运行状态是否为 <code>Stopped</code></li>
-<li>与变更区域对应的编辑器窗口是否已关闭（结构体对应数据中心、控件对应设计器、画刷对应画刷中心、语言对应语言中心）</li>
+<li>与变更区域对应的编辑器窗口是否已关闭（结构体/结构体目录对应数据中心、设备/通道/通道目录对应设备中心、控件对应设计器、画刷对应画刷中心、语言对应语言中心）</li>
 <li>路径是否由 <code>describe</code> 返回，而非自行构造</li>
 <li>该路径是否被标为不可写，<code>readOnlyReason</code> 会说明原因与替代入口</li>
 <li>枚举取值是否来自架构的 <code>allowedValues</code>，大词表则须由 <code>allowedValuesLookup</code> 检索后再写入</li>

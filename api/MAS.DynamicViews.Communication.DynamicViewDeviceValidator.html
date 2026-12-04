@@ -292,6 +292,51 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
 
 
+  <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_CreateOverlapChecker_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.CreateOverlapChecker*"></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_CreateOverlapChecker_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.CreateOverlapChecker(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel})">
+  CreateOverlapChecker(DynamicViewCommunicationDeviceModel, DynamicViewCommunicationChannelModel, IEnumerable&lt;DynamicViewVariableModel&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>创建可复用的单通道地址重叠探测上下文，供变量选择器批量评估多个候选结构体时复用已有通道区间与结构体布局缓存</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DynamicViewDeviceValidator.ChannelOverlapChecker CreateOverlapChecker(DynamicViewCommunicationDeviceModel device, DynamicViewCommunicationChannelModel channel, IEnumerable&lt;DynamicViewVariableModel&gt; structures)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>device</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel.html">DynamicViewCommunicationDeviceModel</a></dt>
+    <dd><p>目标通道所属设备</p>
+</dd>
+    <dt><code>channel</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html">DynamicViewCommunicationChannelModel</a></dt>
+    <dd><p>目标通道（自动排除其自身）</p>
+</dd>
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd><p>全工程结构体集合</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.html">DynamicViewDeviceValidator</a>.<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ChannelOverlapChecker.html">ChannelOverlapChecker</a></dt>
+    <dd><p>可复用的重叠探测器实例</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_FindExistingStructureBinding_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.FindExistingStructureBinding*"></a>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_FindExistingStructureBinding_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_MAS_DynamicViews_DynamicViewVariableModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.FindExistingStructureBinding(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel,MAS.DynamicViews.DynamicViewVariableModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel})">
@@ -502,7 +547,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_SuggestNextChannelAddress_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_String_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__MAS_DynamicViews_DynamicViewVariableModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.SuggestNextChannelAddress(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,System.String,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel},MAS.DynamicViews.DynamicViewVariableModel)">
   SuggestNextChannelAddress(DynamicViewCommunicationDeviceModel, string, IEnumerable&lt;DynamicViewVariableModel&gt;, DynamicViewVariableModel?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L98"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L251"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>为指定设备推荐下一个不冲突的通道地址（兼容旧签名；若空间已满则回退为上限地址）</p>
@@ -545,7 +590,7 @@ Class DynamicViewDeviceValidator  <a class="header-action link-secondary" title=
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewDeviceValidator_TryAllocateNextChannelAddress_MAS_DynamicViews_Communication_DynamicViewCommunicationDeviceModel_System_String_MAS_DynamicViews_DynamicViewVariableModel_System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableModel__MAS_DynamicViews_Communication_DynamicViewDeviceValidator_ChannelAddressAllocation__System_String__" data-uid="MAS.DynamicViews.Communication.DynamicViewDeviceValidator.TryAllocateNextChannelAddress(MAS.DynamicViews.Communication.DynamicViewCommunicationDeviceModel,System.String,MAS.DynamicViews.DynamicViewVariableModel,System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableModel},MAS.DynamicViews.Communication.DynamicViewDeviceValidator.ChannelAddressAllocation@,System.String@)">
   TryAllocateNextChannelAddress(DynamicViewCommunicationDeviceModel, string, DynamicViewVariableModel?, IEnumerable&lt;DynamicViewVariableModel&gt;, out ChannelAddressAllocation, out string?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Helpers/DynamicViewDeviceValidator.Batch.cs/#L236"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>按完整占用区间为指定设备尝试分配下一个不重叠且不越界的通道地址</p>
