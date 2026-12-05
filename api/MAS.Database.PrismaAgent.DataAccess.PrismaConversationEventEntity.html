@@ -113,6 +113,7 @@
 [DbHandler(true, null)]
 [Index(&quot;IX_PrismaConversationEvent_Conversation_Sequence&quot;, new string[] { &quot;ConversationId&quot;, &quot;Sequence&quot; }, IsUnique = true)]
 [Index(&quot;IX_PrismaConversationEvent_Conversation_Turn&quot;, new string[] { &quot;ConversationId&quot;, &quot;TurnId&quot; })]
+[Index(&quot;IX_PrismaConversationEvent_EventType_OccurredAt&quot;, new string[] { &quot;EventType&quot;, &quot;OccurredAt&quot; })]
 [CreationPriority(PriorityLevel.LevelB)]
 public class PrismaConversationEventEntity</code></pre>
   </div>
@@ -179,7 +180,7 @@ public class PrismaConversationEventEntity</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_ConversationId" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.ConversationId">
     <span dir="auto">ConversationId</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L37"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置所属会话标识</p>
@@ -213,7 +214,7 @@ public string ConversationId { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_EventType" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.EventType">
     <span dir="auto">EventType</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L67"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置事件类型</p>
@@ -247,7 +248,7 @@ public string EventType { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_Id" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.Id">
     <span dir="auto">Id</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L30"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置主键标识符，自增</p>
@@ -281,7 +282,7 @@ public long Id { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_OccurredAt" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.OccurredAt">
     <span dir="auto">OccurredAt</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L90"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置事件发生时间（UTC）</p>
@@ -318,7 +319,7 @@ public DateTime OccurredAt { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_Payload" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.Payload">
     <span dir="auto">Payload</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置事件负载</p>
@@ -355,7 +356,7 @@ public string? Payload { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_SchemaVersion" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.SchemaVersion">
     <span dir="auto">SchemaVersion</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L82"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置事件负载的结构版本</p>
@@ -389,7 +390,7 @@ public int SchemaVersion { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_Sequence" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.Sequence">
     <span dir="auto">Sequence</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L60"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置事件在所属会话内的顺序号</p>
@@ -426,7 +427,7 @@ public long Sequence { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_StreamId" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.StreamId">
     <span dir="auto">StreamId</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L52"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置产生该事件的流式标识</p>
@@ -460,7 +461,7 @@ public string? StreamId { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEventEntity_TurnId" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEventEntity.TurnId">
     <span dir="auto">TurnId</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEventEntity.cs/#L45"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置所属轮次标识</p>

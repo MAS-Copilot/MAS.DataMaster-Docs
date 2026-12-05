@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PrismaConversationSearchQuery | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PrismaConversationSearchQuery | DataMaster ">
+      
+      <meta name="description" content="会话标题与正文检索的通用查询条件">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_Database_PrismaAgent_PrismaConversationSearchQuery.md&amp;value=---%0Auid%3A%20MAS.Database.PrismaAgent.PrismaConversationSearchQuery%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery">
+
+
+
+  <h1 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery" class="text-break">
+    <span dir="auto">Class PrismaConversationSearchQuery</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.Database.html">Database</a>.<a class="xref" href="MAS.Database.PrismaAgent.html">PrismaAgent</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.Database.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>会话标题与正文检索的通用查询条件</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record PrismaConversationSearchQuery : IEquatable&lt;PrismaConversationSearchQuery&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PrismaConversationSearchQuery</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.html">PrismaConversationSearchQuery</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+  <h2 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>默认按时间从新到旧排序，可通过 <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.html#MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Order">Order</a> 切换为从旧到新；分页采用 <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.html#MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Offset">Offset</a> / <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.html#MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Cursor">Cursor</a> 与 <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.html#MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Limit">Limit</a> 懒加载</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_ConversationId_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.ConversationId*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_ConversationId" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.ConversationId">
+    <span dir="auto">ConversationId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置限定的会话标识；为空时检索全部会话</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ConversationId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Cursor_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Cursor*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Cursor" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Cursor">
+    <span dir="auto">Cursor</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置上一页返回的续扫游标；传入时直接从上次位置继续扫描，避免重复回扫</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Cursor { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_ExcludeConversationId_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.ExcludeConversationId*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_ExcludeConversationId" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.ExcludeConversationId">
+    <span dir="auto">ExcludeConversationId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置排除的会话标识（例如智能体检索其他历史会话时排除当前会话）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ExcludeConversationId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_FromUtc_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.FromUtc*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_FromUtc" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.FromUtc">
+    <span dir="auto">FromUtc</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置起始时间下限（UTC，含）；为空时不限最早时间</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime? FromUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Limit_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Limit*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Limit" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Limit">
+    <span dir="auto">Limit</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置单批最多返回的条数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Limit { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Offset_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Offset*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Offset" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Offset">
+    <span dir="auto">Offset</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置跳过的命中条数（未传 <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.html#MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Cursor">Cursor</a> 时生效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Offset { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Order_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Order*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Order" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Order">
+    <span dir="auto">Order</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置结果的时间排序方向（默认 <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchOrder.html#MAS_Database_PrismaAgent_PrismaConversationSearchOrder_Newest">Newest</a>）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PrismaConversationSearchOrder Order { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchOrder.html">PrismaConversationSearchOrder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Scope_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Scope*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Scope" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Scope">
+    <span dir="auto">Scope</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置概览统计所遵循的检索范围（默认 <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchScope.html#MAS_Database_PrismaAgent_PrismaConversationSearchScope_Conversations">Conversations</a>）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PrismaConversationSearchScope Scope { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchScope.html">PrismaConversationSearchScope</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Terms_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Terms*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_Terms" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.Terms">
+    <span dir="auto">Terms</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置参与匹配的关键词列表（全部关键词同时命中，不区分大小写）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; Terms { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_TimeField_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.TimeField*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_TimeField" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.TimeField">
+    <span dir="auto">TimeField</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置会话级时间范围筛选与排序字段；为空时 <a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationSearchOrder.html#MAS_Database_PrismaAgent_PrismaConversationSearchOrder_Oldest">Oldest</a> 默认按创建时间，其余按最近活动时间</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PrismaConversationTimeField? TimeField { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.Database.PrismaAgent.PrismaConversationTimeField.html">PrismaConversationTimeField</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_ToUtc_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.ToUtc*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_ToUtc" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.ToUtc">
+    <span dir="auto">ToUtc</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置截止时间上限（UTC，含）；为空时不限最晚时间</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime? ToUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_WorkspaceId_" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.WorkspaceId*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_PrismaConversationSearchQuery_WorkspaceId" data-uid="MAS.Database.PrismaAgent.PrismaConversationSearchQuery.WorkspaceId">
+    <span dir="auto">WorkspaceId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置限定的工作区标识；为空时不限项目与普通会话</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? WorkspaceId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Models/PrismaConversationSearchQuery.cs/#L68" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

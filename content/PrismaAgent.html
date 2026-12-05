@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>当前前后端交互的所有方法 | DataMaster </title>
+      <title>MAS.PrismaAgent 前后端架构与通信 | DataMaster </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="当前前后端交互的所有方法 | DataMaster ">
+      <meta name="title" content="MAS.PrismaAgent 前后端架构与通信 | DataMaster ">
       
       
       <link rel="icon" href="../images/favicon.ico">
@@ -91,69 +91,76 @@
         </div>
 
         <article data-uid="">
-<h1 id="当前前后端交互的所有方法">当前前后端交互的所有方法</h1>
+<h1 id="masprismaagent-前后端架构与通信">MAS.PrismaAgent 前后端架构与通信</h1>
 
-<h2 id="11-后端c调用前端javascript的函数">1.1 后端（C#）调用前端（JavaScript）的函数</h2>
-<p>后端通过 <code>PrismaAgentClient</code> 类与前端进行交互，主要通过执行 JavaScript 脚本的方式实现。以下是后端调用前端的方法列表：</p>
+<h2 id="1-总体结构">1. 总体结构</h2>
+<ul>
+<li><strong>后端（C# / WPF）</strong>：保留原有 Agent、工具、MCP、记忆与持久化核心；内嵌 Kestrel 仅监听 <code>127.0.0.1</code>（<code>PrismaAgentWebHost</code>），提供静态资源与 <code>/ws</code> 通道。</li>
+<li><strong>前端（Vue 3 + TypeScript + Vite）</strong>：位于 <code>src/MAS.PrismaAgent/Frontend/</code>，构建产物输出至 <code>Frontend/dist/</code>，<code>MAS.PrismaAgent.csproj</code> 构建时自动打包并拷贝到运行目录。</li>
+</ul>
+<h2 id="2-通信协议">2. 通信协议</h2>
+<h3 id="21-websocket业务通道">2.1 WebSocket（业务通道）</h3>
+<ul>
+<li><strong>握手鉴权</strong>：启动时生成一次性 <code>token</code> 并注入 <code>window.__prismaTransport</code>，连接校验同源 <code>Origin</code>；建连后服务端下发 <code>transport.connected</code> 并轮换 <code>reconnectToken</code> 供断线重连。</li>
+<li><strong>请求 / 响应</strong>：JSON-RPC 2.0，由 <code>PrismaRpcEndpointBinder</code> 注册，前端通过 <code>src/transport/prismaRpc.ts</code> 调用。</li>
+<li><strong>服务端推送</strong>：同一 WebSocket 连接上的统一事件帧 <code>{ type, payload }</code>，由 <code>PrismaTransportHub</code> 广播。WebSocket 已连接时仅走单通道，未连接时才回退旧 <code>ExecuteScriptAsync</code> / <code>PostWebMessageAsJson</code>。</li>
+<li><strong>强类型契约</strong>：以 C# DTO 为唯一数据源（<code>Transport/Contracts/</code>），生成 <code>Frontend/src/types/protocol.generated.ts</code>，由 <code>ProtocolTypeScriptSyncTest</code> 保障同步。</li>
+</ul>
 <table>
 <thead>
 <tr>
-<th>前端函数名</th>
-<th>描述</th>
-<th>参数</th>
+<th>分类</th>
+<th>RPC 方法前缀（见 <code>RpcMethods.cs</code>）</th>
+<th>服务端事件前缀（见 <code>ServerEventTypes.cs</code>）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>startAssistantStream</td>
-<td>当后端开始生成流式响应时</td>
-<td>streamId: string</td>
+<td>应用与通知</td>
+<td><code>app.*</code>、<code>media.*</code></td>
+<td><code>transport.connected</code>、<code>app.*</code></td>
 </tr>
 <tr>
-<td>updateAssistantStream</td>
-<td>当后端收到助手的流式数据片段时（每收到一个chunk调用一次）</td>
-<td>streamId: string, chunk: string</td>
+<td>会话与流式消息</td>
+<td><code>conversation.*</code></td>
+<td><code>conversation.*</code>（含 <code>replayStarted</code> / <code>eventBatch</code> / <code>replayEnded</code> / <code>cleared</code>）</td>
 </tr>
 <tr>
-<td>endAssistantStream</td>
-<td>当流式响应完全结束时</td>
-<td>streamId: string</td>
+<td>交互审批与计划</td>
+<td><code>interaction.*</code></td>
+<td><code>interaction.*</code></td>
 </tr>
 <tr>
-<td>addUserMessage</td>
-<td>添加用户消息</td>
-<td>content: string</td>
+<td>设置、模型、MCP、记忆、附件</td>
+<td><code>settings.*</code>、<code>model.*</code>、<code>mcp.*</code>、<code>memory.*</code>、<code>attachment.*</code></td>
+<td><code>app.appearanceChanged</code>、<code>app.modelPickerUpdated</code> 等</td>
 </tr>
 <tr>
-<td>clearAllMessages</td>
-<td>清除所有消息（用于新对话）</td>
-<td>无</td>
-</tr>
-<tr>
-<td>showToastMessage</td>
-<td>显示提示消息</td>
-<td>content: string, level: string</td>
-</tr>
-<tr>
-<td>captureLongScreenshot</td>
-<td>捕获长截图</td>
-<td>无</td>
+<td>工作区与右侧面板</td>
+<td><code>workspace.*</code></td>
+<td><code>workspace.*</code></td>
 </tr>
 </tbody>
 </table>
-<h2 id="12-前端javascript发送消息到后端c的方法">1.2 前端（JavaScript）发送消息到后端（C#）的方法</h2>
-<p>前端通过 <code>window.chrome.webview.postMessage</code> 方法向后端发送消息。以下是前端发送到后端的方法列表：</p>
-<table>
-<thead>
-<tr>
-<th>方法名</th>
-<th>描述</th>
-<th>调用时机</th>
-<th>消息类型</th>
-<th>数据模型</th>
-</tr>
-</thead>
-</table>
+<h3 id="22-hostbridge桌面能力薄桥">2.2 HostBridge（桌面能力薄桥）</h3>
+<p><code>Frontend/src/transport/hostBridge.ts</code> 是前端唯一允许访问 <code>window.chrome.webview</code> 的模块，仅负责原生桌面能力：</p>
+<ul>
+<li>窗口控制：最小化、最大化/还原、关闭、边缘拖拽缩放、窗口状态/失焦蒙层通知。</li>
+<li>系统对话框与拖放：选择附件、选择 CLI 工作目录、添加项目目录、原生文件拖放。</li>
+</ul>
+<h2 id="3-常用开发命令">3. 常用开发命令</h2>
+<pre><code class="lang-powershell"># 前端类型检查、单元测试与生产构建（在 src/MAS.PrismaAgent/Frontend 下）
+npm run typecheck
+npm test
+npm run build
+
+# 修改 C# Transport/Contracts DTO 后重新生成 protocol.generated.ts
+.\scripts\Generate-PrismaContracts.ps1
+
+# 后端构建与单元测试
+dotnet build src/MAS.PrismaAgent/MAS.PrismaAgent.csproj
+dotnet test tests/MAS.PrismaAgent/MAS.PrismaAgentUnitTest.csproj --filter &quot;TestCategory!=Live&amp;TestCategory!=DesktopIntegration&quot;
+</code></pre>
 
 </article>
 
