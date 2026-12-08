@@ -149,7 +149,7 @@
   <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>获取当前会话的激活快照</p>
+  <div class="markdown level1 summary"><p>获取当前主视口会话的激活快照</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -210,11 +210,117 @@
 </h2>
 
 
+  <a id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_ClearViewport_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.ClearViewport*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_ClearViewport_System_String_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.ClearViewport(System.String)">
+    <span dir="auto">ClearViewport(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>清空指定视口的会话订阅</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void ClearViewport(string viewportId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>viewportId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_GetSubscriptionsForConversation_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.GetSubscriptionsForConversation*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_GetSubscriptionsForConversation_System_String_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.GetSubscriptionsForConversation(System.String)">
+    <span dir="auto">GetSubscriptionsForConversation(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>返回当前正在订阅指定会话的全部视口快照（已删除或未订阅时为空）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IReadOnlyList&lt;ViewportSubscription&gt; GetSubscriptionsForConversation(string conversationId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.ViewportSubscription.html">ViewportSubscription</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_GetViewportActivation_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.GetViewportActivation*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_GetViewportActivation_System_String_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.GetViewportActivation(System.String)">
+    <span dir="auto">GetViewportActivation(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取指定视口当前的激活快照</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">ConversationActivation GetViewportActivation(string viewportId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>viewportId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.PrismaAgent.Conversations.ConversationActivation.html">ConversationActivation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_Invalidate_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.Invalidate*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_Invalidate" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.Invalidate">
     <span dir="auto">Invalidate()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L104"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>撤销当前激活许可并停止接受后续会话切换</p>
@@ -237,11 +343,48 @@
 
 
 
+  <a id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_IsConversationVisible_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.IsConversationVisible*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_IsConversationVisible_System_String_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.IsConversationVisible(System.String)">
+    <span dir="auto">IsConversationVisible(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>检查指定会话当前是否在任意视口中可见（主视口或右侧附属视口）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool IsConversationVisible(string conversationId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_IsDeleted_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.IsDeleted*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_IsDeleted_System_String_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.IsDeleted(System.String)">
     <span dir="auto">IsDeleted(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L93"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>检查指定会话在本次应用运行期间是否已删除</p>
@@ -279,7 +422,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_PublishDeletion_System_String_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.PublishDeletion(System.String)">
     <span dir="auto">PublishDeletion(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L99"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>登记已经成功删除的会话，并撤销该会话当前的激活许可</p>
@@ -297,6 +440,45 @@
 </dd>
   </dl>
 
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_SetViewportConversation_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.SetViewportConversation*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_SetViewportConversation_System_String_System_String_" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.SetViewportConversation(System.String,System.String)">
+    <span dir="auto">SetViewportConversation(string, string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>设置指定视口当前展示的会话（传空字符串表示清空该视口订阅）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">ConversationActivation SetViewportConversation(string viewportId, string? conversationId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>viewportId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.PrismaAgent.Conversations.ConversationActivation.html">ConversationActivation</a></dt>
+    <dd></dd>
+  </dl>
 
 
 
@@ -346,7 +528,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_ConversationDeleted" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.ConversationDeleted">
     <span dir="auto">ConversationDeleted</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L87"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>会话删除成功后发布其标识</p>
@@ -365,6 +547,37 @@
   <h4 class="section">Event Type</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="MAS_PrismaAgent_Conversations_IActiveConversationTracker_ViewportConversationChanged" data-uid="MAS.PrismaAgent.Conversations.IActiveConversationTracker.ViewportConversationChanged">
+    <span dir="auto">ViewportConversationChanged</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IActiveConversationTracker.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>任意视口（含主视口与右侧附属视口）切换展示的会话时触发</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">event EventHandler&lt;ViewportActivationChange&gt;? ViewportConversationChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.ViewportActivationChange.html">ViewportActivationChange</a>&gt;</dt>
     <dd></dd>
   </dl>
 

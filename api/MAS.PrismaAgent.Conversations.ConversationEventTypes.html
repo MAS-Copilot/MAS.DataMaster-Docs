@@ -326,8 +326,8 @@
 
 
   <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationEventTypes_CONTEXT_USAGE_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>负载：<code>{ usedTokens, contextWindow, budgetTokens }</code>——当前上下文占用、完整窗口，
-以及压缩阈值所依据的完整上下文窗口</p>
+  <div class="markdown level1 remarks"><p>负载：<code>{ usedTokens, contextWindow, budgetTokens, turnUsage?, cumulativeUsage? }</code>——当前上下文占用、完整窗口、
+压缩阈值所依据的完整上下文窗口，以及本轮/会话截至当前的真实累计 token 用量</p>
 </div>
 
 
@@ -663,8 +663,8 @@
 
 
   <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TURN_ENDED_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>负载：<code>{ isCanceled, elapsedMs }</code>。
-正常完成、取消和异常结束均会产生本事件</p>
+  <div class="markdown level1 remarks"><p>负载：<code>{ isCanceled, elapsedMs, turnUsage?, cumulativeUsage? }</code>。
+正常完成、取消和异常结束均会产生本事件；存在模型调用记录时会附带本轮与会话累计的真实 token 用量</p>
 </div>
 
 

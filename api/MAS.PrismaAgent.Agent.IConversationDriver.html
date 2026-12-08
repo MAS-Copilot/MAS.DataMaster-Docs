@@ -140,7 +140,7 @@
 
   <h3 id="MAS_PrismaAgent_Agent_IConversationDriver_AppendSystemMessage_System_String_System_String_" data-uid="MAS.PrismaAgent.Agent.IConversationDriver.AppendSystemMessage(System.String,System.String)">
     <span dir="auto">AppendSystemMessage(string, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationDriver.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationDriver.cs/#L71"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>往指定会话的历史末尾追加一条系统消息，下一轮请求时模型可见</p>
@@ -179,7 +179,7 @@
 
   <h3 id="MAS_PrismaAgent_Agent_IConversationDriver_ResetSession_System_String_" data-uid="MAS.PrismaAgent.Agent.IConversationDriver.ResetSession(System.String)">
     <span dir="auto">ResetSession(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationDriver.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationDriver.cs/#L55"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>丢弃指定会话的推理记忆（对话历史、已激活工具、已执行 callId）</p>
@@ -259,11 +259,59 @@
 
 
 
+  <a id="MAS_PrismaAgent_Agent_IConversationDriver_RunSystemTurnAsync_" data-uid="MAS.PrismaAgent.Agent.IConversationDriver.RunSystemTurnAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Agent_IConversationDriver_RunSystemTurnAsync_System_String_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Agent.IConversationDriver.RunSystemTurnAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">RunSystemTurnAsync(string, string, string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationDriver.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步以系统消息驱动一次响应（用于后台子会话完成后的自动唤醒）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;ConversationTurnResult&gt; RunSystemTurnAsync(string conversationId, string systemMessage, string streamId, CancellationToken token)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>systemMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>注入模型上下文的系统通知正文</p>
+</dd>
+    <dt><code>streamId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>当前对话流的唯一标识</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.PrismaAgent.Agent.ConversationTurnResult.html">ConversationTurnResult</a>&gt;</dt>
+    <dd><p>异步操作任务结果，本次对话结果</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Agent_IConversationDriver_TruncateLastUserTurn_" data-uid="MAS.PrismaAgent.Agent.IConversationDriver.TruncateLastUserTurn*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Agent_IConversationDriver_TruncateLastUserTurn_System_String_" data-uid="MAS.PrismaAgent.Agent.IConversationDriver.TruncateLastUserTurn(System.String)">
     <span dir="auto">TruncateLastUserTurn(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationDriver.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationDriver.cs/#L63"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>截断指定会话&quot;最后一轮用户消息&quot;：从会话历史中最后一条用户消息起（含）删除到末尾，

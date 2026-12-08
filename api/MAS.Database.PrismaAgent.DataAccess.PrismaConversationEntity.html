@@ -115,6 +115,7 @@
 [Index(&quot;IX_PrismaConversation_LastActiveAt&quot;, new string[] { &quot;LastActiveAt&quot; })]
 [Index(&quot;IX_PrismaConversation_PinnedAt&quot;, new string[] { &quot;PinnedAt&quot; })]
 [Index(&quot;IX_PrismaConversation_WorkspaceId&quot;, new string[] { &quot;WorkspaceId&quot; })]
+[Index(&quot;IX_PrismaConversation_Parent_LastActive&quot;, new string[] { &quot;ParentConversationId&quot;, &quot;LastActiveAt&quot; })]
 [CreationPriority(PriorityLevel.LevelA)]
 public class PrismaConversationEntity</code></pre>
   </div>
@@ -182,7 +183,7 @@ public class PrismaConversationEntity</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_ConversationId" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.ConversationId">
     <span dir="auto">ConversationId</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L40"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话的唯一标识</p>
@@ -216,7 +217,7 @@ public string ConversationId { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_CreatedAt" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.CreatedAt">
     <span dir="auto">CreatedAt</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L78"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L79"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话创建时间（UTC）</p>
@@ -250,7 +251,7 @@ public DateTime CreatedAt { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_HasUnread" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.HasUnread">
     <span dir="auto">HasUnread</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L90"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置本会话是否有未读的完成通知</p>
@@ -288,7 +289,7 @@ public bool HasUnread { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_Id" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.Id">
     <span dir="auto">Id</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置主键标识符，自增</p>
@@ -322,7 +323,7 @@ public long Id { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_LastActiveAt" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.LastActiveAt">
     <span dir="auto">LastActiveAt</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L101"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话最近一次对话活动时间（UTC）</p>
@@ -360,7 +361,7 @@ public DateTime LastActiveAt { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_LastSequence" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.LastSequence">
     <span dir="auto">LastSequence</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L72"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置该会话已写入的最大事件序号</p>
@@ -397,7 +398,7 @@ public long LastSequence { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_ModelName" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.ModelName">
     <span dir="auto">ModelName</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L139"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话最近使用的模型名称快照；即使配置项后来被删除，仍可展示历史所用模型并作为兜底匹配依据</p>
@@ -431,7 +432,7 @@ public string? ModelName { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_ModelProfileId" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.ModelProfileId">
     <span dir="auto">ModelProfileId</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L132"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话最近使用的模型配置标识；为空表示尚未记录（如改版前的历史会话）</p>
@@ -464,11 +465,45 @@ public string? ModelProfileId { get; set; }</code></pre>
 
 
 
+  <a id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_ParentConversationId_" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.ParentConversationId*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_ParentConversationId" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.ParentConversationId">
+    <span dir="auto">ParentConversationId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L153"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置父会话标识；为空表示主会话，非空表示附属子会话（仅支持一主多子单层结构）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DisplayName(&quot;父会话标识&quot;)]
+[Column(&quot;ParentConversationId&quot;, &quot;VARCHAR(64)&quot;, IsNullable = true, Comment = &quot;父会话标识；为空表示主会话&quot;)]
+public string? ParentConversationId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_PinnedAt_" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.PinnedAt*" data-overload></a>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_PinnedAt" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.PinnedAt">
     <span dir="auto">PinnedAt</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L112"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话置顶时间（UTC）；未置顶时为空</p>
@@ -506,7 +541,7 @@ public DateTime? PinnedAt { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_ReasoningEffort" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.ReasoningEffort">
     <span dir="auto">ReasoningEffort</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L146"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话最近使用的推理等级（如 Low / Medium / High / XHigh / Max / None）</p>
@@ -540,7 +575,7 @@ public string? ReasoningEffort { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_Status" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.Status">
     <span dir="auto">Status</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L64"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话状态</p>
@@ -577,7 +612,7 @@ public string Status { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_Title" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.Title">
     <span dir="auto">Title</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L48"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话标题</p>
@@ -614,7 +649,7 @@ public string? Title { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_TitleStatus" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.TitleStatus">
     <span dir="auto">TitleStatus</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L56"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置标题的生成状态</p>
@@ -651,7 +686,7 @@ public string TitleStatus { get; set; }</code></pre>
 
   <h3 id="MAS_Database_PrismaAgent_DataAccess_PrismaConversationEntity_WorkspaceId" data-uid="MAS.Database.PrismaAgent.DataAccess.PrismaConversationEntity.WorkspaceId">
     <span dir="auto">WorkspaceId</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/DataAccess/PrismaConversationEntity.cs/#L122"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取或设置会话绑定的工作区标识；为空表示使用默认工作目录</p>

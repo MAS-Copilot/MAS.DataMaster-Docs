@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Sub Agent（附属子会话） | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Sub Agent（附属子会话） | DataMaster ">
+      
+      
+      <link rel="icon" href="../../images/favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/SubAgent.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="sub-agent附属子会话">Sub Agent（附属子会话）</h1>
+
+<h2 id="定位与核心价值">定位与核心价值</h2>
+<p>Sub Agent 是挂接在主会话下的独立子会话，在<strong>独立的上下文窗口</strong>中执行专门任务，并将精炼结论回传给主会话。</p>
+<p>当某项辅助任务（如大范围代码检索、日志排查、冗长测试输出）会用大量中间内容充斥主对话、而主对话后续只需要最终结论时，应交由 Sub Agent 处理：</p>
+<ul>
+<li><strong>上下文隔离</strong>：高输出操作留在子会话中，避免主会话上下文过早膨胀或触发压缩。</li>
+<li><strong>原生并行推进</strong>：主会话可在同一步并发调用多个 <code>subagent.run</code>，由 <code>AgentLoop</code> 原生并行执行并一对一直接回传结果，无需额外 <code>wait</code> 往返。</li>
+<li><strong>真·后台异步模式</strong>：需要主线继续推进其它工作时，可指定 <code>background: true</code> 后台运行，完成后由系统自动回注或唤醒主会话汇总，全程零轮询。</li>
+<li><strong>可观测、可介入</strong>：每个子会话对应一条持久化历史记录，在侧边栏以主会话分支形式展示，并可在右侧工作区独立打开查看实时流式输出或由用户直接追问。</li>
+</ul>
+<h2 id="适用场景与边界">适用场景与边界</h2>
+<table>
+<thead>
+<tr>
+<th>适合使用 Sub Agent</th>
+<th>建议直接在主会话处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产生大量中间日志、检索结果或长文件内容的研究/排查任务</td>
+<td>1～2 步即可完成的简单查询或局部修改（避免额外启动开销与 Token 成本）</td>
+</tr>
+<tr>
+<td>可拆分为互不冲突模块/文件的并行调研、审查或修改任务</td>
+<td>后续步骤紧密依赖原始中间输出而非摘要的连续任务</td>
+</tr>
+<tr>
+<td>自包含的多步子任务，希望隔离过程噪音</td>
+<td>需要桌面控制、实时共享浏览器展示或交互式计划确认的任务</td>
+</tr>
+</tbody>
+</table>
+<h2 id="运行时架构">运行时架构</h2>
+<p>Sub Agent 与主会话<strong>共享同一套 <code>AgentLoop</code> 引擎</strong>，不复制循环逻辑；二者差异统一收口在 <code>IAgentRunProfile</code>（由 <code>AgentRunProfileResolver</code> 按会话归属解析）：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>主会话（<code>Primary</code>）</th>
+<th>子会话（<code>SubAgent</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用指令（<code>CodingAgent.md</code> / <code>AGENTS.md</code> / Skills / Memory）</td>
+<td>完整加载</td>
+<td><strong>原样共享</strong>（保持前缀一致以复用 Prompt Cache）</td>
+</tr>
+<tr>
+<td>附加运行提示</td>
+<td>无</td>
+<td>末尾追加精简 <code>[SUB_AGENT_CONTEXT]</code>（声明父会话 ID 与按需读父上下文方式）</td>
+</tr>
+<tr>
+<td>工具可见性与执行</td>
+<td>全部已注册工具</td>
+<td>仅暴露与放行 <code>AllowInSubAgent == true</code> 的工具（发现层 + 执行管线双层拦截）</td>
+</tr>
+<tr>
+<td>Token 用量来源</td>
+<td><code>main</code></td>
+<td><code>subagent</code>（单独归类记入 <code>Prisma_Token_Usage</code>）</td>
+</tr>
+<tr>
+<td>模型与工作区</td>
+<td>使用当前选定模型与工作区</td>
+<td>默认继承父轮次锁定的 <code>TurnModelScope</code> 与父会话 CLI 工作目录；支持经 <code>profileId</code> / <code>reasoningEffort</code> 覆盖并保留子会话既有模型</td>
+</tr>
+</tbody>
+</table>
+<h2 id="工具与双模执行流程">工具与双模执行流程</h2>
+<p>主会话通过 <code>SubAgentToolProvider</code> 提供的 <code>subagent.*</code> 工具调度附属子会话：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subagent.run</code></td>
+<td>创建新子会话或经 <code>conversationId</code> 续接已有子会话并执行任务。默认 <code>background=false</code> 直接等待并返回最终结论（同一步多个调用由 <code>AgentLoop</code> 原生 <code>Task.WhenAll</code> 并行）；传 <code>background=true</code> 时立刻返回并在完成后自动回传结果；支持可选 <code>profileId</code> / <code>reasoningEffort</code> 覆盖模型</td>
+</tr>
+<tr>
+<td><code>subagent.read</code></td>
+<td>按需分页读取子会话完整轮次、截断回复续段（<code>charOffset</code> 自动与 <code>subagent.run</code> 尾段回复对齐）或工具摘要</td>
+</tr>
+<tr>
+<td><code>subagent.list</code></td>
+<td>列出当前主会话下的全部附属子会话及运行/后台/模型/未读状态</td>
+</tr>
+<tr>
+<td><code>subagent.stop</code></td>
+<td>取消指定子会话当前运行轮次，并抑制对应的后台完成通知</td>
+</tr>
+<tr>
+<td><code>subagent.models</code></td>
+<td>只读列出用户已配置的可用模型档案（严格脱敏，仅含 <code>profileId</code> / 模型名 / 协议 / 主机域名 / 上下文窗口 / 支持的推理档位）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="典型模式-1原生并行工具调用默认覆盖绝大多数场景">典型模式 1：原生并行工具调用（默认，覆盖绝大多数场景）</h3>
+<pre><code class="lang-text">主会话单轮内：
+  1. 同一步并发调用 subagent.run × N（background=false）
+  2. AgentLoop 识别 AllowParallelExecution=true，自动 Task.WhenAll 并行跑完全部子会话
+  3. 每个 call_id 原位一对一拿到对应子会话最终结论（省去额外一轮主模型 API 往返）
+  4. 必要时用 subagent.read 补读截断尾段，输出唯一一份最终汇总回复
+</code></pre>
+<h3 id="典型模式-2真后台异步执行与自动回注唤醒">典型模式 2：真·后台异步执行与自动回注/唤醒</h3>
+<pre><code class="lang-text">主会话中：
+  1. 调用 subagent.run(..., background=true) → 立即返回 conversationId
+  2. 主会话继续执行其它工具或先回复用户（零轮询、无需 wait）
+  3. 后台子会话结束时，ConversationManager 自动投递结构化完成通知：
+     - 主会话本轮仍在运行 → 经 ISubAgentNotificationQueue 在下一步边界自动注入系统消息
+     - 主会话本轮已空闲 → 自动以系统消息唤醒主会话汇总结果（不伪造用户气泡）
+</code></pre>
+<h2 id="约束与安全边界">约束与安全边界</h2>
+<ul>
+<li><strong>单层树结构（禁止嵌套）</strong>：子会话禁用全部 <code>subagent.*</code> 工具，不允许再派生子会话；空白草稿会话亦不可创建子会话。</li>
+<li><strong>交互工具隔离</strong>：子会话默认禁用需要共享前台 UI 或强交互的工具，包括 <code>agent-plan</code>、桌面接管 <code>computerUse.*</code> 以及共享右侧浏览器面板 <code>browser.*</code>（无头离屏校验 <code>browser.verify</code> 仍可用）。</li>
+<li><strong>数据与权限隔离</strong>：<code>subagent.run</code>（续接）/ <code>subagent.read</code> / <code>subagent.stop</code> 均严格校验目标属于当前主会话（禁止跨父访问）；读取工具摘要时按当前登录用户角色鉴权，未知或缺失风险等级按高风险 Fail-Closed 脱敏；<code>subagent.models</code> 严禁暴露密钥、完整服务路径或代理凭据。</li>
+<li><strong>共享 CLI 工作区纪律</strong>：主/子会话共享同一绑定工作目录，并行写任务需由主 Agent 划分互不重叠的文件职责；任意附属子会话运行期间，父会话的工作区撤销（Revert）与重做（Redo）将被拒绝以防并发冲突。</li>
+<li><strong>插话让出、高风险审批与通知</strong>：同步 <code>subagent.run</code> 等待期间若用户在主会话发送插话，正在运行的子会话会平滑转为后台继续执行并立即让出主会话响应插话；子会话触发高风险工具审批时自动展开对应右侧标签供用户确认；子会话的普通完成事件不会弹出系统托盘通知，也不占用主会话的托盘限频窗口。</li>
+<li><strong>级联清理</strong>：删除父会话时先校验父及全部子会话均未运行，确认后级联清理数据库记录、附件、后台通知队列与工作区检查点，并跨会话关闭对应右侧标签。</li>
+</ul>
+<h2 id="多视口与侧边栏呈现">多视口与侧边栏呈现</h2>
+<ul>
+<li><strong>多视口隔离</strong>：前端通过 <code>ChatViewportRegistry</code> 维护 <code>primary</code>（主对话）与 <code>secondary</code>（右侧子对话）双独立 <code>ChatViewport</code>，各自隔离流式状态、审批面板、重放时钟与草稿缓存。</li>
+<li><strong>侧边栏分支树</strong>：主会话列表分页仅统计主会话（两步批量加载附属子会话，无 N+1 查询）；有子会话的主会话下方直接展开树形分支线，点击子项在右侧工作区打开而不切换当前主会话。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/SubAgent.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
