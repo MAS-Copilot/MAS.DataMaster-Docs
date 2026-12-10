@@ -167,7 +167,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_ASSISTANT_OUTPUT_RESET" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.ASSISTANT_OUTPUT_RESET">
     <span dir="auto">ASSISTANT_OUTPUT_RESET</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L107"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示当前助手输出段已重置</p>
@@ -192,7 +192,44 @@
 
 
   <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationEventTypes_ASSISTANT_OUTPUT_RESET_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>用于重新发送当前轮次内容时清除当前输出段，不影响该轮次的其他内容</p>
+  <div class="markdown level1 remarks"><p>可选负载：<code>{ stepId? }</code>。用于重连重试当前步时清除当前未封口输出段及同一步内 <code>message_phase</code> 临时封段，
+不影响该轮次中已完成的前置步骤</p>
+</div>
+
+
+
+
+
+  <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_ASSISTANT_STEP" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.ASSISTANT_STEP">
+    <span dir="auto">ASSISTANT_STEP</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L98"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>表示单次模型调用产出的助手文本段已收束并完成协议阶段归类</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string ASSISTANT_STEP = &quot;assistant.step&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationEventTypes_ASSISTANT_STEP_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>负载：<code>{ stepId, phase, reason, hasToolCalls }</code>。
+<code>phase</code> 取值见 <a class="xref" href="MAS.PrismaAgent.Models.AssistantMessagePhases.html">AssistantMessagePhases</a>（<code>commentary</code> / <code>final_answer</code>），
+前端据此确定性划分折叠过程文本与最终答复，并在后续步自动开启新输出段</p>
 </div>
 
 
@@ -201,7 +238,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_ASSISTANT_TEXT" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.ASSISTANT_TEXT">
     <span dir="auto">ASSISTANT_TEXT</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L88"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示助手输出的文本增量</p>
@@ -227,7 +264,7 @@
 
   <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationEventTypes_ASSISTANT_TEXT_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>负载：<code>{ text }</code>。
-持久化时可合并连续文本增量，但不得跨越工具事件或输出重置事件</p>
+持久化时可合并连续文本增量，但不得跨越工具事件、步骤归类事件或输出重置事件</p>
 </div>
 
 
@@ -236,7 +273,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_ASSISTANT_THINKING" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.ASSISTANT_THINKING">
     <span dir="auto">ASSISTANT_THINKING</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L115"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示助手处于思考状态</p>
@@ -270,7 +307,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_CONTEXT_COMPACTING" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.CONTEXT_COMPACTING">
     <span dir="auto">CONTEXT_COMPACTING</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L174"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示正在压缩上下文</p>
@@ -301,7 +338,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_CONTEXT_USAGE" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.CONTEXT_USAGE">
     <span dir="auto">CONTEXT_USAGE</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L156"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L169"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示上下文用量已更新</p>
@@ -367,7 +404,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_MODEL_SWITCHED" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.MODEL_SWITCHED">
     <span dir="auto">MODEL_SWITCHED</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L61"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示会话在新一轮发送时切换了模型或服务端点（作为持久化检查点展示分割线）</p>
@@ -402,7 +439,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_STREAM_RECONNECTED" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.STREAM_RECONNECTED">
     <span dir="auto">STREAM_RECONNECTED</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L152"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示流已重新连接</p>
@@ -433,7 +470,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_STREAM_RECONNECTING" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.STREAM_RECONNECTING">
     <span dir="auto">STREAM_RECONNECTING</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L147"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示流正在重新连接</p>
@@ -467,7 +504,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_SYSTEM_NOTICE" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.SYSTEM_NOTICE">
     <span dir="auto">SYSTEM_NOTICE</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L147"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L160"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示与本轮关联的系统提示，例如模型服务拒绝请求</p>
@@ -501,7 +538,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TOOL_CALL" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.TOOL_CALL">
     <span dir="auto">TOOL_CALL</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L131"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示工具调用已开始或状态已更新</p>
@@ -535,7 +572,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TOOL_COMPOSING" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.TOOL_COMPOSING">
     <span dir="auto">TOOL_COMPOSING</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L110"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L123"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示模型正在生成工具调用参数</p>
@@ -569,7 +606,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TOOL_DONE" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.TOOL_DONE">
     <span dir="auto">TOOL_DONE</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L139"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示工具调用已执行结束</p>
@@ -603,7 +640,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TURN_COMPLETED" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.TURN_COMPLETED">
     <span dir="auto">TURN_COMPLETED</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L70"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示助手轮次的编排已正常完成</p>
@@ -638,7 +675,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TURN_ENDED" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.TURN_ENDED">
     <span dir="auto">TURN_ENDED</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L79"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示助手轮次已结束</p>
@@ -673,7 +710,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TURN_STARTED" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.TURN_STARTED">
     <span dir="auto">TURN_STARTED</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L52"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示助手轮次已开始</p>
@@ -698,7 +735,9 @@
 
 
   <h4 class="section" id="MAS_PrismaAgent_Conversations_ConversationEventTypes_TURN_STARTED_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>负载（可选）：<code>{ model, displayName, profileId, host, modelKey, reasoningEffort }</code></p>
+  <div class="markdown level1 remarks"><p>负载：<code>{ trigger, rootTurnId, wakeups?, model?, displayName?, profileId?, host?, modelKey?, reasoningEffort? }</code>。
+<code>trigger</code> 取值见 <a class="xref" href="MAS.PrismaAgent.Conversations.ConversationTurnTriggers.html">ConversationTurnTriggers</a>（<code>user</code> / <code>subagent_wakeup</code>），
+缺省（旧事件）按 <code>user</code> 处理</p>
 </div>
 
 
@@ -778,7 +817,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_WORKSPACE_CHANGES" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.WORKSPACE_CHANGES">
     <span dir="auto">WORKSPACE_CHANGES</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L172"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L185"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示本轮对工程的改动摘要，在 <a class="xref" href="MAS.PrismaAgent.Conversations.ConversationEventTypes.html#MAS_PrismaAgent_Conversations_ConversationEventTypes_TURN_ENDED">TURN_ENDED</a> 之前写入，前端据此在该轮末尾渲染改动卡片</p>
@@ -815,7 +854,7 @@ externalFiles 同样只含 op、kind、displayPath，不含文件正文。
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_WORKSPACE_REDONE" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.WORKSPACE_REDONE">
     <span dir="auto">WORKSPACE_REDONE</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L188"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L201"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示用户重做了一次撤销</p>
@@ -849,7 +888,7 @@ externalFiles 同样只含 op、kind、displayPath，不含文件正文。
 
   <h3 id="MAS_PrismaAgent_Conversations_ConversationEventTypes_WORKSPACE_REVERTED" data-uid="MAS.PrismaAgent.Conversations.ConversationEventTypes.WORKSPACE_REVERTED">
     <span dir="auto">WORKSPACE_REVERTED</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L180"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Models/ConversationEventTypes.cs/#L193"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>表示用户撤销了若干轮的工程改动</p>

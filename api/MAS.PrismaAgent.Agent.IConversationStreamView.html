@@ -181,7 +181,7 @@
 
   <h3 id="MAS_PrismaAgent_Agent_IConversationStreamView_HideReconnectAsync_System_String_" data-uid="MAS.PrismaAgent.Agent.IConversationStreamView.HideReconnectAsync(System.String)">
     <span dir="auto">HideReconnectAsync(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationStreamView.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationStreamView.cs/#L49"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>隐藏重连状态提示</p>
@@ -253,11 +253,52 @@
 
 
 
+  <a id="MAS_PrismaAgent_Agent_IConversationStreamView_ResetAsync_" data-uid="MAS.PrismaAgent.Agent.IConversationStreamView.ResetAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Agent_IConversationStreamView_ResetAsync_System_String_System_String_" data-uid="MAS.PrismaAgent.Agent.IConversationStreamView.ResetAsync(System.String,System.String)">
+    <span dir="auto">ResetAsync(string, string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationStreamView.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>撤回指定模型步序尚未完成的流式输出（仅回滚当前步的未封口内容与步内 <code>message_phase</code> 临时封段，不影响前置已完成步骤）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task ResetAsync(string streamId, string? stepId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>streamId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>当前对话流标识</p>
+</dd>
+    <dt><code>stepId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>正在重试的模型步序标识</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_PrismaAgent_Agent_IConversationStreamView_ShowReconnectAsync_" data-uid="MAS.PrismaAgent.Agent.IConversationStreamView.ShowReconnectAsync*" data-overload></a>
 
   <h3 id="MAS_PrismaAgent_Agent_IConversationStreamView_ShowReconnectAsync_System_String_System_Int32_System_Int32_" data-uid="MAS.PrismaAgent.Agent.IConversationStreamView.ShowReconnectAsync(System.String,System.Int32,System.Int32)">
     <span dir="auto">ShowReconnectAsync(string, int, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationStreamView.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IConversationStreamView.cs/#L43"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>展示重连状态提示</p>
