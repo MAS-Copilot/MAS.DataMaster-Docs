@@ -96,7 +96,7 @@
 
   <h1 id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot" class="text-break">
     <span dir="auto">Struct DynamicViewCommRuntimeStateSnapshot</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L18"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -165,9 +165,9 @@
 
   <a id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot__ctor_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.#ctor*" data-overload></a>
 
-  <h3 id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot__ctor_System_Boolean_MAS_DynamicViews_Communication_DynamicViewCommunicationRunMode_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.#ctor(System.Boolean,MAS.DynamicViews.Communication.DynamicViewCommunicationRunMode)">
-    <span dir="auto">DynamicViewCommRuntimeStateSnapshot(bool, DynamicViewCommunicationRunMode)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot__ctor_System_Boolean_MAS_DynamicViews_Communication_DynamicViewCommunicationRunMode_System_Boolean_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.#ctor(System.Boolean,MAS.DynamicViews.Communication.DynamicViewCommunicationRunMode,System.Boolean)">
+    <span dir="auto">DynamicViewCommRuntimeStateSnapshot(bool, DynamicViewCommunicationRunMode, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L18"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>动态视图通讯运行时状态快照</p>
@@ -175,7 +175,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DynamicViewCommRuntimeStateSnapshot(bool IsRuntimeRunning, DynamicViewCommunicationRunMode RunMode)</code></pre>
+    <pre><code class="lang-csharp hljs">public DynamicViewCommRuntimeStateSnapshot(bool IsRuntimeRunning, DynamicViewCommunicationRunMode RunMode, bool IsRuntimeReady = false)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -185,6 +185,9 @@
 </dd>
     <dt><code>RunMode</code> <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationRunMode.html">DynamicViewCommunicationRunMode</a></dt>
     <dd><p>通讯运行模式</p>
+</dd>
+    <dt><code>IsRuntimeReady</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>通讯连接准备是否已完成且尚未进入停止流程</p>
 </dd>
   </dl>
 
@@ -203,11 +206,43 @@
 </h2>
 
 
+  <a id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot_IsRuntimeReady_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.IsRuntimeReady*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot_IsRuntimeReady" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.IsRuntimeReady">
+    <span dir="auto">IsRuntimeReady</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>通讯连接准备是否已完成且尚未进入停止流程</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsRuntimeReady { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot_IsRuntimeRunning_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.IsRuntimeRunning*" data-overload></a>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot_IsRuntimeRunning" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.IsRuntimeRunning">
     <span dir="auto">IsRuntimeRunning</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L19"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>运行时是否正在运行</p>
@@ -239,7 +274,7 @@
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewCommRuntimeStateSnapshot_RunMode" data-uid="MAS.DynamicViews.Communication.DynamicViewCommRuntimeStateSnapshot.RunMode">
     <span dir="auto">RunMode</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L20"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>通讯运行模式</p>
@@ -271,7 +306,7 @@
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L17" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommRuntimeStateSnapshot.cs/#L18" class="edit-link">Edit this page</a>
         </div>
 
 

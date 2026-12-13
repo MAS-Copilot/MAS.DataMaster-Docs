@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Class WorkspaceIgnoreDefaults | DataMaster </title>
+      <title>Class FileChangeConflict | DataMaster </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class WorkspaceIgnoreDefaults | DataMaster ">
+      <meta name="title" content="Class FileChangeConflict | DataMaster ">
       
-      <meta name="description" content="工作区目录扫描的通用默认忽略基线（.gitignore 语法）">
+      <meta name="description" content="撤销或重做冲突的单条文件说明">
       <link rel="icon" href="../images/favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_SharedLibrary_Workspace_WorkspaceIgnoreDefaults.md&amp;value=---%0Auid%3A%20MAS.SharedLibrary.Workspace.WorkspaceIgnoreDefaults%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_PrismaAgent_Workspace_FileChangeConflict.md&amp;value=---%0Auid%3A%20MAS.PrismaAgent.Workspace.FileChangeConflict%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -90,26 +90,26 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="MAS.SharedLibrary.Workspace.WorkspaceIgnoreDefaults">
+        <article data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict">
 
 
 
-  <h1 id="MAS_SharedLibrary_Workspace_WorkspaceIgnoreDefaults" data-uid="MAS.SharedLibrary.Workspace.WorkspaceIgnoreDefaults" class="text-break">
-    <span dir="auto">Class WorkspaceIgnoreDefaults</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/WorkspaceIgnoreDefaults.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  <h1 id="MAS_PrismaAgent_Workspace_FileChangeConflict" data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict" class="text-break">
+    <span dir="auto">Class FileChangeConflict</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L338"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.SharedLibrary.html">SharedLibrary</a>.<a class="xref" href="MAS.SharedLibrary.Workspace.html">Workspace</a></dd></dl>
-  <dl><dt>Assembly</dt><dd>MAS.SharedLibrary.dll</dd></dl>
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.PrismaAgent.html">PrismaAgent</a>.<a class="xref" href="MAS.PrismaAgent.Workspace.html">Workspace</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.PrismaAgent.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>工作区目录扫描的通用默认忽略基线（<code>.gitignore</code> 语法）</p>
+  <div class="markdown summary"><p>撤销或重做冲突的单条文件说明</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static class WorkspaceIgnoreDefaults</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed record FileChangeConflict : IEquatable&lt;FileChangeConflict&gt;</code></pre>
   </div>
 
 
@@ -119,10 +119,16 @@
     <dt>Inheritance</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-      <div><span class="xref">WorkspaceIgnoreDefaults</span></div>
+      <div><span class="xref">FileChangeConflict</span></div>
     </dd>
   </dl>
 
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="MAS.PrismaAgent.Workspace.FileChangeConflict.html">FileChangeConflict</a>&gt;</div>
+    </dd>
+  </dl>
 
 
   <dl class="typelist inheritedMembers">
@@ -141,9 +147,6 @@
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
     </div>
     <div>
-      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
-    </div>
-    <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
     </div>
     <div>
@@ -151,32 +154,35 @@
     </div>
   </dd></dl>
 
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
 
 
 
-  <h2 id="MAS_SharedLibrary_Workspace_WorkspaceIgnoreDefaults_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>目录参与者、工程外目录扫描以及未来新增的自定义工作目录统一共享这一份基线；
-诸如 <code>dist/</code>、<code>build/</code>、<code>out/</code>、<code>*.log</code> 等因项目而异的目录/文件留给各目录自身的 <code>.gitignore</code> 决定</p>
-</div>
 
 
   <h2 class="section" id="properties">Properties
 </h2>
 
 
-  <a id="MAS_SharedLibrary_Workspace_WorkspaceIgnoreDefaults_Patterns_" data-uid="MAS.SharedLibrary.Workspace.WorkspaceIgnoreDefaults.Patterns*" data-overload></a>
+  <a id="MAS_PrismaAgent_Workspace_FileChangeConflict_DisplayPath_" data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict.DisplayPath*" data-overload></a>
 
-  <h3 id="MAS_SharedLibrary_Workspace_WorkspaceIgnoreDefaults_Patterns" data-uid="MAS.SharedLibrary.Workspace.WorkspaceIgnoreDefaults.Patterns">
-    <span dir="auto">Patterns</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/WorkspaceIgnoreDefaults.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeConflict_DisplayPath" data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict.DisplayPath">
+    <span dir="auto">DisplayPath</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L343"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>通用默认忽略规则：版本控制、IDE、常见语言构建与依赖产物、系统及临时文件、平台运行目录</p>
+  <div class="markdown level1 summary"><p>获取显示路径</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IReadOnlyList&lt;string&gt; Patterns { get; }</code></pre>
+    <pre><code class="lang-csharp hljs">public required string DisplayPath { get; init; }</code></pre>
   </div>
 
 
@@ -185,7 +191,71 @@
 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Workspace_FileChangeConflict_Path_" data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict.Path*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeConflict_Path" data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict.Path">
+    <span dir="auto">Path</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L340"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取相对工作区路径或规范化路径</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public required string Path { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Workspace_FileChangeConflict_Reason_" data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict.Reason*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeConflict_Reason" data-uid="MAS.PrismaAgent.Workspace.FileChangeConflict.Reason">
+    <span dir="auto">Reason</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L346"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取冲突原因</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Reason { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
 
@@ -200,7 +270,7 @@
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/WorkspaceIgnoreDefaults.cs/#L19" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L338" class="edit-link">Edit this page</a>
         </div>
 
 

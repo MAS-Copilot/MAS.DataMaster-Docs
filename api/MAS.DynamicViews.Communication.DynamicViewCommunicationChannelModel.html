@@ -198,6 +198,41 @@
 </div>
 
 
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_POLLING_DISABLED" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.POLLING_DISABLED">
+    <span dir="auto">POLLING_DISABLED</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>显式禁用通道轮询（仅按需读写）的周期值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int POLLING_DISABLED = 0</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
 
@@ -487,7 +522,7 @@ public string? DisplayName { get; set; }</code></pre>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_HasValidationError" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.HasValidationError">
     <span dir="auto">HasValidationError</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L148"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>获取当前通道是否存在校验错误</p>
@@ -530,6 +565,39 @@ public bool HasValidationError { get; }</code></pre>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[ExcludeFromCodeCoverage]
 public bool IsEnabled { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_IsPollingDisabled_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.IsPollingDisabled*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_IsPollingDisabled" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.IsPollingDisabled">
+    <span dir="auto">IsPollingDisabled</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取当前通道是否显式设置为不轮询（仅按需读写）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonIgnore]
+public bool IsPollingDisabled { get; }</code></pre>
   </div>
 
 
@@ -646,8 +714,8 @@ public int? PollingIntervalOverride { get; set; }</code></pre>
 
 
   <h4 class="section" id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_PollingIntervalOverride_remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>null 表示继承设备的 PollingInterval；有值时仅可延长当前通道的轮询周期。
-当配置值短于设备周期时，运行时仍按设备周期执行。</p>
+  <div class="markdown level1 remarks"><p>null 表示继承设备的 PollingInterval；0（<a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.html#MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_POLLING_DISABLED">POLLING_DISABLED</a>）表示不轮询（仅按需读写，仅支持普通结构体）；
+大于 0 时仅可延长当前通道的轮询周期，当配置值短于设备周期时，运行时仍按设备周期执行。</p>
 </div>
 
 
@@ -770,7 +838,7 @@ public string? ValidationError { get; set; }</code></pre>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_ClearTarget" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.ClearTarget">
     <span dir="auto">ClearTarget()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L162"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L169"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>清除通道绑定目标</p>
@@ -797,7 +865,7 @@ public string? ValidationError { get; set; }</code></pre>
 
   <h3 id="MAS_DynamicViews_Communication_DynamicViewCommunicationChannelModel_UpdateTarget_MAS_DynamicViews_DynamicViewVariableModel_" data-uid="MAS.DynamicViews.Communication.DynamicViewCommunicationChannelModel.UpdateTarget(MAS.DynamicViews.DynamicViewVariableModel)">
     <span dir="auto">UpdateTarget(DynamicViewVariableModel)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Communication/Models/DynamicViewCommunicationChannelModel.cs/#L161"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>更新通道绑定目标</p>

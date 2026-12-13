@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Class CheckpointConflict | DataMaster </title>
+      <title>Class FileChangeOutcomes | DataMaster </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class CheckpointConflict | DataMaster ">
+      <meta name="title" content="Class FileChangeOutcomes | DataMaster ">
       
-      <meta name="description" content="表示一个模块的冲突：当前状态与本轮结束时不一致">
+      <meta name="description" content="Agent 本地文件撤销与重做的结果类型">
       <link rel="icon" href="../images/favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_PrismaAgent_Workspace_CheckpointConflict.md&amp;value=---%0Auid%3A%20MAS.PrismaAgent.Workspace.CheckpointConflict%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_PrismaAgent_Workspace_FileChangeOutcomes.md&amp;value=---%0Auid%3A%20MAS.PrismaAgent.Workspace.FileChangeOutcomes%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -90,13 +90,13 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict">
+        <article data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes">
 
 
 
-  <h1 id="MAS_PrismaAgent_Workspace_CheckpointConflict" data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict" class="text-break">
-    <span dir="auto">Class CheckpointConflict</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/CheckpointConflict.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  <h1 id="MAS_PrismaAgent_Workspace_FileChangeOutcomes" data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes" class="text-break">
+    <span dir="auto">Class FileChangeOutcomes</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L15"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -104,12 +104,12 @@
   <dl><dt>Assembly</dt><dd>MAS.PrismaAgent.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>表示一个模块的冲突：当前状态与本轮结束时不一致</p>
+  <div class="markdown summary"><p>Agent 本地文件撤销与重做的结果类型</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed record CheckpointConflict : IEquatable&lt;CheckpointConflict&gt;</code></pre>
+    <pre><code class="lang-csharp hljs">public static class FileChangeOutcomes</code></pre>
   </div>
 
 
@@ -119,16 +119,10 @@
     <dt>Inheritance</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-      <div><span class="xref">CheckpointConflict</span></div>
+      <div><span class="xref">FileChangeOutcomes</span></div>
     </dd>
   </dl>
 
-  <dl class="typelist implements">
-    <dt>Implements</dt>
-    <dd>
-      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="MAS.PrismaAgent.Workspace.CheckpointConflict.html">CheckpointConflict</a>&gt;</div>
-    </dd>
-  </dl>
 
 
   <dl class="typelist inheritedMembers">
@@ -147,6 +141,9 @@
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
     </div>
     <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
     </div>
     <div>
@@ -154,42 +151,33 @@
     </div>
   </dd></dl>
 
-  <dl class="typelist extensionMethods">
-    <dt>Extension Methods</dt>
-    <dd>
-  <div>
-      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
-  </div>
-  </dd></dl>
 
 
 
 
 
-  <h2 class="section" id="properties">Properties
+  <h2 class="section" id="fields">Fields
 </h2>
 
 
-  <a id="MAS_PrismaAgent_Workspace_CheckpointConflict_DisplayName_" data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict.DisplayName*" data-overload></a>
 
-  <h3 id="MAS_PrismaAgent_Workspace_CheckpointConflict_DisplayName" data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict.DisplayName">
-    <span dir="auto">DisplayName</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/CheckpointConflict.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeOutcomes_CONFLICT" data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes.CONFLICT">
+    <span dir="auto">CONFLICT</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L20"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>获取模块显示名</p>
+  <div class="markdown level1 summary"><p>磁盘内容与预期版本冲突，已中止且未覆盖外部修改</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public required string DisplayName { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public const string CONFLICT = &quot;conflict&quot;</code></pre>
   </div>
 
 
 
 
-
-  <h4 class="section">Property Value</h4>
+  <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
@@ -202,26 +190,25 @@
 
 
 
-  <a id="MAS_PrismaAgent_Workspace_CheckpointConflict_Module_" data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict.Module*" data-overload></a>
 
-  <h3 id="MAS_PrismaAgent_Workspace_CheckpointConflict_Module" data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict.Module">
-    <span dir="auto">Module</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/CheckpointConflict.cs/#L19"><i class="bi bi-code-slash"></i></a>
+
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeOutcomes_GUARD_FAILED" data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes.GUARD_FAILED">
+    <span dir="auto">GUARD_FAILED</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L29"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>获取模块标识</p>
+  <div class="markdown level1 summary"><p>写前守卫失败（如根目录变化、路径重定向、忽略规则或写盘失败）</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public required string Module { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public const string GUARD_FAILED = &quot;guardFailed&quot;</code></pre>
   </div>
 
 
 
 
-
-  <h4 class="section">Property Value</h4>
+  <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
@@ -234,30 +221,123 @@
 
 
 
-  <a id="MAS_PrismaAgent_Workspace_CheckpointConflict_Paths_" data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict.Paths*" data-overload></a>
 
-  <h3 id="MAS_PrismaAgent_Workspace_CheckpointConflict_Paths" data-uid="MAS.PrismaAgent.Workspace.CheckpointConflict.Paths">
-    <span dir="auto">Paths</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/CheckpointConflict.cs/#L29"><i class="bi bi-code-slash"></i></a>
+
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeOutcomes_OK" data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes.OK">
+    <span dir="auto">OK</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>获取与预期不一致的可读路径（最多 50 条）</p>
+  <div class="markdown level1 summary"><p>执行成功</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public List&lt;string&gt; Paths { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public const string OK = &quot;ok&quot;</code></pre>
   </div>
 
 
 
 
-
-  <h4 class="section">Property Value</h4>
+  <h4 class="section">Field Value</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeOutcomes_PRUNED" data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes.PRUNED">
+    <span dir="auto">PRUNED</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>历史记录已按保留预算裁剪</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string PRUNED = &quot;pruned&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeOutcomes_RUNNING" data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes.RUNNING">
+    <span dir="auto">RUNNING</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>会话或附属子会话正在运行，禁止执行</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string RUNNING = &quot;running&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="MAS_PrismaAgent_Workspace_FileChangeOutcomes_UNAVAILABLE" data-uid="MAS.PrismaAgent.Workspace.FileChangeOutcomes.UNAVAILABLE">
+    <span dir="auto">UNAVAILABLE</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>本地历史缺失、格式不受支持或对象不可用</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string UNAVAILABLE = &quot;unavailable&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
 
 
 
@@ -270,7 +350,7 @@
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/CheckpointConflict.cs/#L15" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Workspace/FileChanges/FileChangeModels.cs/#L15" class="edit-link">Edit this page</a>
         </div>
 
 

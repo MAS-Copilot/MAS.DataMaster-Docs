@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Enum WorkspaceChangeKind | DataMaster </title>
+      <title>Enum DynamicViewRecipeCaptureSource | DataMaster </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Enum WorkspaceChangeKind | DataMaster ">
+      <meta name="title" content="Enum DynamicViewRecipeCaptureSource | DataMaster ">
       
-      <meta name="description" content="定义工作区变更值的展示类型">
+      <meta name="description" content="配方保存时的实际数据采集来源">
       <link rel="icon" href="../images/favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_SharedLibrary_Workspace_WorkspaceChangeKind.md&amp;value=---%0Auid%3A%20MAS.SharedLibrary.Workspace.WorkspaceChangeKind%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_DynamicViewRecipeCaptureSource.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.DynamicViewRecipeCaptureSource%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -90,27 +90,27 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="MAS.SharedLibrary.Workspace.WorkspaceChangeKind">
+        <article data-uid="MAS.DynamicViews.DynamicViewRecipeCaptureSource">
 
 
 
 
-  <h1 id="MAS_SharedLibrary_Workspace_WorkspaceChangeKind" data-uid="MAS.SharedLibrary.Workspace.WorkspaceChangeKind" class="text-break">
-    <span dir="auto">Enum WorkspaceChangeKind</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/WorkspaceChangeKind.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  <h1 id="MAS_DynamicViews_DynamicViewRecipeCaptureSource" data-uid="MAS.DynamicViews.DynamicViewRecipeCaptureSource" class="text-break">
+    <span dir="auto">Enum DynamicViewRecipeCaptureSource</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Models/Recipes/DynamicViewRecipeCaptureSource.cs/#L15"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.SharedLibrary.html">SharedLibrary</a>.<a class="xref" href="MAS.SharedLibrary.Workspace.html">Workspace</a></dd></dl>
-  <dl><dt>Assembly</dt><dd>MAS.SharedLibrary.dll</dd></dl>
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>定义工作区变更值的展示类型</p>
+  <div class="markdown summary"><p>配方保存时的实际数据采集来源</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public enum WorkspaceChangeKind</code></pre>
+    <pre><code class="lang-csharp hljs">public enum DynamicViewRecipeCaptureSource</code></pre>
   </div>
 
 
@@ -134,21 +134,25 @@
   <h2 id="fields">Fields
 </h2>
   <dl class="parameters">
-    <dt id="MAS_SharedLibrary_Workspace_WorkspaceChangeKind_Binary"><code>Binary = 3</code></dt>
+    <dt id="MAS_DynamicViews_DynamicViewRecipeCaptureSource_Cached"><code>Cached = 1</code></dt>
   
-  <dd><p>二进制内容，只显示大小</p>
+  <dd><p>按缓存配置从变量中心采集</p>
 </dd>
-    <dt id="MAS_SharedLibrary_Workspace_WorkspaceChangeKind_Object"><code>Object = 1</code></dt>
+    <dt id="MAS_DynamicViews_DynamicViewRecipeCaptureSource_FallbackToCacheOffline"><code>FallbackToCacheOffline = 3</code></dt>
   
-  <dd><p>整个对象或数组新增、删除，展开时再显示 JSON</p>
+  <dd><p>配置为实时采集，但因处于离线模式回退为缓存采集</p>
 </dd>
-    <dt id="MAS_SharedLibrary_Workspace_WorkspaceChangeKind_Text"><code>Text = 2</code></dt>
+    <dt id="MAS_DynamicViews_DynamicViewRecipeCaptureSource_FallbackToCacheRuntimeNotReady"><code>FallbackToCacheRuntimeNotReady = 4</code></dt>
   
-  <dd><p>多行或较长文本，以 unified diff 显示</p>
+  <dd><p>配置为实时采集，但因通讯运行时未就绪回退为缓存采集</p>
 </dd>
-    <dt id="MAS_SharedLibrary_Workspace_WorkspaceChangeKind_Value"><code>Value = 0</code></dt>
+    <dt id="MAS_DynamicViews_DynamicViewRecipeCaptureSource_None"><code>None = 0</code></dt>
   
-  <dd><p>标量值，直接显示前后值</p>
+  <dd><p>非保存操作或未完成采集</p>
+</dd>
+    <dt id="MAS_DynamicViews_DynamicViewRecipeCaptureSource_Realtime"><code>Realtime = 2</code></dt>
+  
+  <dd><p>从下位机实时读取采集</p>
 </dd>
   </dl>
 
@@ -157,7 +161,7 @@
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/WorkspaceChangeKind.cs/#L15" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Models/Recipes/DynamicViewRecipeCaptureSource.cs/#L15" class="edit-link">Edit this page</a>
         </div>
 
 

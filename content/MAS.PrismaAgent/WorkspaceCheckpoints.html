@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>本轮改动与撤销 | DataMaster </title>
+      <title>本轮文件改动与撤销 | DataMaster </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="本轮改动与撤销 | DataMaster ">
+      <meta name="title" content="本轮文件改动与撤销 | DataMaster ">
       
       
       <link rel="icon" href="../../images/favicon.ico">
@@ -91,266 +91,74 @@
         </div>
 
         <article data-uid="">
-<h1 id="本轮改动与撤销">本轮改动与撤销</h1>
+<h1 id="本轮文件改动与撤销">本轮文件改动与撤销</h1>
 
-<p>每轮结束后，助手回复下方显示一张&quot;本轮改动&quot;卡片，列出本轮对工程做了哪些改动（新增、删除、修改，各自的路径和前后值），并支持撤销本轮、撤销到某轮之前和重做。宿主重启后仍能查看明细，也仍能撤销。</p>
-<h2 id="核心原则">核心原则</h2>
-<ul>
-<li><strong>基于状态，不基于操作</strong>：只比较本轮开始前和结束后的两份状态，不关心中间调了哪些工具、怎么改的。</li>
-<li><strong>模块只提供两件事</strong>：导出状态（JSON）、从状态恢复。存储、比对、展示、撤销全部是通用代码。</li>
-<li><strong>工程明文不出加密边界</strong>：快照对象一律加密写盘；会话日志和发给模型的内容只包含路径，不包含值。</li>
-<li><strong>撤销靠恢复整份快照</strong>：变更列表只用于展示和日志，换展示格式或比对算法都不影响快照和恢复。</li>
-</ul>
-<h2 id="架构">架构</h2>
+<p>Prisma Agent 的 CLI 文件编辑、改动归并、差异展示、撤销、重做和历史清理全部在 Agent 进程本地完成。普通文件夹与 Git 仓库一视同仁，不依赖 DataMaster（DM）连接，也不需要安装或配置 Git。</p>
+<h2 id="文件记录范围">文件记录范围</h2>
+<p><strong>唯一入口是 Prisma Agent 三个专用 CLI 文件写入工具实际成功的写入。</strong> 同一工具按同一套规则处理所有普通文件，不按目录名称、扩展名、所属应用或工程打开状态分配归属。</p>
 <table>
 <thead>
 <tr>
-<th>位置</th>
-<th>组成</th>
+<th>操作</th>
+<th>记录方式</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>MAS.SharedLibrary/Workspace</code></td>
-<td>参与者接口、两个基类、结构比对、对象库</td>
+<td><code>cli.edit_file</code></td>
+<td>记录并发校验过的原始字节与实际写入字节</td>
 </tr>
 <tr>
-<td><code>MAS.DataMaster/NamedPipeIpc/Workspace</code></td>
-<td>检查点服务与 <code>checkpoint.*</code> IPC</td>
+<td><code>cli.write_file</code></td>
+<td>排他新建、原子替换取回真实原件、同句柄追加取证，区分原有为空与原不存在</td>
 </tr>
 <tr>
-<td><code>MAS.PrismaAgent/Workspace</code></td>
-<td>IPC 契约、客户端、快照范围解析、撤销通知</td>
+<td><code>cli.copy_file</code></td>
+<td>只记录目标文件，原件取被替换的目标文件</td>
 </tr>
 <tr>
-<td><code>HTML/js/workspace-changes.js</code></td>
-<td>改动卡片</td>
+<td>读取、搜索、列目录、<code>cli.diff</code>、审批拒绝、提交前失败</td>
+<td>不产生改动记录</td>
+</tr>
+<tr>
+<td><code>cli.run</code>、Python、C#、终端及其他工具</td>
+<td>保留原有执行行为，不从命令输出或工作区差异猜测文件归属</td>
 </tr>
 </tbody>
 </table>
-<p>存储与比对放在宿主：明文只存在于宿主进程，加密服务也在宿主，Agent 只拿到结构和打码后的值。宿主不可用时 Agent 侧所有功能静默关闭，对话不受影响。</p>
-<h3 id="拍快照的时机">拍快照的时机</h3>
+<h2 id="工作区边界与与-git-的关系">工作区边界与与 Git 的关系</h2>
 <ul>
-<li>执行管线在审批通过之后、工具真正执行之前调用 <code>checkpoint.ensure</code>，每个模块每轮只拍一次。</li>
-<li>声明了 <code>MutatesModules</code> 的工具按模块拍；<code>cli.write_file</code>、<code>cli.edit_file</code>、<code>cli.copy_file</code> 按目标路径拍，路径到模块的映射在宿主里做。</li>
-<li><code>cli.run</code>、<code>script.csharp</code>、<code>script.python</code> 给所有目录类模块各拍一次，并在卡片上提示&quot;脚本对内存模型的改动可能没有被记录&quot;。</li>
-<li>被拒绝或校验失败的调用不触发；拍快照失败不阻断工具，卡片显示&quot;快照失败&quot;，该模块本轮不能撤销。</li>
-<li>声明了 <code>device</code> 的工具每次调用都计数，提示&quot;另有 N 次设备写入，不可撤销&quot;。</li>
-<li>脚本、设备写入、工程外文件这类快照覆盖不到的提醒收在卡片标题栏的提示图标里，悬停查看。</li>
+<li><strong>本会话工作区内</strong>（选定目录，或未选目录时的会话默认目录 <code>%BasePath%\Workspace\&lt;sessionId&gt;</code>）：普通文件夹与 Git 仓库同等对待。记录完整、版本连续、无重解析点且未命中忽略规则时可撤销和重做。</li>
+<li><strong>工作区外经单次审批写入的文件</strong>：仅作只读差异展示，不提供自动撤销或重做；后续切换工作区不会追授恢复权。</li>
+<li><strong>与 Git 的关系</strong>：「本轮改动」只回答 Prisma 当前会话实际写入了什么，不使用 <code>git status</code> 或仓库差异认领文件。正常使用不要求 Git，禁止自动执行 <code>git init/add/commit/stash/reset/checkout/clean</code> 或改写 index、refs 与未登记文件。用户本地已有的未暂存改动 <code>U</code> 被 CLI 改为 <code>P</code> 时，卡片只展示 <code>U → P</code>，撤销回到 <code>U</code>，重做回到 <code>P</code>，全程不干扰 HEAD、暂存区及其他未跟踪文件。</li>
 </ul>
-<h3 id="存储">存储</h3>
-<p>会话目录在宿主数据目录下：<code>&lt;BasePath&gt;/PrismaAgent/checkpoints/&lt;sessionId&gt;/</code>，路径由宿主按会话标识自行计算，不从 IPC 接收。</p>
-<table>
-<thead>
-<tr>
-<th>文件</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>objects/&lt;sha256&gt;.bin</code></td>
-<td>gzip 后加密的快照对象</td>
-</tr>
-<tr>
-<td><code>turns/&lt;turnId&gt;.json</code></td>
-<td>每轮清单，只有哈希和元数据</td>
-</tr>
-<tr>
-<td><code>index.json</code></td>
-<td>轮次顺序、撤销与重做记录</td>
-</tr>
-</tbody>
-</table>
+<h2 id="本地存储与归并">本地存储与归并</h2>
+<p>在 <code>App.xaml.cs</code> 调用 <code>GlobalDefaultPath.Initialize(&quot;MAS.PrismaAgent&quot;)</code> 后，由 Agent 依赖注入按运行时配置惰性解析唯一存储根（复用 Agent 进程已有加密服务）：</p>
+<pre><code class="lang-text">%BasePath%\PrismaAgent\file-changes\&lt;sessionId&gt;\
+├── index.json           # 轮次索引与撤销记录（不含文件内容）
+├── turns\&lt;turnId&gt;.json  # 按路径与片段压缩后的轮次清单
+└── objects\             # GZip 压缩 + AES 加密的 SHA-256 内容寻址对象
+</code></pre>
+<p>本机默认配置指向 <code>C:\ProgramData\MAS.PrismaAgent\PrismaAgent\file-changes\&lt;sessionId&gt;\</code>。存储根、Agent 内部运行目录（<code>PrismaAgent/</code>、<code>Log/</code>、<code>Data/</code>、<code>Backup/</code>）、临时文件和 <code>.git/</code> 元数据不参与追踪，但会话默认工作目录 <code>Workspace\&lt;sessionId&gt;</code> 正常参与追踪。</p>
 <ul>
-<li>引用是规范化 JSON（键排序、去空白）明文的 SHA-256；内容相同只存一份。</li>
-<li>目录参与者的文件内容、视觉流程的节点资产存成独立对象，状态 JSON 里只放 <code>sha256:…</code> 引用。</li>
-<li>保留上限默认 50 轮或 500 MB，超出时先清最早轮次的对象，被清的轮次只留结构，不能再撤销。删除会话时整个目录一并删除。</li>
+<li>按会话、轮次、实际工作区根和规范化绝对路径隔离记录（Windows 常规路径忽略大小写）。</li>
+<li>连续 <code>Missing → A → B</code> 归并为新增；完整连续的 <code>A → B → A</code> 抵消为净零改动，不写清单也不建卡片，并清理无引用中间对象；<code>A → Missing → B</code> 归并为修改。</li>
+<li>两次提交间发生外部写入（<code>A → B</code>，外部 <code>X</code>，CLI 再写 <code>X → Y</code>）时，路径只计一次，保留多个独立片段供分别查看并禁用自动恢复；首尾相同但中间断链不会抵消。</li>
+<li>默认保留预算为 <strong>50 轮</strong>、<strong>500 MiB</strong>，单版本上限 <strong>20 MiB</strong>（超限仅保留元数据，不可恢复）。裁剪保护其他有效轮次、仍可重做的撤销记录和进行中引用。删除会话仅删除该会话的本地改动目录，绝不触及目标工作区与其他会话。</li>
 </ul>
-<h3 id="撤销与重做">撤销与重做</h3>
+<h2 id="差异预览与脱敏">差异预览与脱敏</h2>
 <ul>
-<li>撤销从指定轮开始的全部未撤销轮次：每个模块恢复到最早一轮写入前的状态。</li>
-<li>当前状态与最近一轮结束时不一致（手动或其他会话改过）时提示冲突，列出不一致的路径，用户可以强制执行。</li>
-<li>当前打开的工程与快照所属工程不同时禁止执行。</li>
-<li>模块的写前守卫不通过时返回原因；多个模块中有一个恢复失败时，已恢复的模块回滚。</li>
-<li>撤销本身也是一条记录，只能重做最近一次尚未重做的撤销。</li>
-<li>内存模型恢复后标记为未保存，不自动存盘；目录类模块直接写盘。</li>
-<li>撤销、重做成功后往会话历史追加 <code>[WORKSPACE_REVERTED]</code> / <code>[WORKSPACE_REDONE]</code> 系统消息（只有模块、处数和路径），并随推理上下文检查点保存，重启后下一轮模型仍能看到。</li>
+<li>文本差异预算 <strong>1 MiB</strong>，支持 UTF-8（含/不含 BOM）与带 BOM 的 UTF-16LE。大文件与已知二进制直接基于元数据展示大小，不为预览解密整份对象。</li>
+<li>仅末尾换行、仅行尾格式（CRLF/LF/CR）或仅 BOM/编码标记变化会显式标注，不误报为差异过大。</li>
+<li>工具预览（<code>cli.edit_file</code>）与文件改动卡片共用 JSON 敏感字段及连接字符串遮蔽规则，绝不回退展示原始明文；仅敏感值变化时提示「敏感内容已修改」。恢复写盘始终使用加密对象库中的原始字节，与脱敏完全隔离。</li>
 </ul>
-<h2 id="ipc-协议">IPC 协议</h2>
-<table>
-<thead>
-<tr>
-<th>方法</th>
-<th>用途</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>checkpoint.begin</code></td>
-<td>开始一轮</td>
-</tr>
-<tr>
-<td><code>checkpoint.ensure</code></td>
-<td>写入前拍快照</td>
-</tr>
-<tr>
-<td><code>checkpoint.end</code></td>
-<td>结束一轮，返回只含结构的摘要</td>
-</tr>
-<tr>
-<td><code>checkpoint.changes</code></td>
-<td>取某轮带值的完整变更</td>
-</tr>
-<tr>
-<td><code>checkpoint.revert</code></td>
-<td>撤销到某轮之前</td>
-</tr>
-<tr>
-<td><code>checkpoint.redo</code></td>
-<td>重做一次撤销</td>
-</tr>
-<tr>
-<td><code>checkpoint.delete</code></td>
-<td>删除会话的全部检查点</td>
-</tr>
-</tbody>
-</table>
+<h2 id="撤销重做与旧历史降级">撤销、重做与旧历史降级</h2>
 <ul>
-<li><code>checkpoint.ensure</code>：<code>{ sessionId, turnId, modules?, paths?, allDirectories }</code>。</li>
-<li><code>checkpoint.end</code>：摘要含各模块增删改计数、每模块最多 50 条可读路径、快照失败、截断、超限文件、脚本标记、工程外文件与设备写入次数。</li>
-<li><code>checkpoint.changes</code>：快照已清理时返回 <code>valuesUnavailable=true</code>，前端保留结构、值显示&quot;值不可用&quot;、不能再撤销。</li>
-<li>宿主没连上时回推 <code>isHostUnavailable=true</code>：只说明这次没取到，卡片仍可撤销，并提供重试。</li>
-<li><code>checkpoint.revert</code> / <code>checkpoint.redo</code> 返回 <code>ok</code>、<code>conflict</code>、<code>projectMismatch</code>、<code>guardFailed</code>、<code>unavailable</code> 之一；会话运行中由 Agent 侧直接返回 <code>running</code>。</li>
-</ul>
-<h2 id="前端">前端</h2>
-<p>会话事件见 <a href="FrontendEvents.html">WebView 事件与审批</a>：<code>workspace.changes</code> 在 <code>turn.ended</code> 之前写入，被取消或失败的轮次同样有卡片；<code>workspace.reverted</code> / <code>workspace.redone</code> 让卡片切换到已撤销或恢复正常。</p>
-<ul>
-<li>卡片渲染时只有结构；展开或首次进入可视区时发 <code>loadWorkspaceChanges</code>，宿主回推 <code>fillWorkspaceChanges</code>，值不写进日志。</li>
-<li>最新一轮显示&quot;撤销本轮&quot;，更早的轮次显示&quot;撤销到此轮之前&quot;，确认在卡片内完成并写明会一起回退的轮次数。</li>
-<li>撤销、重做发 <code>revertWorkspace</code> / <code>redoWorkspace</code>，结果经 <code>applyWorkspaceActionResult</code> 回推；冲突时卡片列出路径并提供&quot;仍然撤销&quot;。</li>
-<li>会话运行中所有撤销、重做按钮禁用。</li>
-</ul>
-<h2 id="已接入的模块">已接入的模块</h2>
-<table>
-<thead>
-<tr>
-<th>模块 Id</th>
-<th>参与者</th>
-<th>位置</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>dynamicViews</code></td>
-<td>内存模型</td>
-<td>MAS.DynamicViews</td>
-</tr>
-<tr>
-<td><code>dynamicViewWeb</code></td>
-<td>目录</td>
-<td>MAS.DataMaster</td>
-</tr>
-<tr>
-<td><code>visionFlow</code></td>
-<td>自定义</td>
-<td>MAS.VisionFlow</td>
-</tr>
-<tr>
-<td><code>dxfTrajectory</code></td>
-<td>内存模型</td>
-<td>MAS.PathPlanning</td>
-</tr>
-<tr>
-<td><code>dataAcquisition</code></td>
-<td>目录</td>
-<td>MAS.DataMaster</td>
-</tr>
-<tr>
-<td><code>chartAsset</code></td>
-<td>内存模型</td>
-<td>MAS.Database</td>
-</tr>
-<tr>
-<td><code>chartAssetFiles</code></td>
-<td>目录</td>
-<td>MAS.Database</td>
-</tr>
-<tr>
-<td><code>queryAsset</code></td>
-<td>内存模型</td>
-<td>MAS.Database</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>视觉流程的节点资产是二进制，需要存成独立对象，所以直接实现参与者接口；节点脚本随节点进快照（<code>script.edit</code> 不进画布撤销历史）。恢复后画布撤销历史随图重建清空。</li>
-<li>DXF 轨迹只取当前配方：工程级脚本与标定、轨迹（逐点内联，卡片定位到点位）、生成记录的过期标记。</li>
-<li>图表资产的条目和资产目录分成两个模块，删除与封面同时声明两者。</li>
-<li>数据采集工程不属于 DataMaster 工程文件，工程标识取工程目录路径的稳定哈希。</li>
-</ul>
-<h3 id="目录忽略规则">目录忽略规则</h3>
-<p>所有磁盘目录参与者（含未来扩展的自定义工作目录）与工程外文件扫描统一复用 <code>MAS.SharedLibrary/Workspace</code> 下的 <code>WorkspaceIgnoreMatcher</code>、<code>WorkspaceIgnoreDefaults</code> 与 <code>WorkspaceIgnoreOptions</code>：</p>
-<ul>
-<li><strong>三层叠加</strong>：全局默认基线（<code>.git/</code>、<code>.vs/</code>、<code>bin/</code>、<code>obj/</code>、<code>node_modules/</code>、<code>__pycache__/</code>、<code>.venv/</code>、<code>.mas/</code>、<code>*.tmp</code>、<code>*.pdb</code>、<code>*.user</code>、<code>Thumbs.db</code>、<code>*.db-wal</code> 等） → 模块/工作区额外规则（如 <code>dynamicViewWeb</code> 的 <code>/.covers/</code>、<code>/_sdk/</code>、<code>/_shared/</code>，<code>chartAssetFiles</code> 的 <code>/_shared/</code>） → 目录与子目录中的 <code>.gitignore</code>（支持 <code>#</code> 注释、<code>/</code> 目录限定与锚定、<code>**</code>、<code>*</code>/<code>?</code> 及 <code>!</code> 否定反选）。</li>
-<li><strong>目录级剪枝</strong>：扫描采用栈式遍历，父目录命中忽略规则后直接跳过整棵子树，不进入遍历。</li>
-<li><strong>撤销保护与历史兼容</strong>：撤销时同时尊重当前磁盘与目标快照中的忽略规则，避免修改/删除 <code>.gitignore</code> 后误删构建产物；读取历史快照重新比对时同步过滤静态忽略项。</li>
-</ul>
-<h2 id="扩展指南">扩展指南</h2>
-<p><strong>新增一个模块或自定义工作目录</strong></p>
-<ol>
-<li>继承 <code>JsonModelParticipant&lt;T&gt;</code>（内存模型）或 <code>DirectoryParticipant</code>（磁盘目录），实现取模型和提交模型（或提供根目录）；目录参与者默认继承通用忽略基线与 <code>.gitignore</code> 解析，可通过 <code>WorkspaceIgnoreOptions</code> 追加自定义规则或扩展忽略文件名；在 <code>CreateDiffOptions</code> 里配置键字段、显示字段和忽略路径。需要存二进制内容时直接实现 <code>IWorkspaceParticipant</code>。</li>
-<li>恢复必须复用模块现有的写前守卫，守卫不通过时返回失败原因，不能部分恢复；恢复后让界面刷新并把工程标记为未保存。</li>
-<li>在 DI 中注册为 <code>IWorkspaceParticipant</code>。</li>
-<li>给这个模块的写入类工具声明 <code>MutatesModules</code>。</li>
-</ol>
-<p><strong>新增一个工具</strong>：会改工程状态就声明 <code>MutatesModules</code>，不声明的改动不会被记录；会写设备就声明 <code>device</code>。</p>
-<p><strong>禁止事项</strong></p>
-<ul>
-<li>不要按属性手写比对代码，统一走 <code>JsonStructuralDiff</code>。</li>
-<li>不要为某个模块写专门的卡片界面。</li>
-<li>不要把变更的值写进会话日志或发给模型。</li>
-<li>工具里不要直接调用参与者，拍快照只能由管线钩子触发。</li>
-<li>快照只能通过参与者的 <code>CaptureAsync</code> 获取，不要另写一套拷贝逻辑。</li>
-</ul>
-<p><strong>比对选项</strong></p>
-<table>
-<thead>
-<tr>
-<th>选项</th>
-<th>含义</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>KeyFields</code></td>
-<td>数组元素对齐键，按序选第一个唯一且非空的</td>
-</tr>
-<tr>
-<td><code>LabelFields</code></td>
-<td>可读路径中显示的字段</td>
-</tr>
-<tr>
-<td><code>IgnoredPaths</code></td>
-<td>噪音路径</td>
-</tr>
-<tr>
-<td><code>SensitivePaths</code></td>
-<td>打码路径</td>
-</tr>
-<tr>
-<td><code>TextThreshold</code></td>
-<td>按行比对的长度阈值</td>
-</tr>
-<tr>
-<td><code>DisplaySkipSegments</code></td>
-<td>可读路径省略的外层段数</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>路径规则以 <code>/</code> 分隔、不区分大小写，<code>*</code> 匹配一段，<code>**</code> 匹配任意多段。</li>
-<li>标了 <code>[Sensitive]</code> 的属性与名称形如口令、密钥的字段自动打码，值显示为 <code>***</code>；快照本身仍保存完整值，否则无法恢复。</li>
+<li>支持撤销本轮、撤销到选中轮之前、重做最近一次有效撤销。父会话或任意附属子会话运行中均拒绝执行。</li>
+<li>执行前逐个预检工作区根目录、相对路径安全性、重解析点/符号链接/联接点、当前忽略规则、去重后的双向对象解密/解压/长度/SHA-256 完整性与磁盘当前版本。文件版本冲突禁止强制覆盖。</li>
+<li>恢复采用暂存原件、排他提交与并发重建检测；任一步骤或索引落盘失败时按逆序（LIFO）回补已写文件，回补前再次确认磁盘未被外部改写。成功持久化后才写入 <code>workspace.reverted</code> / <code>workspace.redone</code> 事件并向模型追加系统通知。</li>
+<li>混合轮次（含工作区内可恢复文件与工作区外只读文件）撤销时仅恢复工作区内文件，事件与通知只列出真正恢复的文件，只读路径保留标记。</li>
+<li><strong>旧历史降级</strong>：旧会话仍可正常打开；不具备平铺 <code>files[]</code> 结构或本地缺少可验证记录的旧事件（即使事件曾带 <code>canRevert: true</code>）一律降级为静态只读摘要，不提供可执行恢复入口，也不读取、迁移或回连宿主旧目录。</li>
 </ul>
 
 </article>

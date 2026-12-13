@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Enum WorkspaceChangeOp | DataMaster </title>
+      <title>Interface IDynamicViewVariableReadService | DataMaster </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Enum WorkspaceChangeOp | DataMaster ">
+      <meta name="title" content="Interface IDynamicViewVariableReadService | DataMaster ">
       
-      <meta name="description" content="定义工作区变更的操作类型，语义对齐 RFC 6902 JSON Patch">
+      <meta name="description" content="动态视图变量按需读取服务接口">
       <link rel="icon" href="../images/favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_SharedLibrary_Workspace_WorkspaceChangeOp.md&amp;value=---%0Auid%3A%20MAS.SharedLibrary.Workspace.WorkspaceChangeOp%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_IDynamicViewVariableReadService.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.IDynamicViewVariableReadService%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -90,27 +90,26 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="MAS.SharedLibrary.Workspace.WorkspaceChangeOp">
+        <article data-uid="MAS.DynamicViews.IDynamicViewVariableReadService">
 
 
 
-
-  <h1 id="MAS_SharedLibrary_Workspace_WorkspaceChangeOp" data-uid="MAS.SharedLibrary.Workspace.WorkspaceChangeOp" class="text-break">
-    <span dir="auto">Enum WorkspaceChangeOp</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/WorkspaceChangeOp.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  <h1 id="MAS_DynamicViews_IDynamicViewVariableReadService" data-uid="MAS.DynamicViews.IDynamicViewVariableReadService" class="text-break">
+    <span dir="auto">Interface IDynamicViewVariableReadService</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableReadService.cs/#L19"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.SharedLibrary.html">SharedLibrary</a>.<a class="xref" href="MAS.SharedLibrary.Workspace.html">Workspace</a></dd></dl>
-  <dl><dt>Assembly</dt><dd>MAS.SharedLibrary.dll</dd></dl>
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>定义工作区变更的操作类型，语义对齐 RFC 6902 JSON Patch</p>
+  <div class="markdown summary"><p>动态视图变量按需读取服务接口</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public enum WorkspaceChangeOp</code></pre>
+    <pre><code class="lang-csharp hljs">public interface IDynamicViewVariableReadService</code></pre>
   </div>
 
 
@@ -124,36 +123,73 @@
     <dt>Extension Methods</dt>
     <dd>
   <div>
-      <a class="xref" href="MAS.SharedLibrary.EnumDisplayNameExtensions.html#MAS_SharedLibrary_EnumDisplayNameExtensions_GetDisplayName_System_Enum_">EnumDisplayNameExtensions.GetDisplayName(Enum)</a>
-  </div>
-  <div>
       <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
   </div>
   </dd></dl>
 
-  <h2 id="fields">Fields
+
+
+  <h2 id="MAS_DynamicViews_IDynamicViewVariableReadService_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>与 <a class="xref" href="MAS.DynamicViews.IDynamicViewVariableWriteService.html">IDynamicViewVariableWriteService</a> 对称，负责在需要最新设备数据时按需读取下位机，
+并在读取成功后同步刷新变量中心缓存。高频读取界面或脚本仍应使用 <a class="xref" href="MAS.DynamicViews.IDynamicViewVariableValueProvider.html">IDynamicViewVariableValueProvider</a>。</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="MAS_DynamicViews_IDynamicViewVariableReadService_TryReadStructureAsync_" data-uid="MAS.DynamicViews.IDynamicViewVariableReadService.TryReadStructureAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_IDynamicViewVariableReadService_TryReadStructureAsync_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableReadService.TryReadStructureAsync(System.String,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">TryReadStructureAsync(string, bool, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableReadService.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步按需读取指定结构体的最新值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;DynamicViewVariableReadResult&gt; TryReadStructureAsync(string structureId, bool canFallbackToCache = true, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt id="MAS_SharedLibrary_Workspace_WorkspaceChangeOp_Add"><code>Add = 0</code></dt>
-  
-  <dd><p>新增</p>
+    <dt><code>structureId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>结构体唯一标识</p>
 </dd>
-    <dt id="MAS_SharedLibrary_Workspace_WorkspaceChangeOp_Remove"><code>Remove = 1</code></dt>
-  
-  <dd><p>删除</p>
+    <dt><code>canFallbackToCache</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>在线模式下但通讯运行时未就绪时，是否允许回退读取变量中心缓存；
+离线模式和内部结构体始终直接返回变量中心缓存</p>
 </dd>
-    <dt id="MAS_SharedLibrary_Workspace_WorkspaceChangeOp_Replace"><code>Replace = 2</code></dt>
-  
-  <dd><p>修改</p>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
 </dd>
   </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableReadResult.html">DynamicViewVariableReadResult</a>&gt;</dt>
+    <dd><p>读取结果，成功时包含本次读回的字段值字典</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
 
 
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Workspace/WorkspaceChangeOp.cs/#L15" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableReadService.cs/#L19" class="edit-link">Edit this page</a>
         </div>
 
 

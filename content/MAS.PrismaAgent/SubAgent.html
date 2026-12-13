@@ -217,12 +217,19 @@
 <li><strong>数据与权限隔离</strong>：<code>subagent.run</code>（续接）/ <code>subagent.read</code> / <code>subagent.stop</code> 均严格校验目标属于当前主会话（禁止跨父访问）；读取工具摘要时按当前登录用户角色鉴权，未知或缺失风险等级按高风险 Fail-Closed 脱敏；<code>subagent.models</code> 严禁暴露密钥、完整服务路径或代理凭据。</li>
 <li><strong>共享 CLI 工作区纪律</strong>：主/子会话共享同一绑定工作目录，并行写任务需由主 Agent 划分互不重叠的文件职责；任意附属子会话运行期间，父会话的工作区撤销（Revert）与重做（Redo）将被拒绝以防并发冲突。</li>
 <li><strong>插话让出、高风险审批与通知</strong>：同步 <code>subagent.run</code> 等待期间若用户在主会话发送插话，正在运行的子会话会平滑转为后台继续执行并立即让出主会话响应插话；子会话触发高风险工具审批时自动展开对应右侧标签供用户确认；子会话的普通完成事件不会弹出系统托盘通知，也不占用主会话的托盘限频窗口。</li>
-<li><strong>级联清理</strong>：删除父会话时先校验父及全部子会话均未运行，确认后级联清理数据库记录、附件、后台通知队列与工作区检查点，并跨会话关闭对应右侧标签。</li>
+<li><strong>级联清理</strong>：删除父会话时先校验父及全部子会话均未运行，确认后级联清理数据库记录、附件、后台通知队列与本地文件改动历史，并跨会话关闭对应右侧标签。</li>
 </ul>
 <h2 id="多视口与侧边栏呈现">多视口与侧边栏呈现</h2>
 <ul>
-<li><strong>多视口隔离</strong>：前端通过 <code>ChatViewportRegistry</code> 维护 <code>primary</code>（主对话）与 <code>secondary</code>（右侧子对话）双独立 <code>ChatViewport</code>，各自隔离流式状态、审批面板、重放时钟与草稿缓存。</li>
+<li><strong>多视口隔离</strong>：前端通过 <code>ChatViewportRegistry</code> 维护 <code>primary</code>（主对话）与 <code>secondary</code>（右侧子对话）双独立 <code>ChatViewport</code>，各自隔离流式状态、审批面板、文件改动卡片、重放时钟与草稿缓存。</li>
 <li><strong>侧边栏分支树</strong>：主会话列表分页仅统计主会话（两步批量加载附属子会话，无 N+1 查询）；有子会话的主会话下方直接展开树形分支线，点击子项在右侧工作区打开而不切换当前主会话。</li>
+</ul>
+<h2 id="文件改动查看操作归属与边界">文件改动查看、操作归属与边界</h2>
+<ul>
+<li><strong>查看位置</strong>：子会话执行 CLI 文件编辑后，改动卡片直接挂载在对应子会话的实际执行轮次下。通过侧边栏在右侧打开子会话即可查看文件列表、增删行数并点击进入 Diff 标签；关闭或重开子会话以及重启后回放均可从本地历史恢复。主会话与主文件树仅展示主会话自身改动，不汇总或混入子会话卡片。</li>
+<li><strong>操作归属与隔离</strong>：文件历史、卡片顺序、撤销栈、重做栈及“同时撤销后续 N 轮”的计数均按会话独立维护。从子会话打开 Diff 会显式携带来源会话 ID 与轮次 ID，关闭来源子聊天标签后已打开的 Diff 仍可继续浏览或按原会话重新拉取；删除子会话时自动清理其关联的 Diff 标签与本地文件历史。同一路径被其他会话或外部进程改写后，沿用现有恢复前内容校验与冲突提示，不跨会话强制覆盖。</li>
+<li><strong>运行期保护</strong>：父会话、目标子会话或任意兄弟子会话处于运行中时，禁止执行撤销与重做（前端同步禁用按钮，后端在 <code>ConversationManager.Workspaces</code> 侧做最终门禁拦截）；运行期间仍允许只读查看文件 Diff。</li>
+<li><strong>脚本与工具边界</strong>：仅 <code>cli.edit_file</code>、<code>cli.write_file</code>、<code>cli.copy_file</code> 产生的净落盘改动纳入本地快照与可撤销卡片；纯读取或无净改动不生成空卡片；本轮执行过 <code>cli.run</code>、<code>script.csharp</code>、<code>script.python</code> 时仅显示提示图标说明脚本修改不在卡片撤销范围内，不将脚本副作用冒充为可撤销编辑。</li>
 </ul>
 
 </article>
