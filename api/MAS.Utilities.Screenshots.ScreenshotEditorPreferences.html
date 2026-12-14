@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ScreenshotEditorPreferences | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ScreenshotEditorPreferences | DataMaster ">
+      
+      <meta name="description" content="截图编辑器需要记忆的常用绘图工具配置">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_Utilities_Screenshots_ScreenshotEditorPreferences.md&amp;value=---%0Auid%3A%20MAS.Utilities.Screenshots.ScreenshotEditorPreferences%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences">
+
+
+
+  <h1 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences" class="text-break">
+    <span dir="auto">Class ScreenshotEditorPreferences</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<span class="xref">Utilities</span>.<a class="xref" href="MAS.Utilities.Screenshots.html">Screenshots</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>截图编辑器需要记忆的常用绘图工具配置</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record ScreenshotEditorPreferences : IEquatable&lt;ScreenshotEditorPreferences&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ScreenshotEditorPreferences</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.html">ScreenshotEditorPreferences</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_ArrowStyleName_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.ArrowStyleName*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_ArrowStyleName" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.ArrowStyleName">
+    <span dir="auto">ArrowStyleName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置箭头样式名称</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ArrowStyleName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_BrushWidth_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.BrushWidth*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_BrushWidth" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.BrushWidth">
+    <span dir="auto">BrushWidth</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置马赛克与橡皮擦涂抹笔刷宽度（像素）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double BrushWidth { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_DrawingColor_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.DrawingColor*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_DrawingColor" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.DrawingColor">
+    <span dir="auto">DrawingColor</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置绘图颜色（HEX，如 #E53935）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string DrawingColor { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_EraserRectangle_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.EraserRectangle*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_EraserRectangle" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.EraserRectangle">
+    <span dir="auto">EraserRectangle</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置橡皮擦是否使用框选模式</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EraserRectangle { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_Fill_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.Fill*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_Fill" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.Fill">
+    <span dir="auto">Fill</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置矩形/椭圆是否实心填充</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Fill { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerColor_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerColor*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerColor" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerColor">
+    <span dir="auto">MarkerColor</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置马克笔颜色（HEX，如 #FDD835）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MarkerColor { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerOpacity_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerOpacity*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerOpacity" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerOpacity">
+    <span dir="auto">MarkerOpacity</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置马克笔不透明度百分比（5–100）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MarkerOpacity { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerRectangle_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerRectangle*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerRectangle" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerRectangle">
+    <span dir="auto">MarkerRectangle</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置马克笔是否使用框选模式</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool MarkerRectangle { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerWidth_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerWidth*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MarkerWidth" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MarkerWidth">
+    <span dir="auto">MarkerWidth</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置马克笔宽度（像素）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double MarkerWidth { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MosaicBlock_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MosaicBlock*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MosaicBlock" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MosaicBlock">
+    <span dir="auto">MosaicBlock</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置马赛克像素块大小（2–48）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MosaicBlock { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MosaicRectangle_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MosaicRectangle*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_MosaicRectangle" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.MosaicRectangle">
+    <span dir="auto">MosaicRectangle</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置马赛克是否使用框选模式</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool MosaicRectangle { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_StrokeWidth_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.StrokeWidth*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_StrokeWidth" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.StrokeWidth">
+    <span dir="auto">StrokeWidth</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置常规图形与画笔线宽（像素）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double StrokeWidth { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextBold_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextBold*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextBold" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextBold">
+    <span dir="auto">TextBold</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置文字标注是否粗体</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TextBold { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextFontFamily_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextFontFamily*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextFontFamily" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextFontFamily">
+    <span dir="auto">TextFontFamily</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置文字标注字体名称</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TextFontFamily { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextFontSize_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextFontSize*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextFontSize" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextFontSize">
+    <span dir="auto">TextFontSize</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置文字标注字号</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double TextFontSize { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextItalic_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextItalic*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_TextItalic" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.TextItalic">
+    <span dir="auto">TextItalic</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置文字标注是否斜体</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TextItalic { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_ToolName_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.ToolName*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_ToolName" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.ToolName">
+    <span dir="auto">ToolName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取或设置上次选中的标注工具名称</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ToolName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_Normalize_" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.Normalize*" data-overload></a>
+
+  <h3 id="MAS_Utilities_Screenshots_ScreenshotEditorPreferences_Normalize" data-uid="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.Normalize">
+    <span dir="auto">Normalize()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>规范化各项取值范围，无效值回退到默认配置</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ScreenshotEditorPreferences Normalize()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.Utilities.Screenshots.ScreenshotEditorPreferences.html">ScreenshotEditorPreferences</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Utilities/Screenshots/Models/ScreenshotEditorPreferences.cs/#L18" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

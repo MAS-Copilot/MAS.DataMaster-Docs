@@ -101,10 +101,8 @@
 <h2 id="为什么需要独立进程">为什么需要独立进程</h2>
 <p>覆盖目录时不能有任何文件被占用，而运行中的可执行文件会锁住自身。因此更新器：</p>
 <ul>
-<li>以<strong>自包含单文件</strong>（约 11 MB）随发布包放在 <code>Updater/MAS.Updater.exe</code>；</li>
-<li>由主程序在启动前复制到应用目录<strong>之外</strong>（<code>%ProgramData%\MAS.DataMaster\Update\Runner\&lt;时间戳&gt;\</code>）再执行；</li>
-<li>不引用任何工程，第三方包只有解压用的 SharpCompress —— 复制出去后没有任何运行时依赖，
-主程序无论是框架依赖还是自包含部署都能正常唤起它。</li>
+<li>随发布包放在 <code>Updater/MAS.Updater.exe</code>。框架依赖版使用系统安装的 .NET 8 桌面运行时，自包含版将运行时和 WPF 本机库一起打进单文件。</li>
+<li>主程序按安装清单复制更新器文件到应用目录<strong>之外</strong>的 <code>%ProgramData%\MAS.DataMaster\Update\Runner\&lt;GUID&gt;\</code>，再从副本启动更新器。</li>
 </ul>
 <h2 id="更新流程">更新流程</h2>
 <pre><code class="lang-text">主程序 MAS.DataMaster                      更新器 MAS.Updater（独立进程）
