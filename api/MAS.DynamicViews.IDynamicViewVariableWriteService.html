@@ -150,7 +150,7 @@
 
   <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_GetModbusRegisterWriteError_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Boolean_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.GetModbusRegisterWriteError(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Boolean)">
     <span dir="auto">GetModbusRegisterWriteError(string, IReadOnlyDictionary&lt;string, object?&gt;, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L143"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>在设备写入前检查待写字段是否完整覆盖涉及的 Modbus 保持寄存器</p>
@@ -178,6 +178,57 @@
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>阻止写入的原因；允许时返回 null</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteFieldAsync_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteFieldAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteFieldAsync_System_String_System_String_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteFieldAsync(System.String,System.String,System.Object,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">TryWriteFieldAsync(string, string, object?, bool, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步写入指定结构体的单个字段，并返回带错误码的写入结果；可选择在离线模式下允许对非系统只读结构体进行本地模拟写入</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;DynamicViewVariableWriteResult&gt; TryWriteFieldAsync(string structureId, string fieldId, object? value, bool allowOfflineReadOnlySimulation, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>structureId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>结构唯一标识ID</p>
+</dd>
+    <dt><code>fieldId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>字段唯一标识ID</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>要写入的值</p>
+</dd>
+    <dt><code>allowOfflineReadOnlySimulation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> 且处于离线模式时，允许对非系统只读结构体进行本地模拟写入</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteResult.html">DynamicViewVariableWriteResult</a>&gt;</dt>
+    <dd><p>异步操作任务结果，返回写入结果</p>
 </dd>
   </dl>
 
@@ -246,7 +297,7 @@
 
   <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteStructureAsync_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteStructureAsync(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Boolean,System.Threading.CancellationToken)">
     <span dir="auto">TryWriteStructureAsync(string, IReadOnlyDictionary&lt;string, object?&gt;, bool, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L128"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步按给定值写入指定结构体，并可要求在线部分写入前预读所有目标通道，再仅下发所选字段</p>
@@ -294,7 +345,7 @@
 
   <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteStructureAsync_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteStructureAsync(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Threading.CancellationToken)">
     <span dir="auto">TryWriteStructureAsync(string, IReadOnlyDictionary&lt;string, object?&gt;, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L110"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步按给定值写入指定结构体，并返回带错误码的写入结果</p>

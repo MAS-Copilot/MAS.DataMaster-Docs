@@ -267,6 +267,27 @@
 <li>旧格式历史事件（不含平铺 <code>files[]</code>）即使曾含 <code>canRevert: true</code> 也仅展示静态摘要，不提供可执行恢复入口。</li>
 <li>详见<a href="WorkspaceCheckpoints.html">本轮文件改动与撤销</a></li>
 </ul>
+<h3 id="上下文窗口占用与真实消耗事件">上下文窗口占用与真实消耗事件</h3>
+<p><code>context.usage</code> 事件通过会话事件日志统一承载当前持久上下文窗口估算与真实模型 Token 消耗（实时推送与历史回放走同一 <code>applyConversationEvent</code> 分支，无需额外 RPC 查询）。尚无真实用量时的负载示例：</p>
+<pre><code class="lang-json">{
+  &quot;usedTokens&quot;: 68400,
+  &quot;contextWindow&quot;: 128000,
+  &quot;budgetTokens&quot;: 128000,
+  &quot;contextBreakdown&quot;: {
+    &quot;messages&quot;: 32000,
+    &quot;systemTools&quot;: 12800,
+    &quot;mcpTools&quot;: 8000,
+    &quot;systemPrompt&quot;: 6400,
+    &quot;skills&quot;: 5200,
+    &quot;memory&quot;: 4000
+  }
+}
+</code></pre>
+<ul>
+<li><code>usedTokens</code>、<code>contextWindow</code>、<code>budgetTokens</code> 为当前持久上下文总占用、模型上下文窗口与压缩预算基数（完整窗口）。存在已完成模型请求回报的真实消耗时，同级附带可选的 <code>turnUsage</code>（本轮累计，保留后台与运行态本轮统计能力）与 <code>cumulativeUsage</code>（会话总累计，弹窗下半区默认展示并可通过箭头跳转设置页「用量统计」）。</li>
+<li><code>contextBreakdown</code> 为可选的六类估算明细（含 <code>0</code> 值显式输出），前端由 <code>Math.max(0, contextWindow - usedTokens)</code> 计算第七行「可用空间」，并以完整窗口为分母展示份额。该字段只携带固定大小的纯数值，不携带提示词、Schema、工具名、模型键、路径或推理原文，且不写入 <code>Prisma_Token_Usage</code> 流水或 <code>turn.ended</code> 累计字段。</li>
+<li><strong>校验与旧事件降级</strong>：前端严格校验 <code>contextBreakdown</code> 六项均为非负安全整数且总和严格等于 <code>usedTokens</code>。旧历史事件缺少 <code>contextBreakdown</code>（或校验不通过）但总量合法时，弹窗上半区自动降级为中性「已用」与灰色「可用空间」两段及两行，不把旧总占用伪装成「消息」，并完整保留下半区会话累计真实消耗统计；新事件到达后自动切回七行。窗口无效、无占用或清空会话时隐藏圆环并清空旧快照。</li>
+</ul>
 <h2 id="前端调用后端">前端调用后端</h2>
 <p>前端通过 <code>window.chrome.webview.postMessage</code> 将用户操作回传给 WPF 后端。</p>
 <p>主要操作包括：</p>

@@ -260,7 +260,7 @@
 <p>Responses 默认不依赖服务端会话存储：每轮发送完整 <code>input</code>，并设置 <code>store: false</code>。<code>previous_response_id</code> 只有在领域请求显式提供时才透传。</p>
 <p>SSE 按事件 <code>type</code> 分发，文本增量和函数调用分别累计；<code>completed</code>、<code>incomplete</code> 和 <code>[DONE]</code> 归一化为终态，<code>failed</code> 或 <code>error</code> 转为连接异常交由 Runtime 判断是否重连。</p>
 <h2 id="会话状态">会话状态</h2>
-<p>每个会话维护：</p>
+<p>每个会话（<code>AgentSession</code>）独立维护：</p>
 <table>
 <thead>
 <tr>
@@ -271,44 +271,44 @@
 <tbody>
 <tr>
 <td><code>Items</code></td>
-<td>完整领域历史，包括用户、助手、工具调用和工具结果</td>
+<td>完整领域历史，包括用户、助手、工具调用、工具结果、推理轨迹、压缩项与工具激活标记</td>
+</tr>
+<tr>
+<td><code>Preamble</code></td>
+<td>首次冻结的前言章节（系统指令、发现引导、工作区、子会话说明、技能目录、长期记忆与 <code>AGENTS.md</code>），后续变化以 <code>[CONTEXT_UPDATE:&lt;key&gt;]</code> 追加到历史</td>
 </tr>
 <tr>
 <td><code>ActivatedToolNames</code></td>
-<td>已按需激活的隐藏工具</td>
+<td>已按需激活的隐藏工具名称集合</td>
 </tr>
 <tr>
 <td>已执行 CallId</td>
 <td>防止重复执行同一个工具调用</td>
 </tr>
 <tr>
-<td>最近 Usage</td>
-<td>优先使用模型报告的真实 token 用量</td>
+<td>上下文校准基准</td>
+<td>记录模型锁定键、已覆盖历史前缀长度 <code>n</code>、有效真实输入基数 <code>B</code>、六类原始权重 <code>A</code> 与活跃工具集合摘要（随 v4 检查点 <code>ContextCalibration</code> 可选持久化，同时完整维护 <code>LastUsage</code>、<code>UsageCoveredItemCount</code>、<code>CoveredNonHistoryTokens</code> 以实现新旧版本快照双向兼容；旧版无 <code>ContextCalibration</code> 的快照恢复时自动继承其真实输入基数并按当前六类权重分配）</td>
 </tr>
 <tr>
-<td>ContextWindow</td>
-<td>当前配置的上下文窗口</td>
+<td><code>ContextWindow</code></td>
+<td>当前评估使用的模型完整上下文窗口</td>
 </tr>
 <tr>
-<td>CompactionPending</td>
-<td>是否应在下一轮开始前压缩</td>
+<td><code>CurrentTurnUsage</code> / <code>CumulativeUsage</code></td>
+<td>仅聚合已完成模型请求真实回报的 <code>TokenUsage</code>（本轮与跨轮累计）</td>
 </tr>
 </tbody>
 </table>
-<p>当前会话存储位于进程内。创建新会话会丢弃旧会话状态并生成新的会话标识。</p>
+<p>当前会话运行态按会话隔离，父会话不累加子会话的内部上下文（子会话仅通过实际注入父会话的通知或工具返回文本影响父会话）。</p>
 <p>上一轮若在工具调用写入后、结果写入前被取消，下一轮开始时会在原调用块后补入“上一轮已中断”的失败结果，保证每个调用都有配对输出，满足模型协议约束。</p>
-<h2 id="上下文预算与压缩">上下文预算与压缩</h2>
-<p>可用输入预算按以下思路计算：</p>
-<pre><code class="lang-text">可用输入预算 = 上下文窗口 - 最大输出 token - 安全余量
-</code></pre>
-<ul>
-<li>达到约 70% 的软阈值时，标记下一轮开始前压缩；</li>
-<li>达到约 90% 的硬阈值时，在发送请求前立即尝试压缩；</li>
-<li>有真实 usage 时，以最近 usage 为基准，并估算之后新增的 item；</li>
-<li>没有真实 usage 时，对前置提示和完整会话进行估算。</li>
-</ul>
-<p>压缩会保留当前用户任务，把更早的完整前缀替换为一条 <code>CONVERSATION_SUMMARY</code>。摘要最多使用上下文窗口的 10%，再次压缩时旧摘要会与后续历史合并重写，不产生嵌套摘要。</p>
-<p>当前摘要输入只包含系统、用户和助手文本，不包含工具调用参数及原始工具结果。这能控制敏感数据和 token 体积，但意味着只存在于工具结果、未被助手复述的事实可能无法进入摘要；开发业务工具和长任务流程时应注意这一边界。</p>
+<h2 id="上下文估算预算压缩与真实消耗边界">上下文估算、预算压缩与真实消耗边界</h2>
+<p>上下文窗口统计与压缩预算判定共享同一份领域估算快照（<code>AgentSession.GetContextUsageEstimate()</code>），与具体模型 wire 协议解耦：</p>
+<ol>
+<li><strong>六类唯一归属与冷估</strong>：无有效校准基准时，持久上下文向量 <code>R = P + H(0, Items.Count) + D</code>，按唯一归属划分为 <code>messages</code>、<code>systemTools</code>、<code>mcpTools</code>（严格依 <code>ProviderId</code> 匹配 <code>mcp:&lt;服务ID&gt;</code> 或 <code>mcp</code>）、<code>systemPrompt</code>、<code>skills</code>（含冻结/更新的技能目录及由内置 <code>skill</code> 提供者成功执行 <code>skill.read</code> 标记 <code>IsSkillResource</code> 的输出项）和 <code>memory</code>（含长期记忆、<code>AGENTS.md</code> 及由内置 <code>memory</code> 提供者成功执行 <code>memory.search</code> 标记 <code>IsMemoryResource</code> 的输出项）。内部 <code>ToolActivationItem</code> 记 <code>0</code> 权重，活跃工具定义仅在 <code>D</code> 中按名称、描述与原始参数 Schema 计一次。</li>
+<li><strong>真实输入防漂移增量校准</strong>：收到模型请求返回的正 <code>TokenUsage.InputTokens</code>（<code>I</code>，已含缓存输入成分，不再加减缓存或输出/推理字段）后，扣除未提交且不再重发的临时重试提示 <code>Tdrop</code> 得到 <code>B = I - Tdrop</code>，按请求覆盖范围原始权重 <code>A = P_request + H(0, n) + D_request</code> 用 <code>ContextUsageAnalyzer.Calibrate</code> 分配六类校准基数 <code>C</code>：首次无上一轮基准时，固定五类（<code>systemTools</code>、<code>mcpTools</code>、<code>systemPrompt</code>、<code>skills</code>、<code>memory</code>）独立估算、差额由 <code>messages</code> 承担（超额时对固定五类受限比例缩减）；存在上一轮有效基准时，未变更的固定分类锁定上一轮已校准值不变，优先由本次新增的固定内容（如新读取的 <code>Skills</code> / <code>记忆</code> / 新激活工具）与 <code>messages</code> 共同分摊估算误差，仅当原有未变更分类本身已超过 <code>B</code> 时才执行全局比例缩减，并将 <code>C</code> 随检查点快照持久化以保障跨重启零漂移。在同一模型相等性标识、有效前缀与仅追加活跃工具条件下，当前估算为 <code>C + H(n, Items.Count) + D_added</code>。若模型切换、历史覆盖区被截断/插入/替换、执行压缩或跨轮活跃工具摘要变化，旧基准立即作废并回退冷估。</li>
+<li><strong>90% 压缩阈值与临时提示边界</strong>：每次请求前（含空轮重试）由 <code>ContextBudgetPlanner.Evaluate</code> 对完整窗口 <code>W</code> 判定 <code>W &gt; 0 &amp;&amp; 10 * (usedTokens + T) &gt;= 9 * W</code>。未提交的临时重试提示 <code>T</code> 仅参与本次请求前预算判定（及压缩后复评），不进入持久展示快照；重试被采纳提交后转入正式历史。达到阈值时触发 <code>IContextCompactor.CompactAsync</code>（Responses 原生 compaction 或普通续接摘要回退），成功后重冻前言、清空旧校准基准、强制发布新快照并复评预算。</li>
+<li><strong>真实消耗独立记账</strong>：已完成模型请求的 <code>TokenUsage</code> 通过 <code>RecordTokenUsage</code>、<code>TokenUsageSummary</code> 与 <code>TokenUsageRecorder</code> 独立写入本轮/累计真实统计及 <code>Prisma_Token_Usage</code> 流水（覆盖主对话、压缩、工具权限审查与后台标题生成）。旁路请求（压缩、审查、标题生成）绝不改写主对话的上下文窗口校准基准，估算分类数据也不写入真实计费流水。</li>
+</ol>
 <h2 id="重连与取消">重连与取消</h2>
 <p>连接中断时，Runtime 最多重试 5 次，每次等待 10 秒。重试前会回滚当前未完成的助手流式输出并显示重连状态，成功或最终失败后隐藏状态。</p>
 <p>用户取消会停止模型请求、工具调用等待或重连延迟。已经写入但尚未配对结果的工具调用由下一轮的历史修复机制处理。</p>

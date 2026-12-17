@@ -217,6 +217,51 @@
 
 
 
+  <a id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_GetTokenUsageOverviewAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.GetTokenUsageOverviewAsync*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_GetTokenUsageOverviewAsync_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.GetTokenUsageOverviewAsync(MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.Int32,System.Threading.CancellationToken)">
+    <span dir="auto">GetTokenUsageOverviewAsync(PrismaTokenUsageQuery?, int, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步查询 token 用量总览（汇总、会话数、轮次数、活跃天数、峰值时段与全部可用年份）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;PrismaTokenUsageOverview&gt; GetTokenUsageOverviewAsync(PrismaTokenUsageQuery? query = null, int utcOffsetMinutes = 0, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageQuery.html">PrismaTokenUsageQuery</a></dt>
+    <dd><p>筛选条件；为空时统计全量流水</p>
+</dd>
+    <dt><code>utcOffsetMinutes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>相对于 UTC 的本地时区偏移分钟数（例如东八区传 <code>480</code>）</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageOverview.html">PrismaTokenUsageOverview</a>&gt;</dt>
+    <dd><p>总览结果；仓储不可用或查询失败时返回 <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageOverview.html#MAS_Database_PrismaAgent_PrismaTokenUsageOverview_Empty">Empty</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_GetTokenUsageSummaryAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.GetTokenUsageSummaryAsync*" data-overload></a>
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_GetTokenUsageSummaryAsync_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.GetTokenUsageSummaryAsync(MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.Threading.CancellationToken)">
@@ -263,7 +308,7 @@
 
   <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_QueryTokenUsageByModelAsync_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.QueryTokenUsageByModelAsync(MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.Threading.CancellationToken)">
     <span dir="auto">QueryTokenUsageByModelAsync(PrismaTokenUsageQuery?, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L79"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步按模型（模型名 + 协议 + 服务主机）分组统计 token 消耗（按总 tokens 降序返回）</p>
@@ -337,6 +382,229 @@
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageBucket.html">PrismaTokenUsageBucket</a>&gt;&gt;</dt>
     <dd><p>按时间升序排列的分桶统计列表；仓储不可用时为空列表</p>
 </dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryGetTokenUsageOverviewAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryGetTokenUsageOverviewAsync*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryGetTokenUsageOverviewAsync_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryGetTokenUsageOverviewAsync(MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.Int32,System.Threading.CancellationToken)">
+    <span dir="auto">TryGetTokenUsageOverviewAsync(PrismaTokenUsageQuery?, int, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步尝试查询 token 用量总览，区分“查询成功但无数据”与“仓储不可用或查询失败”</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;(bool Succeeded, PrismaTokenUsageOverview Overview)&gt; TryGetTokenUsageOverviewAsync(PrismaTokenUsageQuery? query = null, int utcOffsetMinutes = 0, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageQuery.html">PrismaTokenUsageQuery</a></dt>
+    <dd></dd>
+    <dt><code>utcOffsetMinutes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,mas.database.prismaagent.prismatokenusageoverview-.succeeded">Succeeded</a>, <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageOverview.html">PrismaTokenUsageOverview</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,mas.database.prismaagent.prismatokenusageoverview-.overview">Overview</a>)&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryGetTokenUsageSessionDetailAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryGetTokenUsageSessionDetailAsync*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryGetTokenUsageSessionDetailAsync_System_String_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryGetTokenUsageSessionDetailAsync(System.String,MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.Threading.CancellationToken)">
+    <span dir="auto">TryGetTokenUsageSessionDetailAsync(string, PrismaTokenUsageQuery?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L152"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步尝试查询单个主会话（含其子 Agent）的 token 消耗明细，区分查询失败与空结果</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;(bool Succeeded, PrismaTokenUsageSessionDetail Detail)&gt; TryGetTokenUsageSessionDetailAsync(string rootConversationId, PrismaTokenUsageQuery? query = null, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rootConversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>主会话标识</p>
+</dd>
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageQuery.html">PrismaTokenUsageQuery</a></dt>
+    <dd><p>时间范围等基础筛选条件</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,mas.database.prismaagent.prismatokenusagesessiondetail-.succeeded">Succeeded</a>, <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageSessionDetail.html">PrismaTokenUsageSessionDetail</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,mas.database.prismaagent.prismatokenusagesessiondetail-.detail">Detail</a>)&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryQueryTokenUsageByModelAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryQueryTokenUsageByModelAsync*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryQueryTokenUsageByModelAsync_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryQueryTokenUsageByModelAsync(MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.Threading.CancellationToken)">
+    <span dir="auto">TryQueryTokenUsageByModelAsync(PrismaTokenUsageQuery?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步尝试按模型分组统计 token 消耗，区分“查询成功但无数据”与“仓储不可用或查询失败”</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;(bool Succeeded, IReadOnlyList&lt;PrismaTokenUsageByModel&gt; Models)&gt; TryQueryTokenUsageByModelAsync(PrismaTokenUsageQuery? query = null, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageQuery.html">PrismaTokenUsageQuery</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,system.collections.generic.ireadonlylist-mas.database.prismaagent.prismatokenusagebymodel--.succeeded">Succeeded</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageByModel.html">PrismaTokenUsageByModel</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,system.collections.generic.ireadonlylist-mas.database.prismaagent.prismatokenusagebymodel--.models">Models</a>)&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryQueryTokenUsageByPeriodAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryQueryTokenUsageByPeriodAsync*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryQueryTokenUsageByPeriodAsync_MAS_Database_PrismaAgent_PrismaTokenUsagePeriod_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryQueryTokenUsageByPeriodAsync(MAS.Database.PrismaAgent.PrismaTokenUsagePeriod,MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.Int32,System.Threading.CancellationToken)">
+    <span dir="auto">TryQueryTokenUsageByPeriodAsync(PrismaTokenUsagePeriod, PrismaTokenUsageQuery?, int, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步尝试按天或按月聚合 token 消耗趋势，区分“查询成功但无数据”与“仓储不可用或查询失败”</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;(bool Succeeded, IReadOnlyList&lt;PrismaTokenUsageBucket&gt; Buckets)&gt; TryQueryTokenUsageByPeriodAsync(PrismaTokenUsagePeriod period, PrismaTokenUsageQuery? query = null, int utcOffsetMinutes = 0, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>period</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsagePeriod.html">PrismaTokenUsagePeriod</a></dt>
+    <dd></dd>
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageQuery.html">PrismaTokenUsageQuery</a></dt>
+    <dd></dd>
+    <dt><code>utcOffsetMinutes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,system.collections.generic.ireadonlylist-mas.database.prismaagent.prismatokenusagebucket--.succeeded">Succeeded</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageBucket.html">PrismaTokenUsageBucket</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,system.collections.generic.ireadonlylist-mas.database.prismaagent.prismatokenusagebucket--.buckets">Buckets</a>)&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryQueryTokenUsageBySessionAsync_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryQueryTokenUsageBySessionAsync*" data-overload></a>
+
+  <h3 id="MAS_Database_PrismaAgent_IPrismaTokenUsageStore_TryQueryTokenUsageBySessionAsync_MAS_Database_PrismaAgent_PrismaTokenUsageQuery_System_String_MAS_Database_PrismaAgent_PrismaTokenUsageSessionSort_System_Boolean_System_Int32_System_Int32_System_Threading_CancellationToken_" data-uid="MAS.Database.PrismaAgent.IPrismaTokenUsageStore.TryQueryTokenUsageBySessionAsync(MAS.Database.PrismaAgent.PrismaTokenUsageQuery,System.String,MAS.Database.PrismaAgent.PrismaTokenUsageSessionSort,System.Boolean,System.Int32,System.Int32,System.Threading.CancellationToken)">
+    <span dir="auto">TryQueryTokenUsageBySessionAsync(PrismaTokenUsageQuery?, string?, PrismaTokenUsageSessionSort, bool, int, int, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.Database/PrismaAgent/Interfaces/IPrismaTokenUsageStore.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步尝试按会话维度分页聚合 token 消耗（现存子会话自动归并至所属主会话），区分查询失败与空结果</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;(bool Succeeded, PrismaTokenUsageSessionPage Page)&gt; TryQueryTokenUsageBySessionAsync(PrismaTokenUsageQuery? query = null, string? search = null, PrismaTokenUsageSessionSort sortBy = PrismaTokenUsageSessionSort.TotalTokens, bool isDescending = true, int page = 1, int pageSize = 20, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageQuery.html">PrismaTokenUsageQuery</a></dt>
+    <dd><p>时间范围等基础筛选条件</p>
+</dd>
+    <dt><code>search</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>按会话标题模糊匹配的关键字（可选）</p>
+</dd>
+    <dt><code>sortBy</code> <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageSessionSort.html">PrismaTokenUsageSessionSort</a></dt>
+    <dd><p>排序字段</p>
+</dd>
+    <dt><code>isDescending</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>是否降序排列</p>
+</dd>
+    <dt><code>page</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>页码（从 1 开始）</p>
+</dd>
+    <dt><code>pageSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>每页条数</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,mas.database.prismaagent.prismatokenusagesessionpage-.succeeded">Succeeded</a>, <a class="xref" href="MAS.Database.PrismaAgent.PrismaTokenUsageSessionPage.html">PrismaTokenUsageSessionPage</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,mas.database.prismaagent.prismatokenusagesessionpage-.page">Page</a>)&gt;</dt>
+    <dd></dd>
   </dl>
 
 

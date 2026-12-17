@@ -139,7 +139,7 @@
 
   <h3 id="MAS_PrismaAgent_Agent_IAgentEventSink_AssistantStepCompletedAsync_System_String_System_String_System_String_System_String_System_Boolean_" data-uid="MAS.PrismaAgent.Agent.IAgentEventSink.AssistantStepCompletedAsync(System.String,System.String,System.String,System.String,System.Boolean)">
     <span dir="auto">AssistantStepCompletedAsync(string, string, string, string, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IAgentEventSink.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IAgentEventSink.cs/#L114"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>发布单次模型调用产出的助手文本段归类事件（<code>commentary</code> / <code>final_answer</code>）</p>
@@ -227,7 +227,7 @@
 
   <h3 id="MAS_PrismaAgent_Agent_IAgentEventSink_CompleteAsync_System_String_System_Int32_System_Int64_" data-uid="MAS.PrismaAgent.Agent.IAgentEventSink.CompleteAsync(System.String,System.Int32,System.Int64)">
     <span dir="auto">CompleteAsync(string, int, long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IAgentEventSink.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IAgentEventSink.cs/#L127"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>发布本轮收尾事件</p>
@@ -301,6 +301,62 @@
 </dd>
     <dt><code>cumulativeUsage</code> <a class="xref" href="MAS.PrismaAgent.Models.TokenUsageSummary.html">TokenUsageSummary</a></dt>
     <dd><p>本会话截至当前的真实累计 token 用量（可选）</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Agent_IAgentEventSink_ContextUsageAsync_" data-uid="MAS.PrismaAgent.Agent.IAgentEventSink.ContextUsageAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Agent_IAgentEventSink_ContextUsageAsync_System_String_System_Int32_System_Int32_System_Int32_MAS_PrismaAgent_Models_TokenUsageSummary_MAS_PrismaAgent_Models_TokenUsageSummary_MAS_PrismaAgent_Agent_ContextUsageBreakdown_" data-uid="MAS.PrismaAgent.Agent.IAgentEventSink.ContextUsageAsync(System.String,System.Int32,System.Int32,System.Int32,MAS.PrismaAgent.Models.TokenUsageSummary,MAS.PrismaAgent.Models.TokenUsageSummary,MAS.PrismaAgent.Agent.ContextUsageBreakdown)">
+    <span dir="auto">ContextUsageAsync(string, int, int, int, TokenUsageSummary?, TokenUsageSummary?, ContextUsageBreakdown)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IAgentEventSink.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步发布上下文用量、压缩预算、真实累计 token 用量及六类上下文窗口估算明细</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task ContextUsageAsync(string streamId, int usedTokens, int contextWindow, int budgetTokens, TokenUsageSummary? turnUsage, TokenUsageSummary? cumulativeUsage, ContextUsageBreakdown contextBreakdown)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>streamId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>对话流标识</p>
+</dd>
+    <dt><code>usedTokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>当前持久上下文总占用（严格等于 <code class="paramref">contextBreakdown</code> 六项之和）</p>
+</dd>
+    <dt><code>contextWindow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>模型上下文窗口</p>
+</dd>
+    <dt><code>budgetTokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>压缩阈值所依据的完整上下文窗口</p>
+</dd>
+    <dt><code>turnUsage</code> <a class="xref" href="MAS.PrismaAgent.Models.TokenUsageSummary.html">TokenUsageSummary</a></dt>
+    <dd><p>本轮截至当前的真实累计 token 用量（可选）</p>
+</dd>
+    <dt><code>cumulativeUsage</code> <a class="xref" href="MAS.PrismaAgent.Models.TokenUsageSummary.html">TokenUsageSummary</a></dt>
+    <dd><p>本会话截至当前的真实累计 token 用量（可选）</p>
+</dd>
+    <dt><code>contextBreakdown</code> <a class="xref" href="MAS.PrismaAgent.Agent.ContextUsageBreakdown.html">ContextUsageBreakdown</a></dt>
+    <dd><p>当前上下文窗口的六类不可变估算计数</p>
 </dd>
   </dl>
 
@@ -515,7 +571,7 @@
 
   <h3 id="MAS_PrismaAgent_Agent_IAgentEventSink_UserMessageInjectedAsync_System_String_MAS_PrismaAgent_Agent_PendingUserInput_" data-uid="MAS.PrismaAgent.Agent.IAgentEventSink.UserMessageInjectedAsync(System.String,MAS.PrismaAgent.Agent.PendingUserInput)">
     <span dir="auto">UserMessageInjectedAsync(string, PendingUserInput)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IAgentEventSink.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Agent/Interfaces/IAgentEventSink.cs/#L104"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>发布一条在轮次中途注入的用户插话</p>
