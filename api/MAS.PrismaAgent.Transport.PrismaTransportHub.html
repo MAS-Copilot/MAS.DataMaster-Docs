@@ -346,7 +346,7 @@
 
   <h3 id="MAS_PrismaAgent_Transport_PrismaTransportHub_DisposeAsync" data-uid="MAS.PrismaAgent.Transport.PrismaTransportHub.DisposeAsync">
     <span dir="auto">DisposeAsync()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Transport/PrismaTransportHub.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Transport/PrismaTransportHub.cs/#L138"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>优雅关闭所有活跃 WebSocket 连接并释放传输中枢资源</p>
@@ -473,6 +473,52 @@
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPayload</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Transport_PrismaTransportHub_TryPublishEventAsync_" data-uid="MAS.PrismaAgent.Transport.PrismaTransportHub.TryPublishEventAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Transport_PrismaTransportHub_TryPublishEventAsync__1_System_String___0_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Transport.PrismaTransportHub.TryPublishEventAsync``1(System.String,``0,System.Threading.CancellationToken)">
+    <span dir="auto">TryPublishEventAsync&lt;TPayload&gt;(string, TPayload, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Transport/PrismaTransportHub.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>向所有已连接的 WebSocket 客户端广播统一格式事件，并返回是否至少向一个活跃客户端投递成功</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;bool&gt; TryPublishEventAsync&lt;TPayload&gt;(string eventType, TPayload payload, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>eventType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>payload</code> <span class="xref">TPayload</span></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
     <dd></dd>
   </dl>
 

@@ -246,7 +246,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationJournal_FlushAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.FlushAsync(System.String,System.Threading.CancellationToken)">
     <span dir="auto">FlushAsync(string, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L115"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步把尚未提交的文本分片立即结算为一条事件并落库</p>
@@ -290,7 +290,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationJournal_Forget_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.Forget(System.String)">
     <span dir="auto">Forget(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L132"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>丢弃某会话在本进程内的全部日志状态</p>
@@ -363,7 +363,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationJournal_GetSequence_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.GetSequence(System.String)">
     <span dir="auto">GetSequence(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L123"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步读取某会话当前已分配到的事件序号</p>
@@ -449,7 +449,7 @@
 
   <h3 id="MAS_PrismaAgent_Conversations_IConversationJournal_ReadAsync_System_String_System_Int64_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.ReadAsync(System.String,System.Int64,System.Threading.CancellationToken)">
     <span dir="auto">ReadAsync(string, long, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L141"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>异步按序号升序读取某会话已提交的事件</p>
@@ -531,7 +531,7 @@
   <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L81"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>异步记录一次&quot;从最后一条用户消息起截断&quot;</p>
+  <div class="markdown level1 summary"><p>异步记录一次&quot;从最后一条可编辑用户消息起截断&quot;</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -552,7 +552,7 @@
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
-    <dd><p>被截断的用户消息标识；历史中没有用户消息时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+    <dd><p>被截断的用户消息标识；历史中没有可编辑用户消息或持久化失败时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
 </dd>
   </dl>
 
@@ -566,6 +566,95 @@
   <div class="markdown level1 remarks"><p>以追加截断标记表达，而不是删除已写入的事件：日志保持只追加，
 重放据此重现&quot;内容渲染过又被移除&quot;的同一结果</p>
 </div>
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationJournal_TryReadAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.TryReadAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationJournal_TryReadAsync_System_String_System_Int64_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.TryReadAsync(System.String,System.Int64,System.Threading.CancellationToken)">
+    <span dir="auto">TryReadAsync(string, long, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L152"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步尝试按序号升序读取某会话已提交的事件，区分“读取成功但为空”与“仓储不可用或读取失败”</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;(bool Succeeded, IReadOnlyList&lt;ConversationEvent&gt; Events)&gt; TryReadAsync(string conversationId, long fromSequence = 0, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>fromSequence</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>起始序号（不含）</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,system.collections.generic.ireadonlylist-mas.prismaagent.conversations.conversationevent--.succeeded">Succeeded</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.ConversationEvent.html">ConversationEvent</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.boolean,system.collections.generic.ireadonlylist-mas.prismaagent.conversations.conversationevent--.events">Events</a>)&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationJournal_TryTruncateFromMessageAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.TryTruncateFromMessageAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationJournal_TryTruncateFromMessageAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationJournal.TryTruncateFromMessageAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">TryTruncateFromMessageAsync(string, string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationJournal.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>异步持久化一条指向指定开轮用户消息的 <code>turn.truncated</code> 事件，仅在仓储确认写入成功后派发到界面</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; TryTruncateFromMessageAsync(string conversationId, string messageId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>messageId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>要截断的开轮用户消息标识</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>仓储确认写入成功返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>；写入失败返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> 且不派发成功截断事件</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
 
 
 

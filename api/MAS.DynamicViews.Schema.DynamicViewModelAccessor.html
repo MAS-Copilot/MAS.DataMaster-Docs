@@ -165,11 +165,98 @@
 </h2>
 
 
+  <a id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_IsAddressableProperty_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.IsAddressableProperty*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_IsAddressableProperty_MAS_DynamicViews_Schema_DynamicViewModelPropertyDescriptor_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.IsAddressableProperty(MAS.DynamicViews.Schema.DynamicViewModelPropertyDescriptor)">
+    <span dir="auto">IsAddressableProperty(DynamicViewModelPropertyDescriptor)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断属性描述符是否属于可按路径读取的标量、映射或可写集合</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsAddressableProperty(DynamicViewModelPropertyDescriptor property)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>property</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelPropertyDescriptor.html">DynamicViewModelPropertyDescriptor</a></dt>
+    <dd><p>属性描述符</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>可按路径读取时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_ReadProjectedValues_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.ReadProjectedValues*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_ReadProjectedValues_System_Object_MAS_DynamicViews_Schema_DynamicViewModelSchema_MAS_DynamicViews_Schema_DynamicViewModelKindDescriptor_System_Collections_Generic_IEnumerable_System_String__" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.ReadProjectedValues(System.Object,MAS.DynamicViews.Schema.DynamicViewModelSchema,MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor,System.Collections.Generic.IEnumerable{System.String})">
+    <span dir="auto">ReadProjectedValues(object, DynamicViewModelSchema, DynamicViewModelKindDescriptor, IEnumerable&lt;string&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>按指定路径列表投影读取实例属性值，并区分“不适用”和“值为空”</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DynamicViewProjectedValues ReadProjectedValues(object model, DynamicViewModelSchema schema, DynamicViewModelKindDescriptor descriptor, IEnumerable&lt;string&gt; paths)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>模型实例</p>
+</dd>
+    <dt><code>schema</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelSchema.html">DynamicViewModelSchema</a></dt>
+    <dd><p>该实例所属种类的架构</p>
+</dd>
+    <dt><code>descriptor</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor.html">DynamicViewModelKindDescriptor</a></dt>
+    <dd><p>种类描述符，决定分节的挂载位置</p>
+</dd>
+    <dt><code>paths</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>待投影的属性路径集合</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Schema.DynamicViewProjectedValues.html">DynamicViewProjectedValues</a></dt>
+    <dd><p>包含适用路径取值与不适用路径列表的投影结果</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_ReadValues_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.ReadValues*" data-overload></a>
 
   <h3 id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_ReadValues_System_Object_MAS_DynamicViews_Schema_DynamicViewModelSchema_MAS_DynamicViews_Schema_DynamicViewModelKindDescriptor_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.ReadValues(System.Object,MAS.DynamicViews.Schema.DynamicViewModelSchema,MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor)">
     <span dir="auto">ReadValues(object, DynamicViewModelSchema, DynamicViewModelKindDescriptor)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L45"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>根据架构读取实例中全部可寻址的标量属性值</p>
@@ -210,11 +297,122 @@
 
 
 
+  <a id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_TryPlanWrites_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.TryPlanWrites*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_TryPlanWrites_System_Object_MAS_DynamicViews_Schema_DynamicViewModelSchema_MAS_DynamicViews_Schema_DynamicViewModelKindDescriptor_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_KeyValuePair_System_String_System_Text_Json_JsonElement___MAS_DynamicViews_Schema_DynamicViewModelWritePlan__System_String__System_String__" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.TryPlanWrites(System.Object,MAS.DynamicViews.Schema.DynamicViewModelSchema,MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor,System.Collections.Generic.IReadOnlyList{System.Collections.Generic.KeyValuePair{System.String,System.Text.Json.JsonElement}},MAS.DynamicViews.Schema.DynamicViewModelWritePlan@,System.String@,System.String@)">
+    <span dir="auto">TryPlanWrites(object, DynamicViewModelSchema, DynamicViewModelKindDescriptor, IReadOnlyList&lt;KeyValuePair&lt;string, JsonElement&gt;&gt;, out DynamicViewModelWritePlan?, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L193"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>按架构路径预校验并生成一组属性的原子写入计划；任何路径失败时不修改目标模型</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryPlanWrites(object model, DynamicViewModelSchema schema, DynamicViewModelKindDescriptor descriptor, IReadOnlyList&lt;KeyValuePair&lt;string, JsonElement&gt;&gt; assignments, out DynamicViewModelWritePlan? plan, out string? error, out string? errorPath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>模型实例</p>
+</dd>
+    <dt><code>schema</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelSchema.html">DynamicViewModelSchema</a></dt>
+    <dd><p>该实例所属种类的架构</p>
+</dd>
+    <dt><code>descriptor</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor.html">DynamicViewModelKindDescriptor</a></dt>
+    <dd><p>种类描述符，决定分节的挂载位置</p>
+</dd>
+    <dt><code>assignments</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a>&gt;&gt;</dt>
+    <dd><p>待写入的路径与 JSON 取值列表</p>
+</dd>
+    <dt><code>plan</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelWritePlan.html">DynamicViewModelWritePlan</a></dt>
+    <dd><p>全部校验通过时返回可执行提交的写入计划；失败时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>失败原因，成功时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+    <dt><code>errorPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>失败对应的属性路径，成功时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>全部路径校验通过时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>；否则返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_TryReadValue_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.TryReadValue*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_TryReadValue_System_Object_MAS_DynamicViews_Schema_DynamicViewModelSchema_MAS_DynamicViews_Schema_DynamicViewModelKindDescriptor_System_String_System_Object__System_String__" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.TryReadValue(System.Object,MAS.DynamicViews.Schema.DynamicViewModelSchema,MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor,System.String,System.Object@,System.String@)">
+    <span dir="auto">TryReadValue(object, DynamicViewModelSchema, DynamicViewModelKindDescriptor, string, out object?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>按架构路径读取单个属性值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryReadValue(object model, DynamicViewModelSchema schema, DynamicViewModelKindDescriptor descriptor, string path, out object? value, out string? canonicalPath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>模型实例</p>
+</dd>
+    <dt><code>schema</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelSchema.html">DynamicViewModelSchema</a></dt>
+    <dd><p>该实例所属种类的架构</p>
+</dd>
+    <dt><code>descriptor</code> <a class="xref" href="MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor.html">DynamicViewModelKindDescriptor</a></dt>
+    <dd><p>种类描述符，决定分节的挂载位置</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>架构中的扁平点路径（大小写不敏感）</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>归一化后的取值快照；若分节在实例上尚未实例化但路径属于当前架构，返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+    <dt><code>canonicalPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>架构中声明的规范路径名称；路径不适用时为 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>路径适用于当前架构且可寻址时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>；否则返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_TryWriteValue_" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.TryWriteValue*" data-overload></a>
 
   <h3 id="MAS_DynamicViews_Schema_DynamicViewModelAccessor_TryWriteValue_System_Object_MAS_DynamicViews_Schema_DynamicViewModelSchema_MAS_DynamicViews_Schema_DynamicViewModelKindDescriptor_System_String_System_Text_Json_JsonElement_System_String__" data-uid="MAS.DynamicViews.Schema.DynamicViewModelAccessor.TryWriteValue(System.Object,MAS.DynamicViews.Schema.DynamicViewModelSchema,MAS.DynamicViews.Schema.DynamicViewModelKindDescriptor,System.String,System.Text.Json.JsonElement,System.String@)">
     <span dir="auto">TryWriteValue(object, DynamicViewModelSchema, DynamicViewModelKindDescriptor, string, JsonElement, out string?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Schema/DynamicViewModelAccessor.cs/#L159"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>根据架构路径写入属性值</p>

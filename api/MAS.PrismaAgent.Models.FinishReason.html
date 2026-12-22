@@ -141,6 +141,10 @@ public enum FinishReason</code></pre>
 <p>如果用户输入包含敏感词汇，模型可能会触发内容过滤器并停止生成</p>
 </dd>
   
+    <dt id="MAS_PrismaAgent_Models_FinishReason_Incomplete"><code>Incomplete = 4</code></dt>
+  
+  <dd><p>响应被服务端标为未完成（<code>response.incomplete</code> / <code>status=incomplete</code>），但未提供明确的长度或内容过滤原因，或工具调用参数损坏被拦截</p>
+</dd>
     <dt id="MAS_PrismaAgent_Models_FinishReason_Length"><code>Length = 1</code></dt>
   
   <dd><p>由于达到最大生成长度限制而停止</p>

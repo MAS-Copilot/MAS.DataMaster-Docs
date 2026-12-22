@@ -109,17 +109,17 @@
 <tr>
 <td><code>dynamicViews.model.describe</code></td>
 <td>Low</td>
-<td>返回资源种类清单及各资源种类的属性架构</td>
+<td>返回资源种类清单及各资源种类的属性架构（含通道 <code>optionsSection</code> 与绑定说明）</td>
 </tr>
 <tr>
 <td><code>dynamicViews.model.get</code></td>
 <td>Low</td>
-<td>按种类列出实例，或读取单个实例在架构路径上的取值</td>
+<td>按种类列出实例（支持 <code>fields</code> 按需投影、<code>Control</code> 启用通道/事件摘要与 <code>Brush</code> 的 <code>includeThemeBrushKeys</code> 开关），或读取单个实例在架构路径上的取值</td>
 </tr>
 <tr>
 <td><code>dynamicViews.model.apply</code></td>
 <td>Medium</td>
-<td>原子提交一组 create / update / bind / unbind 操作</td>
+<td>原子提交一组 create / update / bind / unbind 操作；<code>Control.bind</code> 支持当前通道 <code>binding.&lt;channel&gt;.*</code> 可写配置；<code>validateOnly</code> 支持差量前后值、隔离收集全部独立错误与依赖跳过及分页预览</td>
 </tr>
 <tr>
 <td><code>dynamicViews.model.delete</code></td>
@@ -129,7 +129,7 @@
 <tr>
 <td><code>dynamicViews.query</code></td>
 <td>Low</td>
-<td>返回工程概览、运行时变量值快照和大词表检索结果，以补充模型工具未覆盖的查询能力</td>
+<td>返回工程概览、控件列表（保留 <code>hasBindings</code>/<code>hasEvents</code> 并补充 <code>enabledChannels</code>/<code>enabledEvents</code>）、运行时变量值快照和大词表检索结果（支持空白归一化）</td>
 </tr>
 <tr>
 <td><code>dynamicViews.view.refresh</code></td>
@@ -140,6 +140,16 @@
 <td><code>dynamicViews.view.navigate</code></td>
 <td>Medium</td>
 <td>切换动态视图页面显示的画面</td>
+</tr>
+<tr>
+<td><code>dynamicViews.view.setTheme</code></td>
+<td>Low</td>
+<td>切换当前会话的应用程序主题（<code>Light</code>/<code>Dark</code>/<code>System</code>，复用 <code>ThemeManager.ApplyTheme(theme, false)</code>，不修改用户持久化主题偏好）</td>
+</tr>
+<tr>
+<td><code>dynamicViews.view.screenshot</code></td>
+<td>Low</td>
+<td>在当前应用程序主题下离屏 1:1 渲染并截取 JPEG 画面（整页或控件/分组局部裁剪），不切换操作员画面、不触发控件事件且不播放页面过渡动画</td>
 </tr>
 </tbody>
 </table>
@@ -176,7 +186,7 @@ MAS.DataMaster/NamedPipeIpc/DynamicViews    宿主层，接 IPC 与持久化
 ├── ...ModelBrushKeys                       画刷 Key 存在性校验
 ├── ...QueryVocabulary                      大词表按关键词检索
 ├── ...ModelContext                         运行状态与引用计数
-├── ...View                                 画面刷新与页面导航（UI 线程封送）
+├── ...View                                 画面刷新、页面导航与应用主题切换（UI 线程封送）
 └── ...Guards                               工程状态、运行状态、编辑器窗口占用
 </code></pre>
 <p>架构层位于 <code>MAS.DynamicViews</code>，不依赖宿主实现。该层仅依赖模型和描述符，可直接进行单元测试，也可在更换宿主时保持复用。</p>
@@ -283,7 +293,7 @@ MAS.DataMaster/NamedPipeIpc/DynamicViews    宿主层，接 IPC 与持久化
 <p>以下约束用于补充反射无法识别的业务语义，避免产生部分更新或数据不一致。</p>
 <h3 id="成对维护的属性不得暴露为可写路径">成对维护的属性不得暴露为可写路径</h3>
 <p>对于通过 <code>UpdateTarget</code> / <code>ClearTarget</code> 等方法成对维护的属性，必须标记 <code>[DynamicViewAgentReadOnly]</code>，并将写入操作引导至专用操作。</p>
-<p>当前包括两类属性：通讯通道的 <code>StructureId</code> / <code>DisplayName</code>，以及控件字段绑定的 <code>VariableId</code> / <code>FieldId</code> / <code>DisplayName</code>。分别写入这些属性可能导致标识与显示名称不一致，使界面显示的关联对象与实际轮询对象不一致。</p>
+<p>当前包括两类属性：通讯通道的 <code>StructureId</code> / <code>DisplayName</code>，以及控件字段绑定的 <code>VariableId</code> / <code>FieldId</code> / <code>DisplayName</code> 与 <code>DynamicViewTextBindingModel.VariableType</code>（由绑定字段的数据类型自动派生）。分别写入这些属性可能导致标识、显示名称或变量类型与实际绑定对象不一致。</p>
 <p>守卫：<code>PairedTargetPropertiesAreNotWritable</code></p>
 <h3 id="可写集合的元素投影必须无损">可写集合的元素投影必须无损</h3>
 <p>集合能整体替换写入的条件有四条，缺一不可：</p>
@@ -295,11 +305,11 @@ MAS.DataMaster/NamedPipeIpc/DynamicViews    宿主层，接 IPC 与持久化
 </ul>
 <p>第四项是保证无损写入的必要条件。整体替换数组时会根据元素字段重新构造每个元素；若元素还包含子集合或不可写字段，读取后再次写入将导致相关数据丢失。</p>
 <p>多语言分类与词条同时命中第三、四两项：它们各自登记为资源种类，因此 <code>catalogs</code> 与 <code>entries</code> 保持只读，只读原因直接指向应当使用的种类。</p>
-<p>当前全库可整体写入的集合只有两条：<code>binding.state.states</code> 与 <code>binding.comboBox.items</code></p>
+<p>当前全库可整体写入的集合只有两条：<code>binding.state.states</code> 与 <code>binding.comboBox.items</code>。非空集合与映射属性禁止写入 <code>null</code>（清空集合请传空数组 <code>[]</code>）。</p>
 <p>守卫：<code>WritableListItemsAreLosslesslyProjected</code>、<code>ReplaceableListsAreWritableAndChildListsAreNot</code>、<code>CatalogListStaysReadOnly</code></p>
 <h3 id="名称仅在父级内唯一定位结果必须唯一">名称仅在父级内唯一，定位结果必须唯一</h3>
-<p>字段名在结构体内唯一、通道名在设备内唯一、控件名在页面内唯一，跨父级都可能重名；页面、窗口、背景之间也可以重名</p>
-<p>因此，定位操作仅在唯一匹配时继续执行。出现多个匹配项时，应拒绝操作并提示提供 <code>parentId</code> 或唯一标识。所有定位路径均不得使用 <code>FirstOrDefault</code> 直接选取首个结果。</p>
+<p>字段名在结构体内唯一、通道名在设备内唯一、控件名在页面内唯一，跨父级都可能重名；页面、窗口、背景之间也可以重名。内容资源（<code>Page</code>、<code>Window</code>、<code>Background</code>）在 <code>model.get</code>、<code>model.apply</code>、<code>model.delete</code>、<code>query</code>、<code>view.navigate</code>、<code>view.screenshot</code> 中共用同一套标识/精确名称/画面号匹配与歧义处理逻辑（导航引用属性如 <code>navigate.pageId</code>、<code>openWindow.windowId</code> 仍仅接受真实内容标识）。</p>
+<p>因此，定位操作仅在唯一匹配时继续执行。出现多个匹配项时，应拒绝操作并提示提供 <code>parentId</code>、唯一标识或画面号。所有定位路径均不得使用 <code>FirstOrDefault</code> 直接选取首个结果。</p>
 <h3 id="画刷-key-属性必须显式标注">画刷 Key 属性必须显式标注</h3>
 <p>外观前景、背景、边框，图形填充与描边，图标前景，颜色绑定的四个色值，多状态的回退背景与各状态背景，存的都是<strong>画刷资源 Key</strong>，不是颜色值。这些属性在 CLR 层面就是 <code>string</code>，反射无法与普通文本区分，因此必须用 <code>[property: DynamicViewBrushKey]</code> 标注。</p>
 <p>标注后架构会输出 <code>isBrushKey</code>，写入前按&quot;工程画刷 + 主题画刷&quot;校验 Key 是否存在。缺少标注时，模型会把 <code>#FFE8E8E8</code> 这类颜色值直接写进去：控件回退默认外观，属性面板显示红色删除线，且不会有任何报错。</p>
@@ -339,7 +349,7 @@ MAS.DataMaster/NamedPipeIpc/DynamicViews    宿主层，接 IPC 与持久化
 <ul>
 <li><code>describe</code> 返回 <code>allowedValuesCount</code>、<code>allowedValuesSample</code>、<code>allowedValuesNote</code> 和 <code>allowedValuesLookup</code>，不返回完整 <code>allowedValues</code></li>
 <li>可整体替换的集合，其元素字段以 <code>itemProperties</code> 递归投影，按同样规则处理，因此 <code>binding.state.states[].symbol</code> 这类元素上的大词表也能在架构中拿到检索调用</li>
-<li><code>dynamicViews.query queryType='allowedValues'</code> 可按 <code>kind</code>、<code>controlType</code>、<code>path</code> 定位属性，并通过 <code>keyword</code> 检索。匹配忽略大小写、忽略尾部尺寸数字，并合并同名尺寸变体，通过 <code>sizes</code> 返回全部尺寸</li>
+<li><code>dynamicViews.query queryType='allowedValues'</code> 可按 <code>kind</code>、<code>controlType</code>、<code>path</code> 定位属性，并通过 <code>keyword</code> 检索。匹配忽略大小写、空白差异与尾部尺寸数字（例如 <code>arrow up</code> 与 <code>ArrowUp</code> 等价），并合并同名尺寸变体，通过 <code>sizes</code> 返回全部尺寸</li>
 <li>非法取值仅返回近似候选和检索方式；无子串命中时，按语义名前缀编辑距离推荐候选</li>
 </ul>
 <p>该机制仅按取值数量判定，新增长枚举自动适用。<code>Hints</code> 仅用于补充命名约定和常用值，未配置时按序均匀采样。</p>

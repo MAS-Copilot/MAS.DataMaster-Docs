@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class TextEditEngine | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class TextEditEngine | DataMaster ">
+      
+      <meta name="description" content="纯文本编辑引擎：提供精确文本替换与 1 基闭行区间替换两种无状态字符串算法">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_SharedLibrary_Text_TextEditEngine.md&amp;value=---%0Auid%3A%20MAS.SharedLibrary.Text.TextEditEngine%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.SharedLibrary.Text.TextEditEngine">
+
+
+
+  <h1 id="MAS_SharedLibrary_Text_TextEditEngine" data-uid="MAS.SharedLibrary.Text.TextEditEngine" class="text-break">
+    <span dir="auto">Class TextEditEngine</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.SharedLibrary.html">SharedLibrary</a>.<a class="xref" href="MAS.SharedLibrary.Text.html">Text</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.SharedLibrary.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>纯文本编辑引擎：提供精确文本替换与 1 基闭行区间替换两种无状态字符串算法</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class TextEditEngine</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">TextEditEngine</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_ApplyExactEdits_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ApplyExactEdits*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_ApplyExactEdits_System_String_System_Collections_Generic_IReadOnlyList_MAS_SharedLibrary_Text_ExactTextEdit__System_Nullable_System_Int32__" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ApplyExactEdits(System.String,System.Collections.Generic.IReadOnlyList{MAS.SharedLibrary.Text.ExactTextEdit},System.Nullable{System.Int32})">
+    <span dir="auto">ApplyExactEdits(string, IReadOnlyList&lt;ExactTextEdit&gt;, int?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>按请求顺序执行精确文本替换；兼容 CRLF/LF/CR，保留未命中原文及局部换行风格</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TextEditResult ApplyExactEdits(string originalContent, IReadOnlyList&lt;ExactTextEdit&gt; edits, int? maxResultLength = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>originalContent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>原始文本</p>
+</dd>
+    <dt><code>edits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.SharedLibrary.Text.ExactTextEdit.html">ExactTextEdit</a>&gt;</dt>
+    <dd><p>按顺序执行的精确替换列表</p>
+</dd>
+    <dt><code>maxResultLength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd><p>可选的结果最大字符长度；超出时在分配大字符串前抛出异常</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditResult.html">TextEditResult</a></dt>
+    <dd><p>替换后的文本及总替换次数</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditException.html">TextEditException</a></dt>
+    <dd><p>查找文本为空、未命中、存在歧义或结果超长时抛出</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_ApplyLineRangeEdits_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ApplyLineRangeEdits*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_ApplyLineRangeEdits_System_String_System_Collections_Generic_IReadOnlyList_MAS_SharedLibrary_Text_LineRangeEdit__System_Nullable_System_Int32__" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ApplyLineRangeEdits(System.String,System.Collections.Generic.IReadOnlyList{MAS.SharedLibrary.Text.LineRangeEdit},System.Nullable{System.Int32})">
+    <span dir="auto">ApplyLineRangeEdits(string, IReadOnlyList&lt;LineRangeEdit&gt;, int?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L181"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验、排序并应用 1 基闭行区间替换</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TextEditResult ApplyLineRangeEdits(string originalContent, IReadOnlyList&lt;LineRangeEdit&gt; edits, int? maxResultLength = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>originalContent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>原始文本</p>
+</dd>
+    <dt><code>edits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.SharedLibrary.Text.LineRangeEdit.html">LineRangeEdit</a>&gt;</dt>
+    <dd><p>行区间编辑列表（允许乱序，内部校验不重叠）</p>
+</dd>
+    <dt><code>maxResultLength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd><p>可选的结果最大字符长度；超出时在分配大字符串前抛出异常</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditResult.html">TextEditResult</a></dt>
+    <dd><p>替换后的文本及替换项数</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditException.html">TextEditException</a></dt>
+    <dd><p>区间无效、重叠、越界、原文为空或结果超长时抛出</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_ApplySortedLineRangeEdits_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ApplySortedLineRangeEdits*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_ApplySortedLineRangeEdits_System_String_System_Collections_Generic_IReadOnlyList_MAS_SharedLibrary_Text_LineRangeEdit__System_Nullable_System_Int32__" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ApplySortedLineRangeEdits(System.String,System.Collections.Generic.IReadOnlyList{MAS.SharedLibrary.Text.LineRangeEdit},System.Nullable{System.Int32})">
+    <span dir="auto">ApplySortedLineRangeEdits(string, IReadOnlyList&lt;LineRangeEdit&gt;, int?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L201"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>对已排序且不重叠的行区间列表执行替换</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TextEditResult ApplySortedLineRangeEdits(string originalContent, IReadOnlyList&lt;LineRangeEdit&gt; sortedEdits, int? maxResultLength = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>originalContent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>原始文本</p>
+</dd>
+    <dt><code>sortedEdits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.SharedLibrary.Text.LineRangeEdit.html">LineRangeEdit</a>&gt;</dt>
+    <dd><p>按起始行升序且不重叠的行区间列表</p>
+</dd>
+    <dt><code>maxResultLength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd><p>可选的结果最大字符长度</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditResult.html">TextEditResult</a></dt>
+    <dd><p>替换后的文本及替换项数</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditException.html">TextEditException</a></dt>
+    <dd><p>原文为空、越界或结果超长时抛出</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_FindLineBreakIndex_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.FindLineBreakIndex*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_FindLineBreakIndex_System_String_System_Int32_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.FindLineBreakIndex(System.String,System.Int32)">
+    <span dir="auto">FindLineBreakIndex(string, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L258"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>查找从指定位置开始的下一个换行符位置，未找到时返回文本长度</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int FindLineBreakIndex(string content, int startIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>content</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>文本</p>
+</dd>
+    <dt><code>startIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>起始搜索位置</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>换行符位置或文本长度</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_NormalizeNewLines_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.NormalizeNewLines*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_NormalizeNewLines_System_String_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.NormalizeNewLines(System.String)">
+    <span dir="auto">NormalizeNewLines(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>将文本中的 <code>\r\n</code> 与 <code>\r</code> 归一化为 <code>\n</code></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string NormalizeNewLines(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>输入文本</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>归一化后的文本</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_ReadNewlineLength_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ReadNewlineLength*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_ReadNewlineLength_System_String_System_Int32_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ReadNewlineLength(System.String,System.Int32)">
+    <span dir="auto">ReadNewlineLength(string, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L269"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>读取指定位置的换行符长度（<code>\r\n</code> 为 2，<code>\r</code> 或 <code>\n</code> 为 1，越界为 0）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int ReadNewlineLength(string content, int index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>content</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>文本</p>
+</dd>
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>换行符起始下标</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>换行符字符数</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_ResolveLineRangeSpans_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ResolveLineRangeSpans*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_ResolveLineRangeSpans_System_String_System_Collections_Generic_IReadOnlyList_MAS_SharedLibrary_Text_LineRangeEdit__" data-uid="MAS.SharedLibrary.Text.TextEditEngine.ResolveLineRangeSpans(System.String,System.Collections.Generic.IReadOnlyList{MAS.SharedLibrary.Text.LineRangeEdit})">
+    <span dir="auto">ResolveLineRangeSpans(string, IReadOnlyList&lt;LineRangeEdit&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L119"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>单遍扫描将已排序的行区间解析为原始文本中的字符偏移范围，额外分配仅与编辑项数量成正比</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LineRangeSpan[] ResolveLineRangeSpans(string content, IReadOnlyList&lt;LineRangeEdit&gt; sortedEdits)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>content</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>原始文本</p>
+</dd>
+    <dt><code>sortedEdits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.SharedLibrary.Text.LineRangeEdit.html">LineRangeEdit</a>&gt;</dt>
+    <dd><p>按起始行升序且不重叠的行区间列表</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.LineRangeSpan.html">LineRangeSpan</a>[]</dt>
+    <dd><p>与 <code class="paramref">sortedEdits</code> 等长的字符偏移数组</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditException.html">TextEditException</a></dt>
+    <dd><p>文本为空或任一区间超出有效行范围时抛出</p>
+</dd>
+  </dl>
+
+
+
+  <a id="MAS_SharedLibrary_Text_TextEditEngine_SortAndValidateLineRangeEdits_" data-uid="MAS.SharedLibrary.Text.TextEditEngine.SortAndValidateLineRangeEdits*" data-overload></a>
+
+  <h3 id="MAS_SharedLibrary_Text_TextEditEngine_SortAndValidateLineRangeEdits_System_Collections_Generic_IReadOnlyList_MAS_SharedLibrary_Text_LineRangeEdit__" data-uid="MAS.SharedLibrary.Text.TextEditEngine.SortAndValidateLineRangeEdits(System.Collections.Generic.IReadOnlyList{MAS.SharedLibrary.Text.LineRangeEdit})">
+    <span dir="auto">SortAndValidateLineRangeEdits(IReadOnlyList&lt;LineRangeEdit&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验并按起始行升序排列行区间编辑项，拒绝无效范围与重叠区间</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LineRangeEdit[] SortAndValidateLineRangeEdits(IReadOnlyList&lt;LineRangeEdit&gt; edits)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>edits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.SharedLibrary.Text.LineRangeEdit.html">LineRangeEdit</a>&gt;</dt>
+    <dd><p>待校验的行区间列表</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.LineRangeEdit.html">LineRangeEdit</a>[]</dt>
+    <dd><p>按起始行升序排列的新数组</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.SharedLibrary.Text.TextEditException.html">TextEditException</a></dt>
+    <dd><p>行号无效或存在重叠区间时抛出</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.SharedLibrary/Text/TextEditEngine.cs/#L17" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
