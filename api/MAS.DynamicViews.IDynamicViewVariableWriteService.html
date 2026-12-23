@@ -191,6 +191,55 @@
 
 
 
+  <a id="MAS_DynamicViews_IDynamicViewVariableWriteService_TrySimulateStructureOfflineAsync_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TrySimulateStructureOfflineAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_TrySimulateStructureOfflineAsync_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TrySimulateStructureOfflineAsync(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Threading.CancellationToken)">
+    <span dir="auto">TrySimulateStructureOfflineAsync(string, IReadOnlyDictionary&lt;string, object?&gt;, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L173"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>仅在离线模式下按给定字段值批量模拟写入指定结构体（仅本地提交，绝不触发真实设备通讯写入）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;DynamicViewVariableOfflineSimulationResult&gt; TrySimulateStructureOfflineAsync(string structureId, IReadOnlyDictionary&lt;string, object?&gt; values, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>structureId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>结构体唯一标识</p>
+</dd>
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>字段标识与待模拟值的字典</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableOfflineSimulationResult.html">DynamicViewVariableOfflineSimulationResult</a>&gt;</dt>
+    <dd><p>包含各字段前后值的离线模拟写入结果</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="MAS_DynamicViews_IDynamicViewVariableWriteService_TrySimulateStructureOfflineAsync_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>获取结构体锁后会再次确认运行模式仍为 <a class="xref" href="MAS.DynamicViews.Communication.DynamicViewCommunicationRunMode.html#MAS_DynamicViews_Communication_DynamicViewCommunicationRunMode_Offline">Offline</a>；
+允许模拟非系统只读结构体及报警结构体，拒绝系统结构体与复合字段，未给出的字段保持原值不变</p>
+</div>
+
+
+
+
   <a id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteFieldAsync_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteFieldAsync*" data-overload></a>
 
   <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteFieldAsync_System_String_System_String_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteFieldAsync(System.String,System.String,System.Object,System.Boolean,System.Threading.CancellationToken)">
@@ -386,6 +435,48 @@
   <div class="markdown level1 remarks"><p>与 <a class="xref" href="MAS.DynamicViews.IDynamicViewVariableWriteService.html#MAS_DynamicViews_IDynamicViewVariableWriteService_WriteStructureAsync_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Threading_CancellationToken_">WriteStructureAsync(string, IReadOnlyDictionary&lt;string, object?&gt;, CancellationToken)</a> 语义相同，
 区别只在于失败时给出稳定错误码</p>
 </div>
+
+
+
+
+  <a id="MAS_DynamicViews_IDynamicViewVariableWriteService_ValidateSimulateStructureOffline_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.ValidateSimulateStructureOffline*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_ValidateSimulateStructureOffline_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.ValidateSimulateStructureOffline(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})">
+    <span dir="auto">ValidateSimulateStructureOffline(string, IReadOnlyDictionary&lt;string, object?&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>仅校验指定结构体在离线模式下的模拟写入参数合法性，不执行任何提交</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DynamicViewVariableWriteResult ValidateSimulateStructureOffline(string structureId, IReadOnlyDictionary&lt;string, object?&gt; values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>structureId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>结构体唯一标识</p>
+</dd>
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>字段标识与待模拟值的字典</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteResult.html">DynamicViewVariableWriteResult</a></dt>
+    <dd><p>校验结果</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
 
 
 

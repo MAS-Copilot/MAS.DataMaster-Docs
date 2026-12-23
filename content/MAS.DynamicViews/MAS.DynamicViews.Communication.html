@@ -476,8 +476,21 @@ VariableWriteService
 <td><code>DeviceWriteFailed</code></td>
 <td>通讯设备写入失败，变量中心未更新</td>
 </tr>
+<tr>
+<td><code>NoReadableChannel</code></td>
+<td>部分写入需预读通道底板但通道不可读</td>
+</tr>
+<tr>
+<td><code>DeviceReadFailed</code></td>
+<td>部分写入前读取目标设备底板失败或通讯未就绪</td>
+</tr>
+<tr>
+<td><code>OfflineModeRequired</code></td>
+<td>当前通讯运行模式不是离线模式，禁止离线模拟写入</td>
+</tr>
 </tbody>
 </table>
+<p><code>TrySimulateStructureOfflineAsync</code> / <code>ValidateSimulateStructureOffline</code> 提供仅离线本地模拟的批量写入路径：获取结构体锁后会再次确认运行模式仍为 <code>Offline</code>，绝不进入真实设备写入分支；允许模拟非系统只读结构体及报警结构体，拒绝系统结构体与复合字段。</p>
 <p>错误码是对外稳定契约（Web 视图协议直接透出），只能追加，不能改名或复用</p>
 <h2 id="modbus-tcp-通道规则">Modbus TCP 通道规则</h2>
 <p>当前支持的 Modbus 地址区：</p>
