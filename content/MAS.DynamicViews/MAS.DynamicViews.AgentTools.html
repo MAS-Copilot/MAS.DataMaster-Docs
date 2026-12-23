@@ -134,7 +134,7 @@
 <tr>
 <td><code>dynamicViews.variables.simulate</code></td>
 <td>Medium</td>
-<td>仅在用户手动切换至 <code>Offline</code> 模式后批量模拟写入变量中心实时值（WPF 组态与 Web 视图共用，支持 <code>values</code> 工件引用）；允许非系统只读及报警结构体，拒绝在线模式、系统结构体、复合字段与重名歧义，绝不触发设备通讯写入、不修改工程默认值或未保存状态</td>
+<td>仅在用户手动切换至 <code>Offline</code> 模式后批量模拟写入变量中心实时值（WPF 组态与 Web 视图共用）；支持单次 <code>values</code>（数组或紧凑对象映射）与时序 <code>steps</code>（<code>holdMs</code> / <code>label</code> / <code>repeat</code>，均支持 <code>$artifact</code> 工件引用）；允许非系统只读及报警结构体，拒绝在线模式、系统结构体、复合字段与重名歧义，绝不触发设备通讯写入、不修改工程默认值或未保存状态</td>
 </tr>
 <tr>
 <td><code>dynamicViews.view.refresh</code></td>
@@ -191,7 +191,7 @@ MAS.DataMaster/NamedPipeIpc/DynamicViews    宿主层，接 IPC 与持久化
 ├── ...ModelBrushKeys                       画刷 Key 存在性校验
 ├── ...QueryVocabulary                      大词表按关键词检索
 ├── ...ModelContext                         运行状态与引用计数
-├── ...Variables                            离线模式变量批量模拟写入（严格离线锁内复核，绝不触发设备写入）
+├── ...Variables / ...VariablesSequence   离线模式变量批量模拟写入与时序回放（严格离线锁内复核，等待不持锁，切在线/切工程即停）
 ├── ...View                                 画面刷新、页面导航与应用主题切换（UI 线程封送）
 └── ...Guards                               工程状态、运行状态、编辑器窗口占用
 </code></pre>
