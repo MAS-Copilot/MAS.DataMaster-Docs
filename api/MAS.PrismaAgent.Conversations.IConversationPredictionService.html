@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interface IConversationPredictionService | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface IConversationPredictionService | DataMaster ">
+      
+      <meta name="description" content="对话输入框下一句预测服务契约">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_PrismaAgent_Conversations_IConversationPredictionService.md&amp;value=---%0Auid%3A%20MAS.PrismaAgent.Conversations.IConversationPredictionService%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService">
+
+
+
+  <h1 id="MAS_PrismaAgent_Conversations_IConversationPredictionService" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService" class="text-break">
+    <span dir="auto">Interface IConversationPredictionService</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.PrismaAgent.html">PrismaAgent</a>.<a class="xref" href="MAS.PrismaAgent.Conversations.html">Conversations</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.PrismaAgent.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>对话输入框下一句预测服务契约</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IConversationPredictionService : IDisposable</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable.dispose">IDisposable.Dispose()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+  <h2 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>采用与主会话完全隔离的精简追加上下文，按会话维度（含附属子会话）持久化并管理预测生命周期，
+不污染主会话历史、不携带任何工具定义，并通过单调版本号严格防止异步竞态覆盖</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_IsEnabled_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.IsEnabled*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_IsEnabled" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.IsEnabled">
+    <span dir="auto">IsEnabled</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取当前预测功能是否启用</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool IsEnabled { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_GetCurrentPredictionAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.GetCurrentPredictionAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_GetCurrentPredictionAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.GetCurrentPredictionAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">GetCurrentPredictionAsync(string, string?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>读取某会话当前可展示的预测快照（重启/切换会话恢复用；校验模型键与版本）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;ConversationPredictionSnapshot?&gt; GetCurrentPredictionAsync(string conversationId, string? currentModelKey = null, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>currentModelKey</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>当前生效的模型配置哈希键；非空时与落库模型键不匹配则不展示</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.ConversationPredictionSnapshot.html">ConversationPredictionSnapshot</a>&gt;</dt>
+    <dd><p>可展示的预测快照；无可展示预测或已过期时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_InvalidateForModelChangeAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.InvalidateForModelChangeAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_InvalidateForModelChangeAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.InvalidateForModelChangeAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">InvalidateForModelChangeAsync(string, string?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在会话模型切换后作废旧模型产出的待展示预测（不破坏精简历史）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task InvalidateForModelChangeAsync(string conversationId, string? newModelKey, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>newModelKey</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>切换后的模型配置哈希键</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_InvalidateForNewTurnAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.InvalidateForNewTurnAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_InvalidateForNewTurnAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.InvalidateForNewTurnAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">InvalidateForNewTurnAsync(string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在新一轮对话开始时取消在途预测、推进版本并清空待展示预测</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task InvalidateForNewTurnAsync(string conversationId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_OnConversationDeleted_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.OnConversationDeleted*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_OnConversationDeleted_System_String_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.OnConversationDeleted(System.String)">
+    <span dir="auto">OnConversationDeleted(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>会话被删除后立即取消在途请求并释放该会话的内存状态，防止迟到回写复活数据</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void OnConversationDeleted(string conversationId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>被删除的会话标识</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_RecordAcceptedAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.RecordAcceptedAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_RecordAcceptedAsync_System_String_System_String_System_Int64_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.RecordAcceptedAsync(System.String,System.String,System.Int64,System.Threading.CancellationToken)">
+    <span dir="auto">RecordAcceptedAsync(string, string, long, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L98"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>记录指定版本的预测被用户按 Tab 采纳（同一版本去重计数，保留预测以便清空输入框后再次展示）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task RecordAcceptedAsync(string conversationId, string anchorTurnId, long generation, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>anchorTurnId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>锚定轮次标识</p>
+</dd>
+    <dt><code>generation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>预测版本号</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_RecordDisplayedAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.RecordDisplayedAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_RecordDisplayedAsync_System_String_System_String_System_Int64_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.RecordDisplayedAsync(System.String,System.String,System.Int64,System.Threading.CancellationToken)">
+    <span dir="auto">RecordDisplayedAsync(string, string, long, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>记录指定版本的预测在前端实际展示给用户一次</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task RecordDisplayedAsync(string conversationId, string anchorTurnId, long generation, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>anchorTurnId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>锚定轮次标识</p>
+</dd>
+    <dt><code>generation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>预测版本号</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_TriggerAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.TriggerAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_TriggerAsync_MAS_PrismaAgent_Conversations_ConversationPredictionTurnInput_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.TriggerAsync(MAS.PrismaAgent.Conversations.ConversationPredictionTurnInput,System.Threading.CancellationToken)">
+    <span dir="auto">TriggerAsync(ConversationPredictionTurnInput, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在主轮次正常结束后异步触发该会话的下一句预测</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task TriggerAsync(ConversationPredictionTurnInput input, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>input</code> <a class="xref" href="MAS.PrismaAgent.Conversations.ConversationPredictionTurnInput.html">ConversationPredictionTurnInput</a></dt>
+    <dd><p>刚完成轮次的精简快照</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_PrismaAgent_Conversations_IConversationPredictionService_TruncateFromTurnAsync_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.TruncateFromTurnAsync*" data-overload></a>
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_TruncateFromTurnAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.TruncateFromTurnAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">TruncateFromTurnAsync(string, string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在编辑重发或历史截断后同步裁剪被截断的轮次并清空旧预测</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task TruncateFromTurnAsync(string conversationId, string truncatedTurnId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conversationId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>会话标识</p>
+</dd>
+    <dt><code>truncatedTurnId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>被截断的起始用户消息轮次标识</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="MAS_PrismaAgent_Conversations_IConversationPredictionService_PredictionChanged" data-uid="MAS.PrismaAgent.Conversations.IConversationPredictionService.PredictionChanged">
+    <span dir="auto">PredictionChanged</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>某会话的预测结果就绪或被清空时触发</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">event EventHandler&lt;ConversationPredictionChangedEventArgs&gt;? PredictionChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="MAS.PrismaAgent.Conversations.ConversationPredictionChangedEventArgs.html">ConversationPredictionChangedEventArgs</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.PrismaAgent/Conversations/Interfaces/IConversationPredictionService.cs/#L19" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

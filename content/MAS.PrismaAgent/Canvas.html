@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>协同画布 | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="协同画布 | DataMaster ">
+      
+      
+      <link rel="icon" href="../../images/favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/Canvas.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="协同画布">协同画布</h1>
+
+<p>MAS.PrismaAgent 在右侧工作区内置了离线 <strong>Excalidraw 协同画布</strong>，使 Agent 与用户可以在同一块实时可编辑白板上共同绘制架构图、流程图、时序图、HMI / UI 线框图或进行截图批注，形成“对话描述 → 画布实时绘制 → 人工拖拽微调或圈选提问 → Agent 精准增量修改”的人机协同闭环。</p>
+<h2 id="核心能力">核心能力</h2>
+<ul>
+<li><strong>离线内置、实时双向编辑</strong>：基于独立打包的离线 Excalidraw 应用运行，无需外部网络即可加载。Agent 调用工具绘制或修改元素时会在画布上呈现流畅的绘制动效，用户可随时直接拖拽、连线、改文案或补充草图。</li>
+<li><strong>Mermaid 一键转矢量图与精细增量编辑</strong>：支持通过 <code>canvas.from_mermaid</code> 将 Mermaid 语法（<code>flowchart</code>、时序图、类图等）转换为可继续编辑的 Excalidraw 矢量元素；也支持通过 <code>canvas.apply</code> 以增量操作精确增删改节点、绑定箭头、设置避障正交路由（<code>elbow</code>）与自定义样式。</li>
+<li><strong>持久化资料库与跨会话同步</strong>：新建画布自动保存到用户持久化资料库（<code>library/canvas/</code>），独立于对话删除；打开同一份本地 <code>.excalidraw</code> 文件的多个标签页或会话会自动实时同步变更，无需手动保存。</li>
+<li><strong>截图批注与选区回传对话</strong>：支持将本地图片或界面截图作为锁定底图叠加标注；用户也可在画布中直接发起“发送到聊天”或针对当前选区提问，把画布快照与 <code>canvasId</code> / <code>selectedIds</code> 传回对话，驱动 Agent 按草图生成代码、DynamicViews 界面或仅修改选中元素。</li>
+<li><strong>画布辅助导航与多格式导出</strong>：内置小地图（Minimap）、浮动搜索栏与快捷键帮助面板；支持导出为 <code>.excalidraw</code>、<code>.svg</code> 或 <code>.png</code> 文件。</li>
+</ul>
+<h2 id="工作方式">工作方式</h2>
+<h3 id="资料库与生命周期">资料库与生命周期</h3>
+<ul>
+<li>调用 <code>canvas.open</code> 创建新画布时，默认以 <code>title</code>（或显式指定的 <code>fileName</code>）在用户资料库 <code>library/canvas/</code> 下自动生成 <code>.excalidraw</code> 文件（重名自动追加 <code>-2</code>、<code>-3</code> 后缀），后续所有自动编辑与人工修改实时落盘。</li>
+<li>删除对话会话不会删除资料库中的画布文件；传入 <code>filePath</code> 可直接重新打开任意本地 <code>.excalidraw</code> 文件并原地保存。</li>
+<li>当多个对话标签页同时打开同一个 <code>.excalidraw</code> 文件时，后端通过同源同步机制（<code>CanvasSiblingSync</code>）广播场景变更，保持多处视图一致。</li>
+</ul>
+<h3 id="乐观并发保护revision">乐观并发保护（<code>revision</code>）</h3>
+<p>由于用户随时可能在右侧面板中手动编辑画布，画布场景维护单调递增的 <code>revision</code> 版本号：</p>
+<ol>
+<li>Agent 准备修改已有画布前，先调用 <code>canvas.read</code> 获取当前元素摘要、<code>selectedIds</code> 与 <code>revision</code>。</li>
+<li>调用 <code>canvas.apply</code> 或 <code>canvas.from_mermaid</code> 时传入 <code>expectedRevision</code>。</li>
+<li>若期间用户已产生新编辑导致版本号变化，工具拒绝覆盖并返回冲突提示，由 Agent 重新读取最新场景后再重试。</li>
+</ol>
+<h3 id="选区与视觉校验">选区与视觉校验</h3>
+<ul>
+<li><code>canvas.read</code> 默认返回紧凑语义结构（元素 ID、坐标、尺寸、文本、箭头绑定关系、<code>arrowType</code>、<code>selectedIds</code>、<code>revision</code>），传入 <code>elementIds</code> 时再展开完整可编辑属性，避免无关底层字段占满上下文。</li>
+<li>需要核对密集图表的排版或查看用户手绘草图时，可调用 <code>canvas.snapshot</code> 按整幅画布、指定 <code>elementIds</code>、场景坐标矩形 <code>region</code> 或当前选区 <code>onlySelected</code> 截取 PNG 返回模型查看。</li>
+</ul>
+<h2 id="画布工具一览">画布工具一览</h2>
+<p>画布能力由内置 <code>canvas</code> provider 提供，通过两层工具发现按需激活（仅主会话可用，子代理默认不开放画布写入，详见 <code>mas-excalidraw-canvas</code> Skill）：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>风险</th>
+<th>功能说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canvas.open</code></td>
+<td>Low</td>
+<td>在右侧工作区打开或聚焦 Excalidraw 画布标签页，支持新建资料库画布、聚焦已有 <code>canvasId</code> 或打开本地 <code>.excalidraw</code> 文件</td>
+</tr>
+<tr>
+<td><code>canvas.from_mermaid</code></td>
+<td>Low</td>
+<td>将 Mermaid 语法渲染为可编辑 Excalidraw 元素，支持 <code>replace</code>（替换）与 <code>append</code>（追加）模式及 <code>expectedRevision</code> 并发保护</td>
+</tr>
+<tr>
+<td><code>canvas.apply</code></td>
+<td>Low</td>
+<td>按序执行增量画布变更：<code>clear</code>、<code>add</code>、<code>update</code>、<code>delete</code>、<code>addImage</code>，支持形状/文本/箭头绑定、样式主题、正交避障路由与原生 <code>props</code> 扩展</td>
+</tr>
+<tr>
+<td><code>canvas.read</code></td>
+<td>Low</td>
+<td>读取画布紧凑语义元素、箭头绑定、<code>selectedIds</code> 与当前 <code>revision</code>；指定 <code>elementIds</code> 时返回完整可编辑属性</td>
+</tr>
+<tr>
+<td><code>canvas.snapshot</code></td>
+<td>Low</td>
+<td>按全图、指定 <code>elementIds</code>、场景矩形 <code>region</code> 或用户选区 <code>onlySelected</code> 截取 PNG 供模型视觉检查</td>
+</tr>
+<tr>
+<td><code>canvas.export</code></td>
+<td>Medium</td>
+<td>将当前画布导出为 <code>.excalidraw</code>、<code>.svg</code> 或 <code>.png</code> 文件（默认落盘到当前会话工件目录）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="典型使用场景">典型使用场景</h2>
+<ol>
+<li><strong>绘制可编辑架构图与流程图</strong>：调用 <code>canvas.open</code> 打开带清晰标题的画布，再用 <code>canvas.from_mermaid</code> 快速生成初稿，随后按需通过 <code>canvas.apply</code> 调整配色、高亮节点或补充注释。</li>
+<li><strong>截图与界面原型批注</strong>：通过 <code>canvas.apply</code> 的 <code>addImage</code> 将页面或工业界面截图以 <code>locked: true</code> 置为底图，再叠加红框和说明文字标出问题区域。</li>
+<li><strong>草图转代码 / HMI 页面</strong>：用户在画布中随手画出布局草图并点击发送到聊天，Agent 结合附带的画布 PNG 理解层级意图，并用 <code>canvas.read</code> 读取精确坐标与文本，生成对应的前端页面、图表资产或 DynamicViews 视图。</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/Canvas.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

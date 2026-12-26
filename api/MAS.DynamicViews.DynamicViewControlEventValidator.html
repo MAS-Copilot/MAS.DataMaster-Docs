@@ -96,7 +96,7 @@
 
   <h1 id="MAS_DynamicViews_DynamicViewControlEventValidator" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator" class="text-break">
     <span dir="auto">Class DynamicViewControlEventValidator</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L22"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -156,19 +156,231 @@
 
   <h2 id="MAS_DynamicViews_DynamicViewControlEventValidator_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>切换页面与打开窗口按内容标识引用目标，变量操作按结构体字段标识引用目标；
-校验保证这些引用在工程中真实存在，避免运行期出现无效动作</p>
+校验保证这些引用在工程中真实存在、操作与字段类型匹配且自定义设定值合法，避免运行期出现无效动作</p>
 </div>
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_MAX_VARIABLE_OPERATIONS" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.MAX_VARIABLE_OPERATIONS">
+    <span dir="auto">MAX_VARIABLE_OPERATIONS</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>单个事件允许配置的最大变量操作条数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int MAX_VARIABLE_OPERATIONS = 20</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
 
 
   <h2 class="section" id="methods">Methods
 </h2>
 
 
+  <a id="MAS_DynamicViews_DynamicViewControlEventValidator_GetDefaultTargetValue_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.GetDefaultTargetValue*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_GetDefaultTargetValue_MAS_DynamicViews_DynamicViewVariableType_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.GetDefaultTargetValue(MAS.DynamicViews.DynamicViewVariableType)">
+    <span dir="auto">GetDefaultTargetValue(DynamicViewVariableType)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L222"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取指定类型在自定义设值时的默认初始文本</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetDefaultTargetValue(DynamicViewVariableType variableType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>variableType</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableType.html">DynamicViewVariableType</a></dt>
+    <dd><p>字段数据类型</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>默认设定值文本</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_DynamicViewControlEventValidator_IsOperationSupported_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.IsOperationSupported*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_IsOperationSupported_MAS_DynamicViews_DynamicViewVariableType_MAS_DynamicViews_DynamicViewVariableOperationType_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.IsOperationSupported(MAS.DynamicViews.DynamicViewVariableType,MAS.DynamicViews.DynamicViewVariableOperationType)">
+    <span dir="auto">IsOperationSupported(DynamicViewVariableType, DynamicViewVariableOperationType)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断指定变量类型是否支持该事件变量操作类型</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsOperationSupported(DynamicViewVariableType variableType, DynamicViewVariableOperationType operationType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>variableType</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableType.html">DynamicViewVariableType</a></dt>
+    <dd><p>字段数据类型</p>
+</dd>
+    <dt><code>operationType</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableOperationType.html">DynamicViewVariableOperationType</a></dt>
+    <dd><p>变量操作类型</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>支持返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_DynamicViewControlEventValidator_TryBuildFieldKey_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.TryBuildFieldKey*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_TryBuildFieldKey_System_String_System_String_System_String__" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.TryBuildFieldKey(System.String,System.String,System.String@)">
+    <span dir="auto">TryBuildFieldKey(string?, string?, out string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>为结构体字段绑定构造大小写无关的唯一键，用于同一事件内判重</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryBuildFieldKey(string? variableId, string? fieldId, out string fieldKey)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>variableId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>结构体标识</p>
+</dd>
+    <dt><code>fieldId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>字段标识</p>
+</dd>
+    <dt><code>fieldKey</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>构造出的唯一键</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>标识均非空时返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_DynamicViewControlEventValidator_TryParseTargetValue_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.TryParseTargetValue*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_TryParseTargetValue_MAS_DynamicViews_DynamicViewVariableModel_MAS_DynamicViews_DynamicViewVariableFieldModel_System_String_System_Object__System_String__" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.TryParseTargetValue(MAS.DynamicViews.DynamicViewVariableModel,MAS.DynamicViews.DynamicViewVariableFieldModel,System.String,System.Object@,System.String@)">
+    <span dir="auto">TryParseTargetValue(DynamicViewVariableModel, DynamicViewVariableFieldModel, string?, out object?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L179"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>解析并校验自定义设定值文本，返回与目标字段运行时类型匹配的强类型值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseTargetValue(DynamicViewVariableModel structure, DynamicViewVariableFieldModel field, string? rawValue, out object? parsedValue, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>structure</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a></dt>
+    <dd><p>目标字段所属结构体</p>
+</dd>
+    <dt><code>field</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableFieldModel.html">DynamicViewVariableFieldModel</a></dt>
+    <dd><p>目标字段定义</p>
+</dd>
+    <dt><code>rawValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>用户输入的原始文本</p>
+</dd>
+    <dt><code>parsedValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>解析成功后的运行时值</p>
+</dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>解析失败时的中文错误提示</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>合法返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>，否则返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_DynamicViews_DynamicViewControlEventValidator_ValidateEvent_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.ValidateEvent*" data-overload></a>
 
   <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_ValidateEvent_MAS_DynamicViews_DynamicViewProjectModel_MAS_DynamicViews_DynamicViewEventConfigModel_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.ValidateEvent(MAS.DynamicViews.DynamicViewProjectModel,MAS.DynamicViews.DynamicViewEventConfigModel)">
     <span dir="auto">ValidateEvent(DynamicViewProjectModel, DynamicViewEventConfigModel)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L34"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>校验单个事件配置</p>
@@ -206,11 +418,95 @@
 
 
 
+  <a id="MAS_DynamicViews_DynamicViewControlEventValidator_ValidateOperations_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.ValidateOperations*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_ValidateOperations_System_Collections_Generic_IReadOnlyList_MAS_DynamicViews_DynamicViewVariableModel__System_Collections_Generic_IEnumerable_MAS_DynamicViews_DynamicViewVariableActionModel__" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.ValidateOperations(System.Collections.Generic.IReadOnlyList{MAS.DynamicViews.DynamicViewVariableModel},System.Collections.Generic.IEnumerable{MAS.DynamicViews.DynamicViewVariableActionModel})">
+    <span dir="auto">ValidateOperations(IReadOnlyList&lt;DynamicViewVariableModel&gt;, IEnumerable&lt;DynamicViewVariableActionModel&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验单事件的变量操作集合（包含数量上限、重复变量与逐条校验）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? ValidateOperations(IReadOnlyList&lt;DynamicViewVariableModel&gt; structures, IEnumerable&lt;DynamicViewVariableActionModel&gt; operations)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd><p>工程中的结构体定义集合</p>
+</dd>
+    <dt><code>operations</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableActionModel.html">DynamicViewVariableActionModel</a>&gt;</dt>
+    <dd><p>待校验的变量操作集合</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>错误描述；校验通过返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_DynamicViewControlEventValidator_ValidateVariableOperation_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.ValidateVariableOperation*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_DynamicViewControlEventValidator_ValidateVariableOperation_System_Collections_Generic_IReadOnlyList_MAS_DynamicViews_DynamicViewVariableModel__MAS_DynamicViews_DynamicViewVariableActionModel_" data-uid="MAS.DynamicViews.DynamicViewControlEventValidator.ValidateVariableOperation(System.Collections.Generic.IReadOnlyList{MAS.DynamicViews.DynamicViewVariableModel},MAS.DynamicViews.DynamicViewVariableActionModel)">
+    <span dir="auto">ValidateVariableOperation(IReadOnlyList&lt;DynamicViewVariableModel&gt;, DynamicViewVariableActionModel)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验单条变量操作配置</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? ValidateVariableOperation(IReadOnlyList&lt;DynamicViewVariableModel&gt; structures, DynamicViewVariableActionModel operation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>structures</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableModel.html">DynamicViewVariableModel</a>&gt;</dt>
+    <dd><p>工程中的结构体定义集合</p>
+</dd>
+    <dt><code>operation</code> <a class="xref" href="MAS.DynamicViews.DynamicViewVariableActionModel.html">DynamicViewVariableActionModel</a></dt>
+    <dd><p>待校验的变量操作</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>错误描述；校验通过返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L19" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewControlEventValidator.cs/#L22" class="edit-link">Edit this page</a>
         </div>
 
 

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>对话预测（Ghost Text） | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="对话预测（Ghost Text） | DataMaster ">
+      
+      
+      <link rel="icon" href="../../images/favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/ComposerPrediction.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="对话预测ghost-text">对话预测（Ghost Text）</h1>
+
+<p>MAS.PrismaAgent 在对话输入框提供<strong>下一句幽灵预测（Composer Predictions / Ghost Text）</strong>：每轮助手回复正常完成后，系统在后台异步发起一次独立的轻量模型请求，预测用户看完回复后最可能亲手输入并发送的一句话，并以灰字呈现在空输入框中。</p>
+<p>对话预测完全作为旁路服务运行，<strong>零侵入 <code>AgentLoop</code> 主循环</strong>，同时支持主会话与 <code>SubChat</code> 子代理视口，并可在设置中随时开启或关闭。</p>
+<h2 id="交互体验与边界">交互体验与边界</h2>
+<ul>
+<li><strong>整句草稿，而非逐词补全</strong>：仅在当前会话空闲、输入框为空、未处于输入法组合态且未挂载待发附件时展示完整下一句预测。</li>
+<li><strong>按 <code>Tab</code> 采纳且绝不自动发送</strong>：按下 <code>Tab</code>（或在空输入框触发采纳快捷键）会将灰字填入输入框成为可编辑草稿，方便用户修改后再发送；直接打字即立即隐藏并覆盖建议。在尚未发送新消息前清空输入框，仍可重新显示该轮预测。</li>
+<li><strong>允许窄条件弃权</strong>：预测并非每轮必出。当对话严重缺少关键事实或用户身份信息（强猜极易翻车），或话题已彻底结束且无自然承接点时，模型可仅返回 <code>NONE</code> 放弃本次预测；系统会静默跳过展示并保留该轮历史记录。</li>
+<li><strong>只依赖当前会话上下文</strong>：预测仅使用当前会话的精简交互上下文，不调用任何工具，也不主动检索外部记忆或连接其他应用。</li>
+</ul>
+<h2 id="架构设计与前缀缓存">架构设计与前缀缓存</h2>
+<h3 id="独立精简追加上下文">独立精简追加上下文</h3>
+<p>为避免每次预测携带主会话数十至上百 K 的完整上下文（工具定义、中间工具输出与长思考块）造成高额 Token 成本或缓存失效尾风险，预测服务为每个会话单独维护一份追加式精简上下文：</p>
+<pre><code class="lang-text">第 1 轮：[ SystemPrompt ][ Turn 1 ]
+第 2 轮：[ SystemPrompt ][ Turn 1 ][ Turn 2 ]
+第 3 轮：[ SystemPrompt ][ Turn 1 ][ Turn 2 ][ Turn 3 ]
+</code></pre>
+<ul>
+<li><strong>固定系统提示词</strong>：<code>PredictionContextBuilder.SYSTEM_PROMPT</code> 保持字节级静态不变，不注入时间戳或动态参数。</li>
+<li><strong>不可变 <code>&lt;turn&gt;</code> 数据块</strong>：每轮真实对话完成时定型入队，包含截断后的用户原话（上限 2,000 字符）、助手最终回复（上限 4,000 字符）以及轻量环境信号（工作区首次出现或切换时的路径、本轮耗时 <code>elapsed</code>、调用工具名摘要 <code>tools</code>、附件摘要 <code>attachments</code> 与子会话标记 <code>session=&quot;sub-agent&quot;</code>）。</li>
+<li><strong>不回写预测结果</strong>：模型产出的预测文本永远不会追加进预测历史，只有用户真实发送的下一轮消息才会进入后续上下文，从而在 OpenAI Responses、Anthropic Messages 与 Gemini Interactions 三大协议下均保持严格递增的稳定前缀。</li>
+</ul>
+<h3 id="图片多模态与预算控制">图片多模态与预算控制</h3>
+<ul>
+<li><strong>复用三协议压缩图管线</strong>：用户随消息（含轮内插话）上传的图片以轻量 <code>AttachmentReference</code> 引用形式随轮次保存，拼装模型请求时按需读取，直接复用主会话已生成的 <code>.model/</code> 压缩图缓存（2048 px / 2 MiB / EXIF 方向校正）。</li>
+<li><strong>嵌入 <code>&lt;user&gt;</code> 且去掉主会话工具提示词</strong>：带图轮次通过 <code>ImagePart(attachment, IncludeMetadataPrompt: false)</code> 将图片直接嵌入对应 <code>&lt;turn&gt;</code> 的 <code>&lt;user&gt;</code> 标签内，跳过主会话的本地路径/缩放说明；若图片损坏或丢失，统一降级为 <code>[图片 xxx 暂不可读取]</code>，不附带 <code>script.python</code> / <code>cli.read_image</code> 等工具引导。</li>
+<li><strong>单轮封顶与高水位裁剪</strong>：单轮最多保留 8 张去重图片；每张图片按 1,200 视觉 Token 与文本估算一并计入上下文预算（默认上限 64K Token，受模型上下文窗口一半约束）。超限时一次性丢弃最早的一半轮次（始终保留最新一轮），减少频繁破坏前缀缓存的次数。</li>
+</ul>
+<h3 id="推理档位与取消策略">推理档位与取消策略</h3>
+<ul>
+<li><strong>统一 <code>Low</code> 推理档位</strong>：预测请求不跟随主会话的 <code>High</code> / <code>XHigh</code> / <code>Max</code> 高思考档位，统一采用 <code>ReasoningEffort.Low</code>（若目标模型不支持 <code>Low</code>，自动回退到该模型最轻支持档），以兼顾灰字弹出速度、质量与输出成本。</li>
+<li><strong>事件驱动取消</strong>：默认不设客户端硬超时，避免慢响应请求在中途被强掐浪费 Token；当用户发送新消息、切换模型、编辑截断历史、删除会话或应用退出时立即取消在途请求，底层流传输层的 120 秒空闲超时负责兜底异常断流。</li>
+</ul>
+<h2 id="持久化并发防护与用量统计">持久化、并发防护与用量统计</h2>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>实现方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立持久化表</td>
+<td><code>Prisma_Conversation_Predictions</code> 与主会话表拆表存储，仅保存轻量 <code>AttachmentReference</code>（不存 Base64），支持重启与跨会话恢复</td>
+</tr>
+<tr>
+<td>版本升级与冷启动</td>
+<td><code>ContextVersion</code> 升级后自动丢弃旧格式上下文与旧预测（保留历史统计计数），老会话首次触发时从主会话 <code>AgentSession</code> 回填最近 12 轮（含开轮与插话图片）</td>
+</tr>
+<tr>
+<td>异步竞态防护</td>
+<td>每会话串行门控（<code>SemaphoreSlim</code>）+ 内存单调 <code>Generation</code> + 数据库乐观版本写三重防护，防止延迟返回的旧轮次或切模型前在途请求覆盖新状态</td>
+</tr>
+<tr>
+<td>编辑截断与删会话同步</td>
+<td>用户编辑并截断历史轮次时同步移除对应及之后的预测轮次并清空旧预测；删除会话时即时取消在途请求并阻止写回复活</td>
+</tr>
+<tr>
+<td>独立记账与漏斗统计</td>
+<td>预测 Token 消耗以 <code>TokenUsageSources.PREDICTION</code> 独立入账；按 <code>(AnchorTurnId, Generation)</code> 精确去重统计 <code>RequestCount</code>、<code>DisplayedCount</code> 与 <code>AcceptedCount</code></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.PrismaAgent/ComposerPrediction.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

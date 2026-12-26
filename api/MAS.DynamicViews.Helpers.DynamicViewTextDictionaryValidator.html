@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DynamicViewTextDictionaryValidator | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DynamicViewTextDictionaryValidator | DataMaster ">
+      
+      <meta name="description" content="文本字典与文本字典绑定纯只读校验器（无模型原地修改副作用，支持 \(O(D + M + L)\) 预索引批量校验）">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator">
+
+
+
+  <h1 id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator" class="text-break">
+    <span dir="auto">Class DynamicViewTextDictionaryValidator</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewTextDictionaryValidator.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a>.<a class="xref" href="MAS.DynamicViews.Helpers.html">Helpers</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>文本字典与文本字典绑定纯只读校验器（无模型原地修改副作用，支持 <span class="math">\(O(D + M + L)\)</span> 预索引批量校验）</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class DynamicViewTextDictionaryValidator</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">DynamicViewTextDictionaryValidator</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_IsLanguageKeyDefined_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.IsLanguageKeyDefined*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_IsLanguageKeyDefined_MAS_DynamicViews_DynamicViewLanguageSettingsModel_System_String_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.IsLanguageKeyDefined(MAS.DynamicViews.DynamicViewLanguageSettingsModel,System.String)">
+    <span dir="auto">IsLanguageKeyDefined(DynamicViewLanguageSettingsModel, string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewTextDictionaryValidator.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断指定多语言引用键是否存在于工程多语言配置中（与运行期一致，拒绝首尾空白）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsLanguageKeyDefined(DynamicViewLanguageSettingsModel settings, string? languageKey)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="MAS.DynamicViews.DynamicViewLanguageSettingsModel.html">DynamicViewLanguageSettingsModel</a></dt>
+    <dd><p>工程多语言配置</p>
+</dd>
+    <dt><code>languageKey</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>引用键（形如 <code>分类/键名</code> 或裸键名）</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>存在返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ResolveByIdOrName_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ResolveByIdOrName*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ResolveByIdOrName_MAS_DynamicViews_DynamicViewProjectModel_System_String_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ResolveByIdOrName(MAS.DynamicViews.DynamicViewProjectModel,System.String)">
+    <span dir="auto">ResolveByIdOrName(DynamicViewProjectModel, string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewTextDictionaryValidator.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>尝试按稳定标识或精确名称在工程中解析文本字典（标识精确命中优先）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DynamicViewTextDictionaryModel? ResolveByIdOrName(DynamicViewProjectModel project, string? idOrName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>project</code> <a class="xref" href="MAS.DynamicViews.DynamicViewProjectModel.html">DynamicViewProjectModel</a></dt>
+    <dd><p>所属工程</p>
+</dd>
+    <dt><code>idOrName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>字典标识或精确名称</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.DynamicViewTextDictionaryModel.html">DynamicViewTextDictionaryModel</a></dt>
+    <dd><p>匹配的字典，未找到返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ValidateAll_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ValidateAll*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ValidateAll_MAS_DynamicViews_DynamicViewProjectModel_MAS_DynamicViews_DynamicViewTextDictionaryModel__" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ValidateAll(MAS.DynamicViews.DynamicViewProjectModel,MAS.DynamicViews.DynamicViewTextDictionaryModel@)">
+    <span dir="auto">ValidateAll(DynamicViewProjectModel, out DynamicViewTextDictionaryModel?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewTextDictionaryValidator.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>批量校验工程内全部文本字典（预索引一次构建，复杂度 <span class="math">\(O(D + M + L)\)</span>）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? ValidateAll(DynamicViewProjectModel project, out DynamicViewTextDictionaryModel? failedDictionary)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>project</code> <a class="xref" href="MAS.DynamicViews.DynamicViewProjectModel.html">DynamicViewProjectModel</a></dt>
+    <dd><p>所属工程</p>
+</dd>
+    <dt><code>failedDictionary</code> <a class="xref" href="MAS.DynamicViews.DynamicViewTextDictionaryModel.html">DynamicViewTextDictionaryModel</a></dt>
+    <dd><p>校验失败时返回首个出错的字典</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>全部通过返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>，否则返回首个错误说明</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ValidateControlTextBinding_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ValidateControlTextBinding*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ValidateControlTextBinding_MAS_DynamicViews_DynamicViewProjectModel_MAS_DynamicViews_DynamicViewControlModel_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ValidateControlTextBinding(MAS.DynamicViews.DynamicViewProjectModel,MAS.DynamicViews.DynamicViewControlModel)">
+    <span dir="auto">ValidateControlTextBinding(DynamicViewProjectModel, DynamicViewControlModel)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewTextDictionaryValidator.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验控件的文本绑定配置与文本字典引用的合法性（纯只读，不修改模型）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? ValidateControlTextBinding(DynamicViewProjectModel project, DynamicViewControlModel control)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>project</code> <a class="xref" href="MAS.DynamicViews.DynamicViewProjectModel.html">DynamicViewProjectModel</a></dt>
+    <dd><p>所属工程</p>
+</dd>
+    <dt><code>control</code> <a class="xref" href="MAS.DynamicViews.DynamicViewControlModel.html">DynamicViewControlModel</a></dt>
+    <dd><p>待校验的控件</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>校验通过返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>，否则返回错误说明</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ValidateDictionary_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ValidateDictionary*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Helpers_DynamicViewTextDictionaryValidator_ValidateDictionary_MAS_DynamicViews_DynamicViewProjectModel_MAS_DynamicViews_DynamicViewTextDictionaryModel_" data-uid="MAS.DynamicViews.Helpers.DynamicViewTextDictionaryValidator.ValidateDictionary(MAS.DynamicViews.DynamicViewProjectModel,MAS.DynamicViews.DynamicViewTextDictionaryModel)">
+    <span dir="auto">ValidateDictionary(DynamicViewProjectModel, DynamicViewTextDictionaryModel)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewTextDictionaryValidator.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>校验单个文本字典的标识、名称、交叉命名冲突、条目值唯一性以及多语言引用键有效性（纯只读）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? ValidateDictionary(DynamicViewProjectModel project, DynamicViewTextDictionaryModel dictionary)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>project</code> <a class="xref" href="MAS.DynamicViews.DynamicViewProjectModel.html">DynamicViewProjectModel</a></dt>
+    <dd><p>所属工程</p>
+</dd>
+    <dt><code>dictionary</code> <a class="xref" href="MAS.DynamicViews.DynamicViewTextDictionaryModel.html">DynamicViewTextDictionaryModel</a></dt>
+    <dd><p>待校验的字典</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>校验通过返回 <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>，否则返回错误说明</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Helpers/DynamicViewTextDictionaryValidator.cs/#L15" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
