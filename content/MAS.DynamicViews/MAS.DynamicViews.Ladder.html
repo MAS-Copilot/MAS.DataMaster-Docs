@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>MAS.DynamicViews.Ladder | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="MAS.DynamicViews.Ladder | DataMaster ">
+      
+      
+      <link rel="icon" href="../../images/favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.DynamicViews/MAS.DynamicViews.Ladder.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="masdynamicviewsladder">MAS.DynamicViews.Ladder</h1>
+
+<p>梯形图模块是 <code>MAS.DynamicViews</code> 内置的多文件逻辑编辑器与周期扫描运行时，直接复用工程变量中心，与组态视图、Web 视图及设备通讯共用同一套结构体变量，适用于设备联锁、顺控、定时计数、简单数值运算与离线调试。</p>
+<p>编辑器采用<strong>草稿（Draft）与已写入版（Applied）分离</strong>设计：日常编辑、结构调整和自动校验只改动草稿，不会影响正在运行的逻辑；需在停机状态下执行<strong>应用（写入）</strong>，生成自包含快照后才进入运行态。</p>
+<h2 id="使用方式">使用方式</h2>
+<h3 id="基本流程">基本流程</h3>
+<ol>
+<li><strong>准备变量</strong>：在动态视图「数据中心」建好所需的结构体标量字段（组态/Web 视图与梯形图共用）。</li>
+<li><strong>打开编辑器</strong>：在动态视图工作台菜单点击「梯形图」，或通过底部状态栏「梯形图」弹窗打开本地梯形图编辑器窗口（内置工程树、画布、符号表、交叉引用、诊断定位、读写监视与运行配置）。</li>
+<li><strong>编写逻辑</strong>：在共享符号表中绑定输入 <code>I</code> / 输出 <code>Q</code>，按需拆分程序文件并声明局部/共享中间量 <code>M</code>，绘制梯级逻辑；也可交由 Prisma Agent 通过 <code>dynamicViewLadder.*</code> 协同编写。</li>
+<li><strong>校验与应用</strong>：所有编译诊断通过后，在停机状态下点击<strong>应用</strong>（覆盖 <code>applied.ladder.json</code>，同时自动保留上一份已应用备份供回滚到草稿）。</li>
+<li><strong>启动与调试</strong>：点击<strong>启动</strong>执行周期扫描，通过画布实时高亮与「读写监视」观察 <code>I</code>/<code>M</code>/<code>Q</code> 状态并调试可写输入；空工程允许保存草稿，但禁止应用与启动。</li>
+</ol>
+<h3 id="在线--离线与随工程启动">在线 / 离线与随工程启动</h3>
+<ul>
+<li><strong>离线模式</strong>：梯形图可脱离设备通讯独立启停，直接在变量中心上做逻辑验证与界面联调。</li>
+<li><strong>在线模式</strong>：须先启动动态视图工程（通讯就绪）后，才允许单独启动梯形图。</li>
+<li><strong>随工程启动梯形图</strong>（工程配置 <code>AutoStartWithProject</code>）：
+<ul>
+<li>离线模式下启动工程会直接拉起梯形图；</li>
+<li>在线模式下等待通讯就绪后自动拉起已写入版并等待首扫通过，任一侧停机或故障时自动联动停机（若在线启动前用户已手动独立启动了梯形图，工程运行时会保留其手动归属）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="角色权限">角色权限</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>最低角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编辑草稿、撤销/重做、应用、恢复上一次应用版、修改运行配置</td>
+<td><code>Engineer</code></td>
+</tr>
+<tr>
+<td>启动、停止、故障复位、读写监视修改可写输入 <code>I</code></td>
+<td><code>Operator</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="支持的能力">支持的能力</h2>
+<h3 id="数据类型与变量绑定">数据类型与变量绑定</h3>
+<ul>
+<li><strong>7 种标量类型</strong>：<code>Bool</code> 以及 6 种数值类型（<code>Int16</code>、<code>UInt16</code>、<code>Int32</code>、<code>UInt32</code>、<code>Float</code>、<code>Double</code>）。严格同型，<strong>不支持隐式类型转换</strong>；不支持 <code>String</code>、数组、列表与嵌套结构体。</li>
+<li><strong>可绑定的变量用途</strong>：<code>Internal</code>、<code>Normal</code>、<code>System</code>、<code>Module</code>、<code>Alarm</code>（<strong>排除 <code>Recipe</code></strong>）。</li>
+<li><strong>读写约束</strong>：
+<ul>
+<li><code>WriteOnly</code> 结构体不可绑定为输入 <code>I</code>；</li>
+<li><code>ReadOnly</code>、<code>System</code>、<code>Alarm</code> 结构体不可绑定为输出 <code>Q</code>；</li>
+<li>同一结构体可同时包含 <code>I</code> 与 <code>Q</code> 不同字段，未绑定的其他字段（含字符串、复合字段、非零默认字段）原样保留、不受扫描影响；</li>
+<li>同一 <code>(structureId, fieldId)</code> 禁止重复绑定，也禁止既作 <code>I</code> 又作 <code>Q</code>。</li>
+</ul>
+</li>
+<li><strong>引用保护</strong>：梯形图草稿与已写入版均纳入工程引用检查，被引用的结构体不可删除或修改字段类型。</li>
+</ul>
+<h3 id="符号角色与作用域">符号角色与作用域</h3>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>作用域</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I</code>（输入）</td>
+<td>仅工程共享符号表</td>
+<td>绑定工程可读标量字段，扫描期只读</td>
+</tr>
+<tr>
+<td><code>Q</code>（输出）</td>
+<td>仅工程共享符号表</td>
+<td>绑定工程可写标量字段，供输出指令写入</td>
+</tr>
+<tr>
+<td><code>M</code>（内部量）</td>
+<td>默认程序局部，可提升为工程共享</td>
+<td>仅存于扫描引擎内存，跨文件通信需声明为共享 <code>M</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="支持的指令">支持的指令</h3>
+<p><strong>触点（梯级左侧条件）</strong></p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>适用类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO</code> / <code>NC</code></td>
+<td><code>Bool</code></td>
+<td>常开 / 常闭触点</td>
+</tr>
+<tr>
+<td><code>P</code> / <code>N</code></td>
+<td><code>Bool</code></td>
+<td>上升沿 / 下降沿检测触点</td>
+</tr>
+<tr>
+<td><code>EQ</code> / <code>NE</code> / <code>GT</code> / <code>GE</code> / <code>LT</code> / <code>LE</code></td>
+<td>6 种数值类型</td>
+<td>同型数值比较（操作数为符号或同型数值常量，精确比较无容差）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>末端动作（梯级右侧 <code>actions</code>，每梯级 1～32 项）</strong></p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>目标要求</th>
+<th>参数与说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT</code></td>
+<td><code>Bool</code> <code>M</code>/<code>Q</code></td>
+<td>普通布尔输出线圈</td>
+</tr>
+<tr>
+<td><code>TON</code></td>
+<td>仅 <code>Bool</code> <code>M</code></td>
+<td>接通延时定时器，预设 <code>presetMs</code> 为 <code>1</code>～<code>86,400,000 ms</code>（24 小时）</td>
+</tr>
+<tr>
+<td><code>MOV</code></td>
+<td>数值 <code>M</code>/<code>Q</code></td>
+<td>同型数值传送（<code>source</code> 为同型符号或常量）</td>
+</tr>
+<tr>
+<td><code>ADD</code> / <code>SUB</code> / <code>MUL</code> / <code>DIV</code></td>
+<td>数值 <code>M</code>/<code>Q</code></td>
+<td>同型四则运算（<code>left</code>、<code>right</code> 与目标必须完全同型）</td>
+</tr>
+<tr>
+<td><code>CTU</code></td>
+<td><code>Int32</code> <code>M</code>/<code>Q</code></td>
+<td>加计数器，须指定 <code>Bool</code> 复位符号 <code>resetSymbolId</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>单梯级多输出</strong>：一条梯级允许配置多个末端动作（最多 32 个），但<strong>必须全部为 <code>OUT</code> 线圈</strong>（禁止与 <code>TON</code>/<code>MOV</code>/四则运算/<code>CTU</code> 混排）。多个 <code>OUT</code> 共享同一左侧条件（每扫只求值一次）并按数组顺序执行，避免为共享条件拆梯级复制 <code>P</code>/<code>N</code> 边沿触点。</p>
+</div>
+<h3 id="容量上限">容量上限</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>上限</th>
+<th>项目</th>
+<th>上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单工程程序文件数</td>
+<td><code>64</code></td>
+<td>单梯级串联组数</td>
+<td><code>64</code></td>
+</tr>
+<tr>
+<td>单工程文件夹数 / 深度</td>
+<td><code>64</code> / <code>8</code></td>
+<td>单组并联支路数</td>
+<td><code>32</code></td>
+</tr>
+<tr>
+<td>工程总梯级数</td>
+<td><code>1024</code></td>
+<td>单支路串联触点数</td>
+<td><code>64</code></td>
+</tr>
+<tr>
+<td>单程序节点数（触点+动作）</td>
+<td><code>16384</code></td>
+<td>单梯级末端动作数</td>
+<td><code>32</code></td>
+</tr>
+<tr>
+<td>单程序符号数</td>
+<td><code>4096</code></td>
+<td>草稿单文件 / 应用快照体积</td>
+<td><code>2 MiB</code> / <code>8 MiB</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="基本逻辑与执行行为">基本逻辑与执行行为</h2>
+<h3 id="拓扑顺序与单写者">拓扑、顺序与单写者</h3>
+<ul>
+<li><strong>多文件执行顺序</strong>：文件夹仅用于组织工程树；运行时严格按 <code>executionOrder</code> 依次扫描各程序，主程序 <code>main</code> 固定首位且不可删除（其他程序允许空文件占位，仅给警告不阻断应用）。</li>
+<li><strong>梯级求值模型</strong>：每条梯级由<strong>串联组（AND）→ 组内并联支路（OR）→ 支路串联触点（AND）→ 末端动作</strong>构成。扫描从上到下、从左到右逐梯级顺序执行；前序写入的 <code>M</code> 与 <code>Q</code> 会立即更新内部映像槽位，对本轮后续梯级及后续程序可见。</li>
+<li><strong>单写者约束</strong>：全工程内每个 <code>M</code>、<code>Q</code> 符号以及每个已绑定的 <code>Q</code> 字段至多允许 <strong>1 个写者</strong>（禁止同梯级、跨梯级或跨文件多处写同一目标）。读取没有任何写者驱动的 <code>M</code>/<code>Q</code> 会在编译期报错。</li>
+</ul>
+<h3 id="输入采样模式仅-bool-i">输入采样模式（仅 <code>Bool I</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Level</code>（电平）</td>
+<td>首扫即按当前值生效，适用于限位、状态反馈、选择开关</td>
+</tr>
+<tr>
+<td><code>Command</code>（命令）</td>
+<td>本次运行启动后须先采到一次 <code>false</code> 才解除闭锁接受新的 <code>true</code>，防止启动瞬间残留高电平误触发动作</td>
+</tr>
+</tbody>
+</table>
+<h3 id="指令语义细节">指令语义细节</h3>
+<ul>
+<li><strong>首扫边沿基线</strong>：第 1 次扫描仅建立 <code>P</code>、<code>N</code> 与 <code>CTU</code> 的初值基线；首扫即为 <code>true</code> 的信号不会在首扫触发上升沿或计数。</li>
+<li><strong><code>OUT</code></strong>：<strong>每扫必写</strong>（导通写 <code>true</code>，断开写 <code>false</code>），外部对同一字段的临时改写会在下一扫被覆盖。</li>
+<li><strong><code>TON</code></strong>：梯级断开立即清零并复位输出位；导通首扫置为计时中（<code>elapsed = 0</code>，输出仍 <code>false</code>），之后每扫累加实际时间步长 <code>dtMs</code>，达到 <code>presetMs</code> 后输出置 <code>true</code> 并保持至断开。如需驱动 <code>Q</code>，由该 <code>M</code> 位再驱动 <code>OUT</code>。</li>
+<li><strong><code>MOV</code> 与四则运算</strong>：仅在梯级导通且执行成功时写入目标；断开时不赋值、不提交输出（保留当前值及外部写入，再次导通时重新写入）。</li>
+<li><strong><code>CTU</code></strong>：复位优先于计数；仅在 <code>resetSymbolId</code> 为 <code>true</code>（清零）或梯级由 <code>false → true</code> 上升沿（加 1）时写入目标，空闲期间不提交写入。</li>
+<li><strong>数值运算与零污染故障</strong>：
+<ul>
+<li>整型除法向零截断；无符号减法下溢直接故障、不绕回；<code>Float</code> 每步按有限单精度存储；</li>
+<li>常量除零与常量溢出在编译期即报错；运行期除零、整型溢出/下溢（含 <code>MinValue / -1</code> 与 <code>CTU</code> 超过 <code>Int32.MaxValue</code>）、浮点非有限（<code>NaN</code>/<code>Infinity</code>）立即锁存故障并定位到具体程序、梯级与节点，<strong>本轮全部输出不提交（零污染）</strong>。</li>
+</ul>
+</li>
+</ul>
+<h2 id="扫描周期输出提交与停机保护">扫描周期、输出提交与停机保护</h2>
+<h3 id="单轮扫描流程">单轮扫描流程</h3>
+<p>梯形图以独立的非重入周期任务运行（<code>PeriodicTimer</code>），每轮流程如下：</p>
+<pre><code class="lang-text">1. 采样输入：按引用结构体各读一次不可变帧（变量缺失/禁用/空值/类型不符/非有限数直接故障）
+       ↓
+2. 顺序求值：按 executionOrder 依次执行全部程序梯级
+       ↓
+3. 差异提交：仅提交本轮「实际发生赋值」的 Q 字段，按结构体分组
+   ├─ Internal 变量：在变量中心写锁内同步提交，对比最新帧去重，不覆盖未绑定字段
+   └─ Normal / Module 外部变量：入队后台异步写入器（按结构体合并最新值、FIFO 投递写入服务）
+       ↓
+4. 按需监视：仅在编辑器/Agent 处于租约期内按约 10 Hz（100 ms）采样一次监控帧
+</code></pre>
+<h3 id="扫描周期与看门狗参数">扫描周期与看门狗参数</h3>
+<p>运行参数 <code>LadderSettings</code> 随动态视图工程清单持久化，可在编辑器停机状态下修改（需工程师权限）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>允许范围</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>扫描周期（<code>ScanPeriodMs</code>）</td>
+<td><code>20 ms</code></td>
+<td><code>5</code>～<code>1000 ms</code></td>
+<td>周期扫描间隔</td>
+</tr>
+<tr>
+<td>单次停顿阈值（<code>MaxStallMs</code>）</td>
+<td><code>500 ms</code></td>
+<td><code>max(50, 2×周期)</code>～<code>10000 ms</code></td>
+<td>相邻两次扫描实际间隔超限时触发停顿故障（<code>SCAN_STALL</code>）</td>
+</tr>
+<tr>
+<td>连续超周期阈值（<code>MaxConsecutiveOverruns</code>）</td>
+<td><code>5</code> 次</td>
+<td><code>1</code>～<code>100</code> 次</td>
+<td>连续扫描耗时超过周期达阈值时触发超周期故障（<code>SCAN_OVERRUN</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="停机策略故障锁存与读写监视">停机策略、故障锁存与读写监视</h3>
+<ul>
+<li><strong>停机策略（<code>StopBehavior</code>）</strong>：正常停机或故障停机默认 <code>Hold</code>（保持当前变量值、绝不清零未绑定字段）。仅 <strong><code>Internal</code> 类型的 <code>Q</code> 符号</strong>可单独配置 <code>Zero</code>（停机归零）或 <code>Value</code>（写入指定标量值）；外部变量输出固定为 <code>Hold</code>。</li>
+<li><strong>故障锁存与排空保护</strong>：运行期间发生扫描异常、看门狗触发、输出写入失败或工程变量结构被修改重建时，立即封口停机、执行已配置的内部 <code>Q</code> 停机策略并进入 <code>Faulted</code> 锁存态。停机时等待外部写入队列排空（超时 2 s）；若存在在途或设备结果未知的写入，会阻止静默重启。故障须人工核实并执行<strong>故障复位</strong>（不改写变量值）后方可重新应用或启动。</li>
+<li><strong>读写监视改值</strong>：运行期间仅允许在监视面板按符号 ID 修改已绑定的可写输入 <code>I</code>（禁止修改 <code>M</code>/<code>Q</code> 及只读、<code>System</code>、<code>Alarm</code> 变量），写入绑定当前运行实例令牌并在停机时自动取消。</li>
+</ul>
+<h2 id="工程存储与-agent-协同">工程存储与 Agent 协同</h2>
+<h3 id="磁盘目录">磁盘目录</h3>
+<p>梯形图文件存放在动态视图工程目录的 <code>Ladder/</code> 下（与 <code>Web/</code> 平级，不进入 Web 静态站点），通过 <code>.ladder.lock</code> 防止双宿主实例并发写（锁被占用时当前会话自动降级为只读并禁止扫描）：</p>
+<pre><code class="lang-text">&lt;工程目录&gt;/Ladder/
+├── draft.ladder.json            草稿清单、文件夹、执行顺序与共享符号
+├── programs/&lt;programId&gt;/        各程序文件的不可变内容分片
+├── applied.ladder.json          已应用自包含工程快照
+├── applied.previous.json        上一次已应用备份（用于恢复到草稿）
+└── .ladder.lock                 同目录多宿主独占写锁
+</code></pre>
+<h3 id="prisma-agent-工具">Prisma Agent 工具</h3>
+<p>梯形图通过独立 <code>dynamicViewLadder.*</code> 工具集接入 Prisma Agent（配套技能 <code>dynamic-view-ladder</code>），使用乐观版本令牌防止覆盖人工编辑：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>风险</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dynamicViewLadder.get</code></td>
+<td>Low</td>
+<td>按 <code>scope</code> 读取工程概览、共享符号、变量目录、交叉引用、草稿或运行监视值</td>
+</tr>
+<tr>
+<td><code>dynamicViewLadder.program</code></td>
+<td>Medium</td>
+<td>管理草稿文件夹、程序文件、<code>executionOrder</code> 及将局部 <code>M</code> 提升为共享 <code>M</code></td>
+</tr>
+<tr>
+<td><code>dynamicViewLadder.edit</code></td>
+<td>Medium</td>
+<td>提交共享符号与多程序补丁到草稿并自动校验（省略节点 ID 时自动生成），不改应用态</td>
+</tr>
+<tr>
+<td><code>dynamicViewLadder.compile</code></td>
+<td>Low</td>
+<td>对当前草稿执行只读全工程编译检查（适合外部变量变更后复检）</td>
+</tr>
+<tr>
+<td><code>dynamicViewLadder.runtime</code></td>
+<td>High</td>
+<td>整套工程级 <code>apply</code> / <code>start</code> / <code>stop</code> / <code>resetFault</code>；离线或通讯停机时可直接执行，在线通讯运行中逐次弹窗确认</td>
+</tr>
+</tbody>
+</table>
+<p>相关文档：<a href="MAS.DynamicViews.html">动态视图总览</a>、<a href="MAS.DynamicViews.Variable.html">变量系统</a>、<a href="MAS.DynamicViews.Communication.html">通讯系统</a></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/docs/content/MAS.DynamicViews/MAS.DynamicViews.Ladder.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
