@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LadderExecutionPlan | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LadderExecutionPlan | DataMaster ">
+      
+      <meta name="description" content="不可变梯形图执行计划（按类型预分配槽位，支持多文件顺序扫描与纯布尔零开销快路径）">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_Ladder_Core_LadderExecutionPlan.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.Ladder.Core.LadderExecutionPlan%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan">
+
+
+
+  <h1 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan" class="text-break">
+    <span dir="auto">Class LadderExecutionPlan</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a>.<span class="xref">Ladder</span>.<a class="xref" href="MAS.DynamicViews.Ladder.Core.html">Core</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>不可变梯形图执行计划（按类型预分配槽位，支持多文件顺序扫描与纯布尔零开销快路径）</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class LadderExecutionPlan</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">LadderExecutionPlan</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_BoolInputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.BoolInputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_BoolInputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.BoolInputCount">
+    <span dir="auto">BoolInputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L189"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Bool 输入槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BoolInputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_BoolMemoryCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.BoolMemoryCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_BoolMemoryCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.BoolMemoryCount">
+    <span dir="auto">BoolMemoryCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L259"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Bool 内部槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BoolMemoryCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_BoolOutputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.BoolOutputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_BoolOutputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.BoolOutputCount">
+    <span dir="auto">BoolOutputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L224"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Bool 输出槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BoolOutputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ContentDigest_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ContentDigest*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ContentDigest" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ContentDigest">
+    <span dir="auto">ContentDigest</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取规范化内容摘要</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContentDigest { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Counters_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Counters*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Counters" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Counters">
+    <span dir="auto">Counters</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L149"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取向上计数器（CTU）槽位表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledCounterSlot&gt; Counters { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledCounterSlot.html">CompiledCounterSlot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_DoubleInputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.DoubleInputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_DoubleInputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.DoubleInputCount">
+    <span dir="auto">DoubleInputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L219"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Double 输入槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int DoubleInputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_DoubleMemoryCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.DoubleMemoryCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_DoubleMemoryCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.DoubleMemoryCount">
+    <span dir="auto">DoubleMemoryCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L289"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Double 内部槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int DoubleMemoryCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_DoubleOutputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.DoubleOutputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_DoubleOutputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.DoubleOutputCount">
+    <span dir="auto">DoubleOutputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L254"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Double 输出槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int DoubleOutputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Edges_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Edges*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Edges" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Edges">
+    <span dir="auto">Edges</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取边沿记忆槽位表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledEdgeSlot&gt; Edges { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledEdgeSlot.html">CompiledEdgeSlot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ExecutionOrder_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ExecutionOrder*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ExecutionOrder" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ExecutionOrder">
+    <span dir="auto">ExecutionOrder</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L164"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取本次编译锁定的程序执行顺序列表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; ExecutionOrder { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FloatInputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FloatInputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FloatInputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FloatInputCount">
+    <span dir="auto">FloatInputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L214"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Float 输入槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int FloatInputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FloatMemoryCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FloatMemoryCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FloatMemoryCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FloatMemoryCount">
+    <span dir="auto">FloatMemoryCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L284"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Float 内部槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int FloatMemoryCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FloatOutputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FloatOutputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FloatOutputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FloatOutputCount">
+    <span dir="auto">FloatOutputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L249"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Float 输出槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int FloatOutputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_HasNumericInputs_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.HasNumericInputs*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_HasNumericInputs" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.HasNumericInputs">
+    <span dir="auto">HasNumericInputs</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L179"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取是否包含数值类型输入槽位</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasNumericInputs { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_HasNumericSymbols_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.HasNumericSymbols*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_HasNumericSymbols" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.HasNumericSymbols">
+    <span dir="auto">HasNumericSymbols</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L184"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取是否包含数值（Int16 / UInt16 / Int32 / UInt32 / Float / Double）符号</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasNumericSymbols { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_InputGroups_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.InputGroups*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_InputGroups" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.InputGroups">
+    <span dir="auto">InputGroups</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取编译期按结构体预分组的输入槽位列表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledInputGroup&gt; InputGroups { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledInputGroup.html">CompiledInputGroup</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Inputs_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Inputs*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Inputs" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Inputs">
+    <span dir="auto">Inputs</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L124"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取输入槽位表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledInputSlot&gt; Inputs { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledInputSlot.html">CompiledInputSlot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int16InputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int16InputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int16InputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int16InputCount">
+    <span dir="auto">Int16InputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L194"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Int16 输入槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Int16InputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int16MemoryCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int16MemoryCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int16MemoryCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int16MemoryCount">
+    <span dir="auto">Int16MemoryCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L264"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Int16 内部槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Int16MemoryCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int16OutputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int16OutputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int16OutputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int16OutputCount">
+    <span dir="auto">Int16OutputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L229"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Int16 输出槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Int16OutputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int32InputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int32InputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int32InputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int32InputCount">
+    <span dir="auto">Int32InputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L204"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Int32 输入槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Int32InputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int32MemoryCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int32MemoryCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int32MemoryCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int32MemoryCount">
+    <span dir="auto">Int32MemoryCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L274"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Int32 内部槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Int32MemoryCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int32OutputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int32OutputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Int32OutputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Int32OutputCount">
+    <span dir="auto">Int32OutputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L239"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 Int32 输出槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Int32OutputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Memories_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Memories*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Memories" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Memories">
+    <span dir="auto">Memories</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取内部符号槽位表（含工程级共享 M 与按程序隔离的局部 M）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledMemorySlot&gt; Memories { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledMemorySlot.html">CompiledMemorySlot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_OutputGroups_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.OutputGroups*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_OutputGroups" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.OutputGroups">
+    <span dir="auto">OutputGroups</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取编译期按结构体预分组的输出槽位列表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledOutputGroup&gt; OutputGroups { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledOutputGroup.html">CompiledOutputGroup</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Outputs_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Outputs*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Outputs" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Outputs">
+    <span dir="auto">Outputs</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L129"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取输出槽位表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledOutputSlot&gt; Outputs { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledOutputSlot.html">CompiledOutputSlot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_OutputStructureIds_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.OutputStructureIds*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_OutputStructureIds" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.OutputStructureIds">
+    <span dir="auto">OutputStructureIds</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取去重后的全部输出结构体 ID 列表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; OutputStructureIds { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ProgramId_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ProgramId*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ProgramId" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ProgramId">
+    <span dir="auto">ProgramId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取主程序标识</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ProgramId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Programs_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Programs*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Programs" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Programs">
+    <span dir="auto">Programs</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L159"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取按执行顺序排列的程序切片元数据</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledProgramSlice&gt; Programs { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledProgramSlice.html">CompiledProgramSlice</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ReferencedInputStructureIds_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ReferencedInputStructureIds*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_ReferencedInputStructureIds" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.ReferencedInputStructureIds">
+    <span dir="auto">ReferencedInputStructureIds</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L169"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取去重后的输入结构体 ID 列表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; ReferencedInputStructureIds { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Revision_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Revision*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Revision" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Revision">
+    <span dir="auto">Revision</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取工程执行计划版本号</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long Revision { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Rungs_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Rungs*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Rungs" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Rungs">
+    <span dir="auto">Rungs</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取按执行顺序展平的有序编译梯级列表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledRung&gt; Rungs { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledRung.html">CompiledRung</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_SymbolMap_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.SymbolMap*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_SymbolMap" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.SymbolMap">
+    <span dir="auto">SymbolMap</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L174"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取工程级共享符号 ID 到槽位的快速映射</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, CompiledOperand&gt; SymbolMap { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledOperand.html">CompiledOperand</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Timers_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Timers*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_Timers" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.Timers">
+    <span dir="auto">Timers</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L144"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取定时器槽位表</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CompiledTimerSlot&gt; Timers { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledTimerSlot.html">CompiledTimerSlot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt16InputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt16InputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt16InputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt16InputCount">
+    <span dir="auto">UInt16InputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L199"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 UInt16 输入槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UInt16InputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt16MemoryCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt16MemoryCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt16MemoryCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt16MemoryCount">
+    <span dir="auto">UInt16MemoryCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L269"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 UInt16 内部槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UInt16MemoryCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt16OutputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt16OutputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt16OutputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt16OutputCount">
+    <span dir="auto">UInt16OutputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L234"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 UInt16 输出槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UInt16OutputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt32InputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt32InputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt32InputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt32InputCount">
+    <span dir="auto">UInt32InputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L209"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 UInt32 输入槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UInt32InputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt32MemoryCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt32MemoryCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt32MemoryCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt32MemoryCount">
+    <span dir="auto">UInt32MemoryCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L279"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 UInt32 内部槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UInt32MemoryCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt32OutputCount_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt32OutputCount*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_UInt32OutputCount" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.UInt32OutputCount">
+    <span dir="auto">UInt32OutputCount</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L244"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 UInt32 输出槽位数</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UInt32OutputCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FindProgramSlice_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FindProgramSlice*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderExecutionPlan_FindProgramSlice_System_String_" data-uid="MAS.DynamicViews.Ladder.Core.LadderExecutionPlan.FindProgramSlice(System.String)">
+    <span dir="auto">FindProgramSlice(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L294"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>按程序标识查找程序切片信息</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CompiledProgramSlice? FindProgramSlice(string programId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>programId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledProgramSlice.html">CompiledProgramSlice</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderExecutionPlan.cs/#L15" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

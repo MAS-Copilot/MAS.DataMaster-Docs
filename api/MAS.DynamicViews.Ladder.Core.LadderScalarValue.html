@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct LadderScalarValue | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct LadderScalarValue | DataMaster ">
+      
+      <meta name="description" content="梯形图强类型标量值（无装箱表示 Bool / Int16 / UInt16 / Int32 / UInt32 / Float / Double）">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_Ladder_Core_LadderScalarValue.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.Ladder.Core.LadderScalarValue%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue">
+
+
+
+  <h1 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue" class="text-break">
+    <span dir="auto">Struct LadderScalarValue</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a>.<span class="xref">Ladder</span>.<a class="xref" href="MAS.DynamicViews.Ladder.Core.html">Core</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>梯形图强类型标量值（无装箱表示 Bool / Int16 / UInt16 / Int32 / UInt32 / Float / Double）</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly record struct LadderScalarValue : IEquatable&lt;LadderScalarValue&gt;</code></pre>
+  </div>
+
+
+
+
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_BoolValue_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.BoolValue*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_BoolValue" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.BoolValue">
+    <span dir="auto">BoolValue</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取布尔值（仅当 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html#MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType">ValueType</a> 为 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html#MAS_DynamicViews_Ladder_Core_LadderValueType_Bool">Bool</a> 时有效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool BoolValue { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_DoubleValue_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.DoubleValue*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_DoubleValue" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.DoubleValue">
+    <span dir="auto">DoubleValue</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取有限双精度浮点值（仅当 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html#MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType">ValueType</a> 为 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html#MAS_DynamicViews_Ladder_Core_LadderValueType_Double">Double</a> 时有效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double DoubleValue { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FloatValue_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FloatValue*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FloatValue" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FloatValue">
+    <span dir="auto">FloatValue</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取有限单精度浮点值（仅当 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html#MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType">ValueType</a> 为 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html#MAS_DynamicViews_Ladder_Core_LadderValueType_Float">Float</a> 时有效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FloatValue { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_Int16Value_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.Int16Value*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_Int16Value" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.Int16Value">
+    <span dir="auto">Int16Value</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 16 位有符号整数值（仅当 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html#MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType">ValueType</a> 为 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html#MAS_DynamicViews_Ladder_Core_LadderValueType_Int16">Int16</a> 时有效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public short Int16Value { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_Int32Value_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.Int32Value*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_Int32Value" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.Int32Value">
+    <span dir="auto">Int32Value</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 32 位有符号整数值（仅当 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html#MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType">ValueType</a> 为 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html#MAS_DynamicViews_Ladder_Core_LadderValueType_Int32">Int32</a> 时有效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Int32Value { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_IsZero_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.IsZero*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_IsZero" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.IsZero">
+    <span dir="auto">IsZero</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L78"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断当前值是否为对应类型的零值（false / 0 / ±0.0）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsZero { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_UInt16Value_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.UInt16Value*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_UInt16Value" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.UInt16Value">
+    <span dir="auto">UInt16Value</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 16 位无符号整数值（仅当 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html#MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType">ValueType</a> 为 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html#MAS_DynamicViews_Ladder_Core_LadderValueType_UInt16">UInt16</a> 时有效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort UInt16Value { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_UInt32Value_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.UInt32Value*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_UInt32Value" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.UInt32Value">
+    <span dir="auto">UInt32Value</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取 32 位无符号整数值（仅当 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html#MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType">ValueType</a> 为 <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html#MAS_DynamicViews_Ladder_Core_LadderValueType_UInt32">UInt32</a> 时有效）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint UInt32Value { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.ValueType*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_ValueType" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.ValueType">
+    <span dir="auto">ValueType</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取标量数据类型</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LadderValueType ValueType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html">LadderValueType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_DefaultFor_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.DefaultFor*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_DefaultFor_MAS_DynamicViews_Ladder_Core_LadderValueType_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.DefaultFor(MAS.DynamicViews.Ladder.Core.LadderValueType)">
+    <span dir="auto">DefaultFor(LadderValueType)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>返回指定类型的冷启动/归零默认值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue DefaultFor(LadderValueType valueType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>valueType</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValueType.html">LadderValueType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_Equals_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.Equals*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_Equals_MAS_DynamicViews_Ladder_Core_LadderScalarValue_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.Equals(MAS.DynamicViews.Ladder.Core.LadderScalarValue)">
+    <span dir="auto">Equals(LadderScalarValue)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L187"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>判断两个标量值是否在类型与数值上完全相等（遵循数学相等，不舍入）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(LadderScalarValue other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FormatInvariant_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FormatInvariant*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FormatInvariant" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FormatInvariant">
+    <span dir="auto">FormatInvariant()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L171"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>使用区域无关格式输出完整精度文本</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string FormatInvariant()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromBool_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromBool*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromBool_System_Boolean_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromBool(System.Boolean)">
+    <span dir="auto">FromBool(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>构造布尔标量值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue FromBool(bool isTrue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>isTrue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromDouble_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromDouble*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromDouble_System_Double_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromDouble(System.Double)">
+    <span dir="auto">FromDouble(double)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L128"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>构造有限双精度标量值（拒绝 NaN 与正负无穷大）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue FromDouble(double value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromFloat_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromFloat*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromFloat_System_Single_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromFloat(System.Single)">
+    <span dir="auto">FromFloat(float)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>构造有限单精度标量值（拒绝 NaN 与正负无穷大）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue FromFloat(float value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromInt16_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromInt16*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromInt16_System_Int16_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromInt16(System.Int16)">
+    <span dir="auto">FromInt16(short)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>构造 16 位有符号整数标量值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue FromInt16(short value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromInt32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromInt32*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromInt32_System_Int32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromInt32(System.Int32)">
+    <span dir="auto">FromInt32(int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>构造 32 位有符号整数标量值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue FromInt32(int value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromUInt16_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromUInt16*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromUInt16_System_UInt16_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromUInt16(System.UInt16)">
+    <span dir="auto">FromUInt16(ushort)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>构造 16 位无符号整数标量值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue FromUInt16(ushort value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromUInt32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromUInt32*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_FromUInt32_System_UInt32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.FromUInt32(System.UInt32)">
+    <span dir="auto">FromUInt32(uint)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>构造 32 位无符号整数标量值</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LadderScalarValue FromUInt32(uint value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_GetHashCode_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.GetHashCode*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_GetHashCode" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L202"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the hash code for this instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>A 32-bit signed integer that is the hash code for this instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_ToBoxedObject_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.ToBoxedObject*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_ToBoxedObject" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.ToBoxedObject">
+    <span dir="auto">ToBoxedObject()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>转换为对应 CLR 运行时值（bool / short / ushort / int / uint / float / double）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public object ToBoxedObject()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_ToString_" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.ToString*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderScalarValue_ToString" data-uid="MAS.DynamicViews.Ladder.Core.LadderScalarValue.ToString">
+    <span dir="auto">ToString()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L213"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the fully qualified type name of this instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The fully qualified type name.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Models/LadderScalarValue.cs/#L17" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

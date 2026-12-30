@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interface ILadderProjectService | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface ILadderProjectService | DataMaster ">
+      
+      <meta name="description" content="梯形图文档与工程会话权威服务（单写入口、草稿/应用双文件、撤销重做、外部变更检测）">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_Ladder_Projects_ILadderProjectService.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.Ladder.Projects.ILadderProjectService%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService">
+
+
+
+  <h1 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService" class="text-break">
+    <span dir="auto">Interface ILadderProjectService</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a>.<span class="xref">Ladder</span>.<a class="xref" href="MAS.DynamicViews.Ladder.Projects.html">Projects</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>梯形图文档与工程会话权威服务（单写入口、草稿/应用双文件、撤销重做、外部变更检测）</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface ILadderProjectService</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_ApplyDraftToApplied_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.ApplyDraftToApplied*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_ApplyDraftToApplied_MAS_DynamicViews_Ladder_Projects_LadderApplyRequest_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.ApplyDraftToApplied(MAS.DynamicViews.Ladder.Projects.LadderApplyRequest)">
+    <span dir="auto">ApplyDraftToApplied(LadderApplyRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L69"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>人工停机应用草稿为不可变快照（调用方须已验证处于 Stopped 且已授权）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderApplyResult ApplyDraftToApplied(LadderApplyRequest request)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderApplyRequest.html">LadderApplyRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderApplyResult.html">LadderApplyResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CommitDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CommitDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CommitDraft_MAS_DynamicViews_Ladder_Projects_LadderDraftCommitRequest_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CommitDraft(MAS.DynamicViews.Ladder.Projects.LadderDraftCommitRequest)">
+    <span dir="auto">CommitDraft(LadderDraftCommitRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>提交草稿增量补丁（人与 Agent 共用同一版本检查、校验与 opId 去重协议）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderDraftCommitResult CommitDraft(LadderDraftCommitRequest request)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderDraftCommitRequest.html">LadderDraftCommitRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderDraftCommitResult.html">LadderDraftCommitResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CommitProgramDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CommitProgramDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CommitProgramDraft_MAS_DynamicViews_Ladder_Projects_LadderProgramDraftCommitRequest_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CommitProgramDraft(MAS.DynamicViews.Ladder.Projects.LadderProgramDraftCommitRequest)">
+    <span dir="auto">CommitProgramDraft(LadderProgramDraftCommitRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>提交单个程序文件的局部增量补丁（允许与其他文件纯内容变更并行提交）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderProjectMutationResult CommitProgramDraft(LadderProgramDraftCommitRequest request)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProgramDraftCommitRequest.html">LadderProgramDraftCommitRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProjectMutationResult.html">LadderProjectMutationResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CommitProjectTransaction_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CommitProjectTransaction*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CommitProjectTransaction_MAS_DynamicViews_Ladder_Projects_LadderProjectTransactionRequest_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CommitProjectTransaction(MAS.DynamicViews.Ladder.Projects.LadderProjectTransactionRequest)">
+    <span dir="auto">CommitProjectTransaction(LadderProjectTransactionRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>提交跨文件或共享符号原子工程事务（一次校验、一次提交、一次撤销）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderProjectMutationResult CommitProjectTransaction(LadderProjectTransactionRequest request)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProjectTransactionRequest.html">LadderProjectTransactionRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProjectMutationResult.html">LadderProjectMutationResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CompileProjectDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CompileProjectDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_CompileProjectDraft_System_String_System_Nullable_System_Int64__System_String_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.CompileProjectDraft(System.String,System.Nullable{System.Int64},System.String)">
+    <span dir="auto">CompileProjectDraft(string, long?, string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>对当前已保存整套编辑程序执行完整工程编译检查（执行计划留在宿主，不改变运行状态）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderDraftCompileResult CompileProjectDraft(string projectSession, long? baseProjectRevision = null, string? catalogRevision = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>baseProjectRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd></dd>
+    <dt><code>catalogRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderDraftCompileResult.html">LadderDraftCompileResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_GetMonitorSnapshot_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.GetMonitorSnapshot*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_GetMonitorSnapshot" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.GetMonitorSnapshot">
+    <span dir="auto">GetMonitorSnapshot()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取高频监视轮询用的轻量摘要快照（不重建变量目录、不重跑校验与差异计算）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderMonitorSummary GetMonitorSnapshot()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderMonitorSummary.html">LadderMonitorSummary</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_GetProjectSnapshot_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.GetProjectSnapshot*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_GetProjectSnapshot_System_Boolean_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.GetProjectSnapshot(System.Boolean)">
+    <span dir="auto">GetProjectSnapshot(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取多文件工程完整会话快照</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderProjectSessionSnapshot GetProjectSnapshot(bool shouldCheckExternalChanges = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>shouldCheckExternalChanges</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProjectSessionSnapshot.html">LadderProjectSessionSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_GetSnapshot_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.GetSnapshot*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_GetSnapshot_System_Boolean_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.GetSnapshot(System.Boolean)">
+    <span dir="auto">GetSnapshot(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取当前工程的完整会话快照（含磁盘外部变更复核）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderSessionSnapshot GetSnapshot(bool shouldCheckExternalChanges = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>shouldCheckExternalChanges</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderSessionSnapshot.html">LadderSessionSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_MutateProjectStructure_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.MutateProjectStructure*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_MutateProjectStructure_MAS_DynamicViews_Ladder_Projects_LadderProgramStructureRequest_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.MutateProjectStructure(MAS.DynamicViews.Ladder.Projects.LadderProgramStructureRequest)">
+    <span dir="auto">MutateProjectStructure(LadderProgramStructureRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行工程树、程序集合、执行顺序或局部符号提升等结构化变更</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderProjectMutationResult MutateProjectStructure(LadderProgramStructureRequest request)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProgramStructureRequest.html">LadderProgramStructureRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProjectMutationResult.html">LadderProjectMutationResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_RedoDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.RedoDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_RedoDraft_System_String_System_Int64_System_String_MAS_DynamicViews_Ladder_Projects_LadderChangeOrigin_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.RedoDraft(System.String,System.Int64,System.String,MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin)">
+    <span dir="auto">RedoDraft(string, long, string, LadderChangeOrigin)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>草稿重做一步（生成新版本号）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderDraftCommitResult RedoDraft(string projectSession, long baseRevision, string callerPrincipal, LadderChangeOrigin origin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>baseRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>callerPrincipal</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>origin</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin.html">LadderChangeOrigin</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderDraftCommitResult.html">LadderDraftCommitResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_RedoProjectDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.RedoProjectDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_RedoProjectDraft_System_String_System_Int64_System_String_MAS_DynamicViews_Ladder_Projects_LadderChangeOrigin_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.RedoProjectDraft(System.String,System.Int64,System.String,MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin)">
+    <span dir="auto">RedoProjectDraft(string, long, string, LadderChangeOrigin)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>以工程事务为单位重做已撤销的草稿提交（形成新的工程修订号）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderProjectMutationResult RedoProjectDraft(string projectSession, long baseProjectRevision, string callerPrincipal, LadderChangeOrigin origin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>baseProjectRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>callerPrincipal</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>origin</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin.html">LadderChangeOrigin</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProjectMutationResult.html">LadderProjectMutationResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_ReloadFromDisk_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.ReloadFromDisk*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_ReloadFromDisk" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.ReloadFromDisk">
+    <span dir="auto">ReloadFromDisk()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在外部磁盘修改发生时重新从磁盘加载基线</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderSessionSnapshot ReloadFromDisk()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderSessionSnapshot.html">LadderSessionSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_RestorePreviousAppliedToDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.RestorePreviousAppliedToDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_RestorePreviousAppliedToDraft_System_String_System_Int64_System_String_System_Nullable_System_Int64__System_String_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.RestorePreviousAppliedToDraft(System.String,System.Int64,System.String,System.Nullable{System.Int64},System.String)">
+    <span dir="auto">RestorePreviousAppliedToDraft(string, long, string, long?, string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>将上一次有效应用版（applied.previous.json）载入为新草稿（仍须人工复核和应用）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderDraftCommitResult RestorePreviousAppliedToDraft(string projectSession, long baseRevision, string callerPrincipal, long? expectedAppliedRevision = null, string? expectedPreviousAppliedSha256 = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>baseRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>callerPrincipal</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>expectedAppliedRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd></dd>
+    <dt><code>expectedPreviousAppliedSha256</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderDraftCommitResult.html">LadderDraftCommitResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_UndoDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.UndoDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_UndoDraft_System_String_System_Int64_System_String_MAS_DynamicViews_Ladder_Projects_LadderChangeOrigin_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.UndoDraft(System.String,System.Int64,System.String,MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin)">
+    <span dir="auto">UndoDraft(string, long, string, LadderChangeOrigin)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>草稿撤销一步（生成新版本号）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderDraftCommitResult UndoDraft(string projectSession, long baseRevision, string callerPrincipal, LadderChangeOrigin origin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>baseRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>callerPrincipal</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>origin</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin.html">LadderChangeOrigin</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderDraftCommitResult.html">LadderDraftCommitResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_UndoProjectDraft_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.UndoProjectDraft*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_UndoProjectDraft_System_String_System_Int64_System_String_MAS_DynamicViews_Ladder_Projects_LadderChangeOrigin_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.UndoProjectDraft(System.String,System.Int64,System.String,MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin)">
+    <span dir="auto">UndoProjectDraft(string, long, string, LadderChangeOrigin)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>以工程事务为单位撤销上一次草稿提交（形成新的工程修订号）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderProjectMutationResult UndoProjectDraft(string projectSession, long baseProjectRevision, string callerPrincipal, LadderChangeOrigin origin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>baseProjectRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>callerPrincipal</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>origin</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderChangeOrigin.html">LadderChangeOrigin</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProjectMutationResult.html">LadderProjectMutationResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_ValidateProjectCandidate_" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.ValidateProjectCandidate*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Projects_ILadderProjectService_ValidateProjectCandidate_System_String_System_Nullable_System_Int64__System_String_MAS_DynamicViews_Ladder_Projects_LadderSharedSymbolsPatch_System_Collections_Generic_IReadOnlyList_MAS_DynamicViews_Ladder_Projects_LadderProgramEditPatch__" data-uid="MAS.DynamicViews.Ladder.Projects.ILadderProjectService.ValidateProjectCandidate(System.String,System.Nullable{System.Int64},System.String,MAS.DynamicViews.Ladder.Projects.LadderSharedSymbolsPatch,System.Collections.Generic.IReadOnlyList{MAS.DynamicViews.Ladder.Projects.LadderProgramEditPatch})">
+    <span dir="auto">ValidateProjectCandidate(string, long?, string?, LadderSharedSymbolsPatch?, IReadOnlyList&lt;LadderProgramEditPatch&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在隔离内存中预检多文件候选工程变更（供 <code>edit(dryRun=true)</code> 使用，不写磁盘与共享变量）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">(LadderValidationResult Validation, LadderProjectDiff? Diff, string? ErrorCode, string? ErrorMessage) ValidateProjectCandidate(string projectSession, long? baseProjectRevision, string? catalogRevision, LadderSharedSymbolsPatch? sharedSymbolsPatch = null, IReadOnlyList&lt;LadderProgramEditPatch&gt;? programEdits = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>baseProjectRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd></dd>
+    <dt><code>catalogRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>sharedSymbolsPatch</code> <a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderSharedSymbolsPatch.html">LadderSharedSymbolsPatch</a></dt>
+    <dd></dd>
+    <dt><code>programEdits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Projects.LadderProgramEditPatch.html">LadderProgramEditPatch</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderValidationResult.html">LadderValidationResult</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-mas.dynamicviews.ladder.core.laddervalidationresult,mas.dynamicviews.ladder.core.ladderprojectdiff,system.string,system.string-.validation">Validation</a>, <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderProjectDiff.html">LadderProjectDiff</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-mas.dynamicviews.ladder.core.laddervalidationresult,mas.dynamicviews.ladder.core.ladderprojectdiff,system.string,system.string-.diff">Diff</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-mas.dynamicviews.ladder.core.laddervalidationresult,mas.dynamicviews.ladder.core.ladderprojectdiff,system.string,system.string-.errorcode">ErrorCode</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-mas.dynamicviews.ladder.core.laddervalidationresult,mas.dynamicviews.ladder.core.ladderprojectdiff,system.string,system.string-.errormessage">ErrorMessage</a>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Projects/Interfaces/ILadderProjectService.cs/#L17" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -150,7 +150,7 @@
 
   <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_GetModbusRegisterWriteError_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Boolean_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.GetModbusRegisterWriteError(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Boolean)">
     <span dir="auto">GetModbusRegisterWriteError(string, IReadOnlyDictionary&lt;string, object?&gt;, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L143"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L154"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>在设备写入前检查待写字段是否完整覆盖涉及的 Modbus 保持寄存器</p>
@@ -195,7 +195,7 @@
 
   <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_TrySimulateStructureOfflineAsync_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TrySimulateStructureOfflineAsync(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Threading.CancellationToken)">
     <span dir="auto">TrySimulateStructureOfflineAsync(string, IReadOnlyDictionary&lt;string, object?&gt;, CancellationToken)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L173"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L184"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>仅在离线模式下按给定字段值批量模拟写入指定结构体（仅本地提交，绝不触发真实设备通讯写入）</p>
@@ -439,11 +439,52 @@
 
 
 
+  <a id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteStructureFieldsAsync_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteStructureFieldsAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_TryWriteStructureFieldsAsync_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.TryWriteStructureFieldsAsync(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Threading.CancellationToken)">
+    <span dir="auto">TryWriteStructureFieldsAsync(string, IReadOnlyDictionary&lt;string, object?&gt;, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>仅写入指定字段，禁止使用本地缓存补齐未指定的设备地址。只写通道不预读</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;DynamicViewVariableWriteResult&gt; TryWriteStructureFieldsAsync(string structureId, IReadOnlyDictionary&lt;string, object?&gt; values, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>structureId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteResult.html">DynamicViewVariableWriteResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="MAS_DynamicViews_IDynamicViewVariableWriteService_ValidateSimulateStructureOffline_" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.ValidateSimulateStructureOffline*" data-overload></a>
 
   <h3 id="MAS_DynamicViews_IDynamicViewVariableWriteService_ValidateSimulateStructureOffline_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__" data-uid="MAS.DynamicViews.IDynamicViewVariableWriteService.ValidateSimulateStructureOffline(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})">
     <span dir="auto">ValidateSimulateStructureOffline(string, IReadOnlyDictionary&lt;string, object?&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Interfaces/IDynamicViewVariableWriteService.cs/#L165"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>仅校验指定结构体在离线模式下的模拟写入参数合法性，不执行任何提交</p>

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LadderNumericHelper | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LadderNumericHelper | DataMaster ">
+      
+      <meta name="description" content="梯形图数值解析、比较与溢出安全算术计算辅助类（支持 Int16 / UInt16 / Int32 / UInt32 / Float / Double，区域无关、无隐式转换）">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_Ladder_Core_LadderNumericHelper.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.Ladder.Core.LadderNumericHelper%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper">
+
+
+
+  <h1 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper" class="text-break">
+    <span dir="auto">Class LadderNumericHelper</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a>.<span class="xref">Ladder</span>.<a class="xref" href="MAS.DynamicViews.Ladder.Core.html">Core</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>梯形图数值解析、比较与溢出安全算术计算辅助类（支持 Int16 / UInt16 / Int32 / UInt32 / Float / Double，区域无关、无隐式转换）</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class LadderNumericHelper</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">LadderNumericHelper</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_EvaluateComparison_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.EvaluateComparison*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_EvaluateComparison_MAS_DynamicViews_Ladder_Core_LadderContactKind_MAS_DynamicViews_Ladder_Core_LadderScalarValue_MAS_DynamicViews_Ladder_Core_LadderScalarValue_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.EvaluateComparison(MAS.DynamicViews.Ladder.Core.LadderContactKind,MAS.DynamicViews.Ladder.Core.LadderScalarValue,MAS.DynamicViews.Ladder.Core.LadderScalarValue)">
+    <span dir="auto">EvaluateComparison(LadderContactKind, LadderScalarValue, LadderScalarValue)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L212"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行同类型数值比较（六种数值类型均按声明类型的实际值比较，不做舍入或容差）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool EvaluateComparison(LadderContactKind kind, LadderScalarValue left, LadderScalarValue right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderContactKind.html">LadderContactKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateDoubleArithmetic_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateDoubleArithmetic*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateDoubleArithmetic_MAS_DynamicViews_Ladder_Core_LadderActionKind_System_Double_System_Double_System_Double__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateDoubleArithmetic(MAS.DynamicViews.Ladder.Core.LadderActionKind,System.Double,System.Double,System.Double@,System.String@,System.String@)">
+    <span dir="auto">TryEvaluateDoubleArithmetic(LadderActionKind, double, double, out double, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L512"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行 Double 有限数四则运算（检测正负零除数与非有限结果）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryEvaluateDoubleArithmetic(LadderActionKind kind, double left, double right, out double result, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderActionKind.html">LadderActionKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateFloatArithmetic_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateFloatArithmetic*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateFloatArithmetic_MAS_DynamicViews_Ladder_Core_LadderActionKind_System_Single_System_Single_System_Single__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateFloatArithmetic(MAS.DynamicViews.Ladder.Core.LadderActionKind,System.Single,System.Single,System.Single@,System.String@,System.String@)">
+    <span dir="auto">TryEvaluateFloatArithmetic(LadderActionKind, float, float, out float, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L457"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行 Float 有限单精度四则运算（按单精度计算并检测正负零除数与非有限结果）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryEvaluateFloatArithmetic(LadderActionKind kind, float left, float right, out float result, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderActionKind.html">LadderActionKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateInt16Arithmetic_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateInt16Arithmetic*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateInt16Arithmetic_MAS_DynamicViews_Ladder_Core_LadderActionKind_System_Int16_System_Int16_System_Int16__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateInt16Arithmetic(MAS.DynamicViews.Ladder.Core.LadderActionKind,System.Int16,System.Int16,System.Int16@,System.String@,System.String@)">
+    <span dir="auto">TryEvaluateInt16Arithmetic(LadderActionKind, short, short, out short, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L259"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行 Int16 溢出检查四则运算（除法向零截断，检测除零与 short.MinValue / -1 溢出）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryEvaluateInt16Arithmetic(LadderActionKind kind, short left, short right, out short result, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderActionKind.html">LadderActionKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateInt32Arithmetic_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateInt32Arithmetic*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateInt32Arithmetic_MAS_DynamicViews_Ladder_Core_LadderActionKind_System_Int32_System_Int32_System_Int32__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateInt32Arithmetic(MAS.DynamicViews.Ladder.Core.LadderActionKind,System.Int32,System.Int32,System.Int32@,System.String@,System.String@)">
+    <span dir="auto">TryEvaluateInt32Arithmetic(LadderActionKind, int, int, out int, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L347"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行 Int32 溢出检查四则运算（除法向零截断，检测除零与 int.MinValue / -1 溢出）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryEvaluateInt32Arithmetic(LadderActionKind kind, int left, int right, out int result, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderActionKind.html">LadderActionKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateScalarArithmetic_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateScalarArithmetic*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateScalarArithmetic_MAS_DynamicViews_Ladder_Core_LadderActionKind_MAS_DynamicViews_Ladder_Core_LadderScalarValue_MAS_DynamicViews_Ladder_Core_LadderScalarValue_MAS_DynamicViews_Ladder_Core_LadderScalarValue__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateScalarArithmetic(MAS.DynamicViews.Ladder.Core.LadderActionKind,MAS.DynamicViews.Ladder.Core.LadderScalarValue,MAS.DynamicViews.Ladder.Core.LadderScalarValue,MAS.DynamicViews.Ladder.Core.LadderScalarValue@,System.String@,System.String@)">
+    <span dir="auto">TryEvaluateScalarArithmetic(LadderActionKind, LadderScalarValue, LadderScalarValue, out LadderScalarValue, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L231"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>统一调度六种数值类型的溢出安全/有限性检查四则运算</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryEvaluateScalarArithmetic(LadderActionKind kind, LadderScalarValue left, LadderScalarValue right, out LadderScalarValue result, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderActionKind.html">LadderActionKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderScalarValue.html">LadderScalarValue</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateUInt16Arithmetic_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateUInt16Arithmetic*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateUInt16Arithmetic_MAS_DynamicViews_Ladder_Core_LadderActionKind_System_UInt16_System_UInt16_System_UInt16__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateUInt16Arithmetic(MAS.DynamicViews.Ladder.Core.LadderActionKind,System.UInt16,System.UInt16,System.UInt16@,System.String@,System.String@)">
+    <span dir="auto">TryEvaluateUInt16Arithmetic(LadderActionKind, ushort, ushort, out ushort, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L303"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行 UInt16 溢出检查四则运算（无符号减法禁止绕回，检测除零与超 65535 溢出）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryEvaluateUInt16Arithmetic(LadderActionKind kind, ushort left, ushort right, out ushort result, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderActionKind.html">LadderActionKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateUInt32Arithmetic_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateUInt32Arithmetic*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryEvaluateUInt32Arithmetic_MAS_DynamicViews_Ladder_Core_LadderActionKind_System_UInt32_System_UInt32_System_UInt32__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryEvaluateUInt32Arithmetic(MAS.DynamicViews.Ladder.Core.LadderActionKind,System.UInt32,System.UInt32,System.UInt32@,System.String@,System.String@)">
+    <span dir="auto">TryEvaluateUInt32Arithmetic(LadderActionKind, uint, uint, out uint, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L399"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>执行 UInt32 溢出检查四则运算（无符号减法禁止绕回，检测除零与超 4294967295 溢出）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryEvaluateUInt32Arithmetic(LadderActionKind kind, uint left, uint right, out uint result, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.LadderActionKind.html">LadderActionKind</a></dt>
+    <dd></dd>
+    <dt><code>left</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseExactMathematicalInt32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseExactMathematicalInt32*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseExactMathematicalInt32_System_String_System_Int32__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseExactMathematicalInt32(System.String,System.Int32@,System.String@)">
+    <span dir="auto">TryParseExactMathematicalInt32(string, out int, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L158"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从已校验的 JSON 数字文本精确解析数学整数并验证位于 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32.minvalue">MinValue</a>～<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32.maxvalue">MaxValue</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseExactMathematicalInt32(string rawJsonNumber, out int value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rawJsonNumber</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseExactMathematicalInteger_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseExactMathematicalInteger*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseExactMathematicalInteger_System_String_System_String_System_Int64_System_Int64_System_Int64__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseExactMathematicalInteger(System.String,System.String,System.Int64,System.Int64,System.Int64@,System.String@)">
+    <span dir="auto">TryParseExactMathematicalInteger(string, string, long, long, out long, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L171"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从已校验的 JSON 数字文本精确解析数学整数并验证位于 [<code class="paramref">minValue</code>, <code class="paramref">maxValue</code>]</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseExactMathematicalInteger(string rawJsonNumber, string typeName, long minValue, long maxValue, out long value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rawJsonNumber</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>typeName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>minValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>maxValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonDouble_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonDouble*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonDouble_System_Text_Json_JsonElement_System_Double__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonDouble(System.Text.Json.JsonElement,System.Double@,System.String@)">
+    <span dir="auto">TryParseStrictJsonDouble(JsonElement, out double, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a> 严格解析有限 Double（拒绝字符串、布尔与非有限数）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonDouble(JsonElement element, out double value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>element</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonDouble_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonDouble*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonDouble_System_Text_Json_Utf8JsonReader__System_Double__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonDouble(System.Text.Json.Utf8JsonReader@,System.Double@,System.String@)">
+    <span dir="auto">TryParseStrictJsonDouble(ref Utf8JsonReader, out double, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 JSON 数字令牌严格解析有限 Double（拒绝字符串、布尔与非有限数）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonDouble(ref Utf8JsonReader reader, out double value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>reader</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.utf8jsonreader">Utf8JsonReader</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonFloat_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonFloat*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonFloat_System_Text_Json_JsonElement_System_Single__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonFloat(System.Text.Json.JsonElement,System.Single@,System.String@)">
+    <span dir="auto">TryParseStrictJsonFloat(JsonElement, out float, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a> 严格解析有限单精度 Float（拒绝字符串、布尔、NaN/Infinity 与超出 Single 有限范围的值）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonFloat(JsonElement element, out float value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>element</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonInt16_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonInt16*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonInt16_System_Text_Json_JsonElement_System_Int16__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonInt16(System.Text.Json.JsonElement,System.Int16@,System.String@)">
+    <span dir="auto">TryParseStrictJsonInt16(JsonElement, out short, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a> 严格解析 Int16（-32768～32767）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonInt16(JsonElement element, out short value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>element</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonInt32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonInt32*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonInt32_System_Text_Json_JsonElement_System_Int32__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonInt32(System.Text.Json.JsonElement,System.Int32@,System.String@)">
+    <span dir="auto">TryParseStrictJsonInt32(JsonElement, out int, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L69"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a> 严格解析 Int32（拒绝字符串、布尔、非整数小数与超范围值）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonInt32(JsonElement element, out int value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>element</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonInt32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonInt32*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonInt32_System_Text_Json_Utf8JsonReader__System_Int32__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonInt32(System.Text.Json.Utf8JsonReader@,System.Int32@,System.String@)">
+    <span dir="auto">TryParseStrictJsonInt32(ref Utf8JsonReader, out int, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 JSON 数字令牌严格解析 Int32（拒绝字符串、布尔、非整数小数与超范围值，不截断不绕回）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonInt32(ref Utf8JsonReader reader, out int value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>reader</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.utf8jsonreader">Utf8JsonReader</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonUInt16_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonUInt16*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonUInt16_System_Text_Json_JsonElement_System_UInt16__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonUInt16(System.Text.Json.JsonElement,System.UInt16@,System.String@)">
+    <span dir="auto">TryParseStrictJsonUInt16(JsonElement, out ushort, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a> 严格解析 UInt16（0～65535）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonUInt16(JsonElement element, out ushort value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>element</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonUInt32_" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonUInt32*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Core_LadderNumericHelper_TryParseStrictJsonUInt32_System_Text_Json_JsonElement_System_UInt32__System_String__" data-uid="MAS.DynamicViews.Ladder.Core.LadderNumericHelper.TryParseStrictJsonUInt32(System.Text.Json.JsonElement,System.UInt32@,System.String@)">
+    <span dir="auto">TryParseStrictJsonUInt32(JsonElement, out uint, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>从 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a> 严格解析 UInt32（0～4294967295）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryParseStrictJsonUInt32(JsonElement element, out uint value, out string? error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>element</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Core/Helpers/LadderNumericHelper.cs/#L19" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

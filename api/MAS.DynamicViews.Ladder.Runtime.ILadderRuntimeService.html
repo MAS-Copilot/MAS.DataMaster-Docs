@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interface ILadderRuntimeService | DataMaster </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface ILadderRuntimeService | DataMaster ">
+      
+      <meta name="description" content="梯形图单实例周期扫描运行时服务（不绑定设备通讯运行时，支持离线无设备独立运行）">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Weiguang-Automation/mas-data-master/new/main/apiSpec/new?filename=MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService.md&amp;value=---%0Auid%3A%20MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="DataMaster">
+            DataMaster
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService">
+
+
+
+  <h1 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService" class="text-break">
+    <span dir="auto">Interface ILadderRuntimeService</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MAS</span>.<a class="xref" href="MAS.DynamicViews.html">DynamicViews</a>.<span class="xref">Ladder</span>.<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.html">Runtime</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MAS.DynamicViews.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>梯形图单实例周期扫描运行时服务（不绑定设备通讯运行时，支持离线无设备独立运行）</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface ILadderRuntimeService : IAsyncDisposable</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable.disposeasync">IAsyncDisposable.DisposeAsync()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="MAS.DynamicViews.DynamicViewVariableWriteExtensions.html#MAS_DynamicViews_DynamicViewVariableWriteExtensions_ToVariableValues_System_Object_">DynamicViewVariableWriteExtensions.ToVariableValues(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_IsStartPending_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.IsStartPending*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_IsStartPending" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.IsStartPending">
+    <span dir="auto">IsStartPending</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取当前是否处于启动准备占位阶段（用于拒绝并发磁盘重载）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool IsStartPending { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_GetSnapshot_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.GetSnapshot*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_GetSnapshot" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.GetSnapshot">
+    <span dir="auto">GetSnapshot()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取当前运行时快照（含最新已确认能流帧）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderRuntimeSnapshot GetSnapshot()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderRuntimeSnapshot.html">LadderRuntimeSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_GetSnapshotForProgram_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.GetSnapshotForProgram*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_GetSnapshotForProgram_System_String_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.GetSnapshotForProgram(System.String)">
+    <span dir="auto">GetSnapshotForProgram(string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>获取按指定程序裁剪的运行时快照（仅携带工程共享符号与该程序能流切片，减少多文件轮询传输体积）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">LadderRuntimeSnapshot GetSnapshotForProgram(string? programId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>programId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderRuntimeSnapshot.html">LadderRuntimeSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_ResetFaultAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.ResetFaultAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_ResetFaultAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.ResetFaultAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">ResetFaultAsync(string?, string?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>面向用户与 Agent 的定向故障复位（在运行控制串行区内校验工程会话与故障标识 faultId，防止延迟请求误复位新工程或下一次故障）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderControlResult&gt; ResetFaultAsync(string? expectedProjectSession, string? expectedFaultId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>expectedProjectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>expectedFaultId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderControlResult.html">LadderControlResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_ResetFaultAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.ResetFaultAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_ResetFaultAsync_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.ResetFaultAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ResetFaultAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>内部或无目标约束的故障复位</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderControlResult&gt; ResetFaultAsync(CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderControlResult.html">LadderControlResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StartAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StartAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StartAsync_System_String_System_Nullable_System_Int64__System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StartAsync(System.String,System.Nullable{System.Int64},System.Threading.CancellationToken)">
+    <span dir="auto">StartAsync(string, long?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>人工启动已应用梯形图程序（支持绑定预期已应用版本，防止误启另一端新应用版本）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderControlResult&gt; StartAsync(string projectSession, long? expectedAppliedRevision, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>expectedAppliedRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderControlResult.html">LadderControlResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StartAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StartAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StartAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StartAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">StartAsync(string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>人工启动已应用梯形图程序</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderControlResult&gt; StartAsync(string projectSession, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderControlResult.html">LadderControlResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StopAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StopAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StopAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StopAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">StopAsync(string?, string?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L110"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>面向用户与 Agent 的定向停止（在运行控制串行区内校验工程会话与运行代次 runId，防止跨工程或延迟停机误停新运行）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderControlResult&gt; StopAsync(string? expectedProjectSession, string? expectedRunId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>expectedProjectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>expectedRunId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderControlResult.html">LadderControlResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StopAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StopAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StopAsync_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StopAsync(System.Threading.CancellationToken)">
+    <span dir="auto">StopAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>内部或无目标约束的停止当前扫描并确认输出清零（供工程切换、关闭与故障路径使用）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderControlResult&gt; StopAsync(CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderControlResult.html">LadderControlResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_TouchMonitorDemand_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.TouchMonitorDemand*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_TouchMonitorDemand" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.TouchMonitorDemand">
+    <span dir="auto">TouchMonitorDemand()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>续期活跃编辑器监视租约（仅可见编辑器轮询时调用，无活跃编辑器时后台扫描不分配能流跟踪帧）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void TouchMonitorDemand()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_TryResolveRunningInputSlot_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.TryResolveRunningInputSlot*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_TryResolveRunningInputSlot_System_String_System_Int64_System_String_System_String_MAS_DynamicViews_Ladder_Core_CompiledInputSlot__System_String__System_String__" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.TryResolveRunningInputSlot(System.String,System.Int64,System.String,System.String,MAS.DynamicViews.Ladder.Core.CompiledInputSlot@,System.String@,System.String@)">
+    <span dir="auto">TryResolveRunningInputSlot(string, long, string, string, out CompiledInputSlot?, out string?, out string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在当前运行程序中校验运行令牌并解析可写输入符号 I 的编译绑定槽位（供读写监视受控写值使用）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool TryResolveRunningInputSlot(string projectSession, long expectedAppliedRevision, string expectedRunId, string symbolId, out CompiledInputSlot? inputSlot, out string? errorCode, out string? errorMessage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>expectedAppliedRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>expectedRunId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>symbolId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>inputSlot</code> <a class="xref" href="MAS.DynamicViews.Ladder.Core.CompiledInputSlot.html">CompiledInputSlot</a></dt>
+    <dd></dd>
+    <dt><code>errorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_TryWriteRunningInputAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.TryWriteRunningInputAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_TryWriteRunningInputAsync_System_String_System_Int64_System_String_System_String_System_Object_MAS_DynamicViews_IDynamicViewVariableWriteService_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.TryWriteRunningInputAsync(System.String,System.Int64,System.String,System.String,System.Object,MAS.DynamicViews.IDynamicViewVariableWriteService,System.Threading.CancellationToken)">
+    <span dir="auto">TryWriteRunningInputAsync(string, long, string, string, object?, IDynamicViewVariableWriteService, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>在当前运行生命周期与运行代次约束下写入内部输入符号 I（停机自动取消等锁并在提交前原子复核运行目标）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderLiveInputWriteResult&gt; TryWriteRunningInputAsync(string projectSession, long expectedAppliedRevision, string expectedRunId, string symbolId, object? value, IDynamicViewVariableWriteService variableWriteService, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>projectSession</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>预期工程会话标识</p>
+</dd>
+    <dt><code>expectedAppliedRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>预期已写入版本号</p>
+</dd>
+    <dt><code>expectedRunId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>预期运行实例标识</p>
+</dd>
+    <dt><code>symbolId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>输入符号标识</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>已按精确标量类型解析的待写入值</p>
+</dd>
+    <dt><code>variableWriteService</code> <a class="xref" href="MAS.DynamicViews.IDynamicViewVariableWriteService.html">IDynamicViewVariableWriteService</a></dt>
+    <dd><p>变量写入服务</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>调用方取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderLiveInputWriteResult.html">LadderLiveInputWriteResult</a>&gt;</dt>
+    <dd><p>受控写值结果</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_WaitForFirstScanAsync_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.WaitForFirstScanAsync*" data-overload></a>
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_WaitForFirstScanAsync_System_String_System_Threading_CancellationToken_" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.WaitForFirstScanAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">WaitForFirstScanAsync(string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>等待指定运行实例完成首次扫描（或提前进入故障/停机态）</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;LadderRuntimeSnapshot&gt; WaitForFirstScanAsync(string runId, CancellationToken token = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>runId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>预期运行实例标识</p>
+</dd>
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>取消令牌</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderRuntimeSnapshot.html">LadderRuntimeSnapshot</a>&gt;</dt>
+    <dd><p>首次扫描完成或运行中止后的最新运行时快照</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="MAS_DynamicViews_Ladder_Runtime_ILadderRuntimeService_StateChanged" data-uid="MAS.DynamicViews.Ladder.Runtime.ILadderRuntimeService.StateChanged">
+    <span dir="auto">StateChanged</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>运行状态变化事件</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">event EventHandler&lt;LadderRuntimeSnapshot&gt;? StateChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="MAS.DynamicViews.Ladder.Runtime.LadderRuntimeSnapshot.html">LadderRuntimeSnapshot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.DynamicViews/Ladder/Runtime/Interfaces/ILadderRuntimeService.cs/#L17" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx" rel="noreferrer">docfx</a>,  | Copyright (c) MAS(厦门威光) Corporation. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

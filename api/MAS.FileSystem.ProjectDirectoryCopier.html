@@ -199,7 +199,7 @@
 
   <h3 id="MAS_FileSystem_ProjectDirectoryCopier_CopyMissingEntries_System_String_System_String_" data-uid="MAS.FileSystem.ProjectDirectoryCopier.CopyMissingEntries(System.String,System.String)">
     <span dir="auto">CopyMissingEntries(string, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L57"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>把源目录中目标目录尚不存在的目录与文件补齐过去，已存在的一律保留不覆盖</p>
@@ -238,7 +238,7 @@
 
   <h3 id="MAS_FileSystem_ProjectDirectoryCopier_CopyMissingProjectEntries_System_String_System_String_" data-uid="MAS.FileSystem.ProjectDirectoryCopier.CopyMissingProjectEntries(System.String,System.String)">
     <span dir="auto">CopyMissingProjectEntries(string, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>把源工程目录中目标工程目录尚不存在的内容补齐过去，已存在的一律保留不覆盖</p>
@@ -276,9 +276,9 @@
 
   <a id="MAS_FileSystem_ProjectDirectoryCopier_CopyProjectDirectory_" data-uid="MAS.FileSystem.ProjectDirectoryCopier.CopyProjectDirectory*" data-overload></a>
 
-  <h3 id="MAS_FileSystem_ProjectDirectoryCopier_CopyProjectDirectory_System_String_System_String_" data-uid="MAS.FileSystem.ProjectDirectoryCopier.CopyProjectDirectory(System.String,System.String)">
-    <span dir="auto">CopyProjectDirectory(string, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  <h3 id="MAS_FileSystem_ProjectDirectoryCopier_CopyProjectDirectory_System_String_System_String_System_Collections_Generic_IReadOnlyCollection_System_String__" data-uid="MAS.FileSystem.ProjectDirectoryCopier.CopyProjectDirectory(System.String,System.String,System.Collections.Generic.IReadOnlyCollection{System.String})">
+    <span dir="auto">CopyProjectDirectory(string, string, IReadOnlyCollection&lt;string&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L34"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>把源工程目录的全部内容复制到目标工程目录（递归所有子目录与文件，同名覆盖）</p>
@@ -286,7 +286,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void CopyProjectDirectory(string sourceDirectory, string targetDirectory)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void CopyProjectDirectory(string sourceDirectory, string targetDirectory, IReadOnlyCollection&lt;string&gt;? excludedTopLevelDirectoryNames = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -297,6 +297,9 @@
     <dt><code>targetDirectory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>目标工程目录</p>
 </dd>
+    <dt><code>excludedTopLevelDirectoryNames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>可选的工程根目录排除子目录名集合（不区分大小写）</p>
+</dd>
   </dl>
 
 
@@ -306,9 +309,10 @@
 
 
 
-  <h4 class="section" id="MAS_FileSystem_ProjectDirectoryCopier_CopyProjectDirectory_System_String_System_String__remarks">Remarks</h4>
+  <h4 class="section" id="MAS_FileSystem_ProjectDirectoryCopier_CopyProjectDirectory_System_String_System_String_System_Collections_Generic_IReadOnlyCollection_System_String___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>顶层的工程文件（<code>*.masproj</code>）不复制：目标目录的工程文件由另存为流程自己写入，
-复制源工程文件会让目标目录出现两个工程文件</p>
+复制源工程文件会让目标目录出现两个工程文件；指定 <code class="paramref">excludedTopLevelDirectoryNames</code> 时，
+跳过对应顶层子目录，交由模块专用迁移器接管</p>
 </div>
 
 
@@ -318,7 +322,7 @@
 
   <h3 id="MAS_FileSystem_ProjectDirectoryCopier_IsSameDirectory_System_String_System_String_" data-uid="MAS.FileSystem.ProjectDirectoryCopier.IsSameDirectory(System.String,System.String)">
     <span dir="auto">IsSameDirectory(string?, string?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Weiguang-Automation/mas-data-master/blob/main/src/MAS.FileSystem/Helpers/ProjectDirectoryCopier.cs/#L90"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>判断两个路径是否指向同一个目录</p>
